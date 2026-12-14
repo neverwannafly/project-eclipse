@@ -354,12 +354,12 @@
 <rect x="820.0" y="761.8" width="470.0" height="169.2" rx="8" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5" />
 <text x="832.0" y="787.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="bold" text-anchor="start" fill="#1b5e20" >Build order</text>
 <text x="832.0" y="806.2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >1. diodes → 2. reset + OLED socket + controller</text>
-<text x="832.0" y="825.1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >   sockets → flash ZMK, short socket pads with</text>
-<text x="832.0" y="844.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >   tweezers: keys type → 3. hot-swap sockets →</text>
-<text x="832.0" y="862.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >   4. battery + switch → 5. switches + caps.</text>
-<text x="832.0" y="881.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >Test after every group (diagram 10).</text>
-<text x="832.0" y="900.7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >Right half: mirror-image PCB, identical controller</text>
-<text x="832.0" y="919.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >footprint (B+ still next to RAW).</text>
+<text x="832.0" y="825.1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >   sockets → flash ZMK, tweezer test: keys type →</text>
+<text x="832.0" y="844.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >3. RGB LEDs, bottom side, chain order: 6 underglow</text>
+<text x="832.0" y="862.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >   first, then 21 per-key (guide 8.5) → 4. hot-swap</text>
+<text x="832.0" y="881.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >   sockets → 5. battery + switch → 6. switches + caps.</text>
+<text x="832.0" y="900.7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >Test after every group (diagram 10). Right half:</text>
+<text x="832.0" y="919.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#1f2328" >mirror-image PCB, same controller footprint.</text>
 <text x="1320.0" y="601.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2328" >Controller as seen from the top</text>
 <text x="1320.0" y="619.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555" >(face-down, back side visible)</text>
 <rect x="1349.0" y="656.8" width="108.0" height="198.0" rx="6" fill="#00000030" stroke="none" stroke-width="1" />

@@ -363,12 +363,12 @@ def d07():
         svg.text(854, yy + 19, l2, size=13.5, fill="#333")
     svg.note_box(820, yl + 150, 470, [
         "1. diodes → 2. reset + OLED socket + controller",
-        "   sockets → flash ZMK, short socket pads with",
-        "   tweezers: keys type → 3. hot-swap sockets →",
-        "   4. battery + switch → 5. switches + caps.",
-        "Test after every group (diagram 10).",
-        "Right half: mirror-image PCB, identical controller",
-        "footprint (B+ still next to RAW).",
+        "   sockets → flash ZMK, tweezer test: keys type →",
+        "3. RGB LEDs, bottom side, chain order: 6 underglow",
+        "   first, then 21 per-key (guide 8.5) → 4. hot-swap",
+        "   sockets → 5. battery + switch → 6. switches + caps.",
+        "Test after every group (diagram 10). Right half:",
+        "mirror-image PCB, same controller footprint.",
     ], title="Build order", size=13.5, fill="#e8f5e9", stroke="#66bb6a", title_color="#1b5e20")
     # face-down controller inset
     svg.text(1320, yl - 10, "Controller as seen from the top", size=14, weight="bold")
