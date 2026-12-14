@@ -44,7 +44,7 @@ def main():
         print(("PASS " if ok else "FAIL ") + name + " -- " + detail)
 
     # 1. solids valid / watertight
-    files = ["tray-L", "tray-R", "frame-L", "frame-R", "plate-L", "plate-R", "oled-cover-L", "oled-cover-R", "coupon", "tent-foot"]
+    files = ["tray-L", "tray-R", "ring-L", "ring-R", "frame-L", "frame-R", "plate-L", "plate-R", "oled-cover-L", "oled-cover-R", "coupon", "tent-foot"]
     meshes = {}
     for f in files:
         m = trimesh.load(os.path.join(OUT, f + ".stl"))
@@ -133,11 +133,14 @@ def main():
 
     # 5. battery pocket height + socket clearance
     bx, by = lay['batt_c']
-    batt = box_mesh(bx - 15, bx + 15, by - 20, by + 20, z['batt_pocket_floor'] + 0.01, z['batt_pocket_floor'] + P.BATT_MAX_T)  # 30 x 40 x max-thickness cell
-    vb = inter_vol(batt, meshes['tray-L'])
+    mw, ml = P.BATT_MAX_WL
+    batt = box_mesh(bx - mw / 2, bx + mw / 2, by - ml / 2, by + ml / 2, z['batt_pocket_floor'] + 0.01, z['batt_pocket_floor'] + P.BATT_MAX_T)  # largest cell
+    vb = inter_vol(batt, meshes['tray-L']) + inter_vol(batt, meshes['ring-L'])
     sockets = trimesh.load(os.path.join(OUT, "assembly", "socket-L.stl"))
     vs = inter_vol(batt, sockets)
-    check(f"battery 30x40x{P.BATT_MAX_T} fits pocket and clears hot-swap sockets", vb < 1e-3 and vs < 1e-3,
+    ugm = trimesh.load(os.path.join(OUT, "assembly", "led-underglow-L.stl"))
+    vs += inter_vol(batt, ugm)
+    check(f"battery {mw:g}x{ml:g}x{P.BATT_MAX_T} (largest cell) fits pocket and clears hot-swap sockets + LEDs", vb < 1e-3 and vs < 1e-3,
           f"tray overlap {vb:.3f} mm3, socket overlap {vs:.3f} mm3, air above battery {z['socket_bottom'] - z['batt_top_max']:.2f} mm")
     check("battery pocket fully under the PCB", lay['pcb'].contains(lay['batt']), f"pocket {lay['batt_wh']} at {lay['batt_c']}")
 
@@ -146,7 +149,9 @@ def main():
              ("oled-pcb", "frame-L"), ("oled-glass", "frame-L"), ("header", "frame-L"), ("header", "plate-L"),
              ("pcb", "tray-L"), ("pcb", "frame-L"), ("switch-housing", "frame-L"), ("keycap", "frame-L"),
              ("socket", "tray-L"), ("battery", "tray-L"), ("power-switch", "tray-L"), ("controller", "plate-L"),
-             ("keycap", "plate-L"), ("oled-glass", "oled-cover-L")]
+             ("keycap", "plate-L"), ("oled-glass", "oled-cover-L"),
+             ("battery", "ring-L"), ("socket", "ring-L"), ("pcb", "ring-L"), ("power-switch", "ring-L"),
+             ("led-underglow", "tray-L"), ("led-underglow", "ring-L"), ("led-perkey", "tray-L"), ("led-perkey", "plate-L")]
     for a, b in pairs:
         ma = trimesh.load(os.path.join(OUT, "assembly", f"{a}-L.stl"))
         vol = 0.0
@@ -202,25 +207,59 @@ def main():
     om3 = oled_m.copy(); om3.apply_translation((0, 0, 1.0))
     v1 = inter_vol(om3, meshes['frame-L'])
     check("OLED raised by 1.0 mm still clears the frame", v1 < 1e-3, f"overlap {v1:.3f} mm3")
-    # battery: 4.0 mm cell and max cell
-    for t in (4.0, P.BATT_MAX_T):
+    # battery: recommended 6.0 mm cell and max cell
+    for t in (P.BATT_NOM[2], P.BATT_MAX_T):
         air_b = z['socket_bottom'] - (z['batt_pocket_floor'] + t)
         check(f"{t:.1f} mm cell has >= 1.0 mm air under sockets", air_b >= 1.0 - 1e-6, f"air {air_b:.2f} mm")
     # wire route
-    wh = Point(lay['wire_hole']).buffer(2.15)
-    check("wire pass-through hole opens into the tower void, not under the plate",
-          lay['tower_void'].contains(wh) and not lay['plate_with_tabs'].intersects(wh),
-          f"Corne M2 hole at ({lay['wire_hole'][0]:.2f}, {lay['wire_hole'][1]:.2f}), d 4.3")
+    wh = Point(lay['wire_hole']).buffer(lay['wire_hole_d'] / 2)
+    check("wire pass-through hole opens into the tower void, not under the plate, and takes 2 wires of OD 1.0",
+          lay['tower_void'].contains(wh) and not lay['plate_with_tabs'].intersects(wh) and 2 * 1.0 <= lay['wire_hole_d'] - 0.1,
+          f"Corne M2 hole at ({lay['wire_hole'][0]:.2f}, {lay['wire_hole'][1]:.2f}), d {lay['wire_hole_d']} (2 x 28 AWG silicone, OD <= 1.0)")
     check("wire grooves leave >= 1.0 mm floor and miss screw bosses/feet",
           P.FLOOR - 1.0 >= 1.0 and all(Point(s).distance(lay['wire_grooves']) > P.SCREW_BOSS_D / 2 for s in lay['screws'])
           and all(Point(f).distance(lay['wire_grooves']) > P.FOOT_D / 2 for f in lay['feet']),
           f"groove 3.0 x 1.0, floor under groove {P.FLOOR - 1.0:.1f} mm")
+
+    # 10. Rev C: screw head bears on the tub (not the ring), battery pocket vs underglow LEDs
+    check("screw heads seat in the tub, >= 1.0 mm below the tub/ring split",
+          P.SCREW_HEAD_DEPTH + 1.0 <= P.RING_Z0 + 1e-6 and P.SCREW_BOSS_H < z['socket_bottom'] - 0.5,
+          f"counterbore top z={P.SCREW_HEAD_DEPTH}, split z={P.RING_Z0}, boss top z={P.SCREW_BOSS_H} vs socket bottoms z={z['socket_bottom']}")
+    ugb = lay['ug_bodies']
+    dmin = min(lay['batt'].distance(b) for b in ugb)
+    check(f"battery pocket (every cell position) stays >= {P.LED_KEEPOUT} mm off all 6 underglow LED bodies (plan)",
+          dmin >= P.LED_KEEPOUT, f"min gap pocket edge -> LED body {dmin:.2f} mm; nominal 30 mm cell centred: "
+          f"{dmin + (P.BATT_POCKET_WL[0] - P.BATT_NOM[0]) / 2:.2f} mm; pocket {P.BATT_POCKET_WL} at ({lay['batt_c'][0]:.2f}, {lay['batt_c'][1]:.2f})")
+    # straight-down light path: nothing between each LED and the tray floor (LED body + 2 mm)
+    blockers = [meshes['tray-L'], meshes['ring-L'], trimesh.load(os.path.join(OUT, "assembly", "battery-L.stl")),
+                trimesh.load(os.path.join(OUT, "assembly", "power-switch-L.stl"))]
+    vv = 0.0
+    for e in lay['ug']:
+        hk = 2.5 + P.LED_KEEPOUT
+        col = box_mesh(e['x'] - hk, e['x'] + hk, e['y'] - hk, e['y'] + hk, z['floor_top'] + 0.01, z['pcb_bottom'] - 1.6 - 0.01)
+        vv += sum(inter_vol(col, b) for b in blockers)
+    check(f"nothing (tray, ring, battery, switch) between any underglow LED and the floor (LED body + {P.LED_KEEPOUT} mm column)", vv < 1e-3,
+          f"overlap {vv:.3f} mm3; LED faces z={z['pcb_bottom'] - 1.6:.2f}, floor top z={z['floor_top']}")
+    # plan sight line from each LED to the nearest point of the cavity wall (the light ring) misses the battery
+    from shapely.geometry import LineString
+    from shapely.ops import nearest_points
+    det = []
+    ok_all = True
+    for e in lay['ug']:
+        p = Point(e['x'], e['y'])
+        q = nearest_points(lay['inner'].exterior, p)[0]
+        ln = LineString([p, q])
+        ok = not ln.intersects(lay['batt'])
+        ok_all &= ok
+        det.append(f"{e['ref']} {p.distance(q):.1f} mm{'' if ok else ' BLOCKED'}")
+    check("each underglow LED has a clear plan sight line to the light ring (nearest wall)", ok_all, "; ".join(det))
 
     # 8. size per half
     co = lay['case_outer'].bounds
     R["case_size_left_mm"] = [round(co[2] - co[0], 2), round(co[3] - co[1], 2), z['tower_top']]
     R["z_stack"] = z
     R["variant"] = P.VARIANT
+    R["rev"] = P.REV
     R["header_stack"] = {"ctrl": P.CTRL_SOCKET_H, "oled": P.OLED_BOTTOM_ABOVE_PCB}
     with open(os.path.join(OUT, "verify-report.json"), "w") as f:
         json.dump(R, f, indent=1)

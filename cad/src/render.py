@@ -124,7 +124,7 @@ def render(meshes, path, view="iso", size=(1400, 950), bg=(0.94, 0.94, 0.95), ed
 def main():
     os.makedirs(PV, exist_ok=True)
     blk = (0.42, 0.43, 0.46, 1.0)
-    parts = {"tray-L": blk, "frame-L": blk, "plate-L": (0.6, 0.65, 0.7, 1.0), "oled-cover-L": (0.1, 0.1, 0.12, 1.0),
+    parts = {"tray-L": blk, "ring-L": (0.72, 0.80, 0.88, 1.0), "frame-L": blk, "plate-L": (0.6, 0.65, 0.7, 1.0), "oled-cover-L": (0.1, 0.1, 0.12, 1.0),
              "coupon": (0.3, 0.45, 0.7, 1.0), "tent-foot": blk, "tray-R": blk, "frame-R": blk}
     for name, col in parts.items():
         m = trimesh.load(os.path.join(OUT, name + ".stl"))
@@ -132,7 +132,8 @@ def main():
     render([(trimesh.load(os.path.join(OUT, "tray-L.stl")), blk)], os.path.join(PV, "tray-L-bottom.png"), "bottom")
     render([(trimesh.load(os.path.join(OUT, "tray-L.stl")), blk)], os.path.join(PV, "tray-L-top.png"), "top")
     render([(trimesh.load(os.path.join(OUT, "frame-L.stl")), blk)], os.path.join(PV, "frame-L-bottom.png"), "bottom")
-    render([(trimesh.load(os.path.join(OUT, "tray-L.stl")), blk), (trimesh.load(os.path.join(OUT, "frame-L.stl")), (0.22, 0.22, 0.25, 1))],
+    render([(trimesh.load(os.path.join(OUT, "tray-L.stl")), blk), (trimesh.load(os.path.join(OUT, "ring-L.stl")), (0.72, 0.80, 0.88, 1.0)),
+            (trimesh.load(os.path.join(OUT, "frame-L.stl")), (0.22, 0.22, 0.25, 1))],
            os.path.join(PV, "case-L-rear.png"), "rear")
     # assembly from the manifest
     man = json.load(open(os.path.join(OUT, "assembly.json")))
@@ -146,6 +147,8 @@ def main():
         m.apply_translation(p["position"])
         hexc = p["color"].lstrip("#")
         col = [int(hexc[i:i + 2], 16) / 255 for i in (0, 2, 4)] + [p["opacity"]]
+        if p["kind"] in ("led-underglow", "led-perkey"):
+            col = [0.70, 0.35, 0.95, 1]
         if p["kind"] in ("keycap",):
             col = [0.07, 0.07, 0.075, 1]
         meshes.append((m, col))

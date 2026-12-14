@@ -26,10 +26,13 @@ Root: `/Users/shubham/project-eclipse` (all paths below are relative to it).
 ## Core hardware decisions (fixed)
 - PCB: Corne Cherry v3 (crkbd, `corne-cherry` v3.x, hot-swap). Get geometry from https://github.com/foostan/crkbd (KiCad files). If cloning fails, use ZMK's corne physical layout / known Corne coordinates and say so.
 - Controller: 2× "Pro Micro nRF52840, nice!nano v2 compatible" (sold in India; genuine nice!nano is import-only). Firmware board target = nice_nano v2 (ZMK). Mount with low-profile machine-pin sockets.
-- Battery: one protected 3.7 V LiPo per half, ~300–500 mAh, ≤ 5 mm thick, JST-PH 2.0 lead, wired to controller B+/B− (or RAW/GND per board pinout) through a small SPDT slide switch on the positive lead. The Corne v3 PCB has no on-board power switch → describe the common "inline slide switch" mod and give the case a switch cutout.
+- Battery (Rev C, after RGB was added): one protected 3.7 V LiPo per half, **603048 class (6 × 30 × 48 mm, ~900 mAh; 603050 ≈ 1000 mAh OK if it fits)**, max 31 × 50 × 6.5 mm measured (option A) / 31 × 52 × 6.5 mm (option B). Chosen from the space under the PCB: hot-swap sockets protrude 1.8 mm and the underglow LED columns leave only a 33 mm strip, so a 34 mm-wide 603450 would cover an LED. Estimated runtime with lights at 10 %: 12–29 h per half; VCC off: weeks. (Rev B/B.1 used ≤ 4.5 mm 402030-class cells; superseded.) JST-PH 2.0 lead (polarity varies by seller: check with a meter), wired to controller B+/B− (or RAW/GND per board pinout) through a small SPDT slide switch on the positive lead. The Corne v3 PCB has no on-board power switch → describe the common "inline slide switch" mod and give the case a switch cutout.
 - OLED: 0.91" SSD1306 128×32 I²C, 4-pin module (GND VCC SCL SDA — order varies; check), on the Corne OLED header. ZMK `corne` shield already supports it.
 - Switches: LEOBOG Reaper (100-pack). Keycaps: blank black PBT DSA 1u ×40-ish + 2 ×1.5u — note the stock Corne v3 thumb is 1.5u on the inner thumb; confirm from PCB.
-- Plate: 1.5 mm. Proto in printed PETG/PLA; final in laser-cut polycarbonate (DXF provided).
+- Case (Rev C decision): two options, both fitting the 603048 cell.
+  - **Option A, sandwich (recommended first build)**: official Corne v3 switch plate (JLCPCB FR4 `plates-top-gerber.zip`, or DXF/PETG), 5 × M2 × 15 hex standoffs (≤ 3.5 mm A/F) through the PCB's 4.3 mm holes, 3 mm CLEAR acrylic bottom plate (laser-cut DXF, outline from the official MIT plates) so the underglow shows, battery on the bottom plate under column 2 between two printed stops, slide switch in a printed holder at the inner edge, 2 mm smoked acrylic OLED cover on 2 × M2 × 15 standoffs (M2 × 12 for low-profile). Files: `cad/out/sandwich/`.
+  - **Option B, Rev C printed case**: Rev B.1 style (tray + frame, OLED tower, gasket tabs) made 2.0 mm taller, battery pocket 31.5 × 52.5 mm under column 4, tray split into an opaque tub and a translucent PETG light ring (z 6.8–14.4) lit by the underglow. Both header variants kept (`standard-headers` recommended, `lowprofile`).
+- Plate: 1.5 mm (FR4 1.6 mm OK for option A). Proto in printed PETG/PLA; final FR4 (option A) or laser-cut polycarbonate/FR4/aluminium (option B).
 - Firmware: ZMK, config repo built on GitHub Actions, shield `corne_left`/`corne_right` + `nice_nano_v2` (also note the newer `nice_nano//zmk` board naming for ZMK main; build.yaml should pick one and comment the other).
 
 ## Learning path (chapters must follow this order)
@@ -54,9 +57,9 @@ Root: `/Users/shubham/project-eclipse` (all paths below are relative to it).
 | 2 | week 1–2 | temperature-controlled soldering iron (if only basic iron), flux, 0.5–0.6 mm solder, multimeter, tweezers | local / Amazon.in |
 | 3 | after paper + breadboard pass | Corne v3 PCBs ×5 from JLCPCB (~$2–5 + ₹250–700 ship; small orders usually duty-free but not guaranteed) | jlcpcb.com |
 | 3 | with PCB | 50× Kailh MX hot-swap sockets (CPG151101S11), 50× 1N4148W SOD-123 | LCSC (ships with JLC order), meckeys.com |
-| 4 | when PCBs arrive | machine-pin sockets/low-profile headers for controllers, OLED headers, M2 heat-set inserts + M2×6/8 screws, PORON/silicone gasket strips, rubber feet | robu, Amazon.in |
+| 4 | when PCBs arrive | machine-pin sockets/low-profile headers for controllers, OLED headers; option A: M2×15 standoffs, M2×5 + M2×6 screws, ≥ 3 mm feet, foam tape; option B: M2 heat-set inserts + M2×12 screws, PORON/silicone gasket strips, 10 mm feet | robu, Amazon.in |
 | 4 | when PCBs arrive | blank DSA PBT caps (1u + 2×1.5u) | meckeys.com (₹40–150 per modifier) |
-| 5 | last | 2× protected LiPo, 2× slide switch, polycarbonate plate cut (local laser shop) | robu/Robocraze/Amazon.in |
+| 5 | last (ordered when PCBs ship) | 2× protected 603048 LiPo (~900 mAh), 2× slide switch; option A: clear 3 mm acrylic bottom plates + 2 mm OLED covers (local laser shop), FR4 switch plate added to the JLCPCB order; option B: OLED window, optional PC plate | robu/Robocraze/Amazon.in, laser shop |
 
 ## Directory contract (who writes what)
 - `docs/SPEC.md` — orchestrator only.

@@ -89,14 +89,14 @@ Owner: RGB agent. `docs/SPEC.md` still says "no RGB". I did not edit it (orchest
   | dark, VCC on | 17–32 mA |
   | VCC off | 0.5–2 mA |
 
-  Run times for 200, 400 and 1000 mAh cells are in the guide table.
+  Run times for the recommended 900–1,000 mAh 603048/603050 cell (Rev C) and the old 400 mAh cell are in the guide table: lights at 10 % ≈ 12–29 h, 40 % cap ≈ 2.3–8 h, lights off + VCC on ≈ 28–59 h, VCC off ≈ 2.5–12 weeks (capacity ÷ current, estimates).
 - **LEOBOG Reaper top housing**: listed as PC by Epomaker/keeb-finder, so presumably clear or milky. Not seen; the guide tells the reader to look.
 - **WS2812B at 3.3 V VCC** usually works but is below some datasheets' minimum. Flagged in the honesty list.
 - **"Each half idles independently"** for AUTO_OFF_IDLE is my reading of the source, not observed.
 - **Underglow in the opaque tray** mostly lights the interior. That is an expectation.
 
 ## Open TODOs
-1. **Case revision**: a bigger or deeper battery pocket for a ~1000 mAh cell (typically 6–8 mm thick). The current pocket is 34 × 44 × 4.5 mm max. Optionally, a translucent tray or diffuser slots so the underglow shows. The CAD is unchanged.
+1. ~~**Case revision**~~ **Done (CAD Rev C, see `docs/handoff/case-revC.md`)**: 603048 cell (~900 mAh, max 31 × 52 × 6.5 mm), option A clear-acrylic sandwich and option B printed case with a translucent light ring. `#case-todo` is now the "Why the case changed" box in Chapter 7.
 2. **Renders and the 3D demo show no LEDs.** A render refresh with lit LEDs would help.
 3. `docs/handoff/firmware.md` (the firmware agent's file) still shows the old ADJ cheat sheet. The authoritative copies are `corne.keymap` and `zmk-config/README.md`.
 4. Breadboard diagrams 07 and PINOUT.md still say the LED net is "unused here".

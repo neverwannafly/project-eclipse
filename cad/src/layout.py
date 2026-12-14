@@ -99,10 +99,27 @@ def make_layout():
     psw_pocket = box(psw_x - L / 2, wall_in_y - D, psw_x + L / 2, wall_in_y + 0.01)
     psw_slot = box(psw_x - P.PSW_LEVER_SLOT[0] / 2, wall_in_y - P.WALL - 1, psw_x + P.PSW_LEVER_SLOT[0] / 2, wall_in_y - D + 0.01)
 
-    # ---- battery pocket ----
-    BW, BH = 36.0, 46.0
-    bcx, bcy = 62.0, 36.5
-    batt = rbox(bcx, bcy, BW, BH, 2.0)
+    # ---- underglow LEDs (Rev C) ----
+    ug = g['leds_underglow_left']
+    ug_bodies = [rbox(e['x'], e['y'], 5.0, 5.0) for e in ug]
+
+    # ---- battery pocket (Rev C): under column 4, in the strip between the LED columns 3 and 5 ----
+    BW, BH = P.BATT_POCKET_WL
+    colx = sorted({round(e['x'], 2) for e in ug})            # LED columns (x of columns 1, 3, 5)
+    bcx = round((colx[1] + colx[2]) / 2, 3)                  # middle of the strip between LED columns 3 and 5
+    # topmost position that stays 0.5 mm inside the PCB and 1.0 mm clear of screw bosses and the switch pocket
+    keep = unary_union([Point(sx, sy).buffer(P.SCREW_BOSS_D / 2 + 1.0) for sx, sy in screws] + [psw_pocket.buffer(1.0)]
+                       + [Point(f).buffer(P.FOOT_D / 2 + 1.0) for f in [(9.0, 12.0), (9.0, 55.0), (126.0, 6.0), (113.0, 86.0), (66.0, 70.0)]])
+    pcb_in = pcb.buffer(-0.5, join_style=2)
+    bcy = None
+    for i in range(0, 200):
+        y0 = i * 0.25
+        cand = rbox(bcx, y0 + BH / 2, BW, BH, 0.8)
+        if pcb_in.contains(cand) and not cand.intersects(keep):
+            bcy = round(y0 + BH / 2, 3)
+            break
+    assert bcy is not None, "no battery pocket position found"
+    batt = rbox(bcx, bcy, BW, BH, 0.8)   # small corner radius: a 31 x 52 square-cornered cell still fits
 
     # ---- OLED window, acrylic recess, reset hole ----
     o = g['oled_left']
@@ -120,6 +137,7 @@ def make_layout():
     ctrl_c = (g['controller_left']['x'], g['controller_left']['y'] + g['controller_left']['h'] / 2)
     cand = [h for h in holes if lay_tv(h, x_in, tower_y_bot)]
     wire_hole = min(cand, key=lambda h: math.dist(h, ctrl_c))
+    wire_hole_d = g['pcb_holes_d_left'][holes.index(wire_hole)]
     bx0, by0, bx1, by1 = batt.bounds
     g1 = LineString([wire_hole, (bx1 - 1.0, wire_hole[1] - 4.0)])
     g2 = LineString([wire_hole, (psw_x, wall_in_y + 0.5)])
@@ -130,13 +148,14 @@ def make_layout():
     # ---- feet ----
     feet = [(9.0, 12.0), (9.0, 55.0), (126.0, 6.0), (113.0, 86.0), (66.0, 70.0)]
 
-    lay = dict(g=g, z=z, pcb=pcb, case_outer=case_outer, inner=inner, caps=caps, x_in=x_in,
+    lay_extra = dict(ug=ug, ug_bodies=ug_bodies, led_strip_x=colx)
+    lay = dict(**lay_extra, g=g, z=z, pcb=pcb, case_outer=case_outer, inner=inner, caps=caps, x_in=x_in,
                tower_y_bot=tower_y_bot, tower_zone=tower_zone, tower_box=tower_box, tower_void=tower_void,
                plate=plate, plate_with_tabs=plate_with_tabs, tabs=tabs, tab_pockets=tab_pockets,
                screws=screws, usb_slot=usb_slot, usb_x=usb_x, psw_pocket=psw_pocket, psw_slot=psw_slot,
                psw_x=psw_x, psw_wall_y=wall_in_y, batt=batt, batt_c=(bcx, bcy), batt_wh=(BW, BH),
                oled_win=win, oled_cover=cover, reset_hole=reset_hole, feet=feet,
-               wire_hole=wire_hole, wire_grooves=wire_grooves, wire_groove_paths=[list(g1.coords), list(g2.coords)])
+               wire_hole=wire_hole, wire_hole_d=wire_hole_d, wire_grooves=wire_grooves, wire_groove_paths=[list(g1.coords), list(g2.coords)])
     return lay
 
 
@@ -186,26 +205,44 @@ def write_geometry_json(lay, path=None):
         "reset_left": g['reset_left'],
         "trrs_left": g['trrs_left'],
         "pcb_mount_holes_left": [list(h) for h in g['pcb_holes_left']],
-        "pcb_mount_holes_note": "Corne M2 holes (4.3 mm pads). NOT used by this gasket case (the PCB floats on the plate). "
-                                "Case screws go through the tray wall instead (screws_left).",
+        "pcb_mount_holes_d_left": g['pcb_holes_d_left'],
+        "pcb_mount_holes_note": "Corne holes: five 4.3 mm (standoffs of the classic sandwich pass through them) and two 2.2 mm "
+                                "near the controller (OLED-cover screws). Rev C fixed two errors of Rev B.1: one 4.3 mm hole is at "
+                                "(18.42, 44.51) (the footprint origin is offset from its hole) and the wire hole is 2.2 mm, not 4.3. "
+                                "NOT used by this gasket case (the PCB floats on the plate); case screws go through the tray wall.",
+        "j1_npth_left": [list(h) for h in g['j1_npth_left']],
+        "leds_underglow_left": [dict(e, w=5.0, h=5.0, t=1.6, z_top=z['pcb_bottom'], z_bottom=round(z['pcb_bottom'] - 1.6, 3),
+                                     faces="down") for e in g['leds_underglow_left']],
+        "leds_perkey_left": [dict(e, w=3.2, h=2.8, z_top_EST=round(z['pcb_top'] - 0.1, 3), z_bottom_EST=round(z['pcb_bottom'] - 0.6, 3),
+                                  faces="up") for e in g['leds_perkey_left']],
+        "leds_note": "From the KiCad file (all on B.Cu). Underglow: 6 x WS2812B 5050, chain order LED3-2-1-4-5-6, then the "
+                     "21 per-key SK6812MINI-E (reverse-mounted in a PCB cutout, lens up, centre 4.75 mm toward the user from "
+                     "the switch centre, in the key's own rotated frame). Right half = mirror (LED28-54). Heights are EST.",
+        "light_ring_left": {"z0": P.RING_Z0, "z1": z['split'], "material": "translucent / clear PETG or translucent PLA",
+                            "note": "Rev C: the tray is two prints, an opaque tub (z 0 - RING_Z0) and a translucent ring "
+                                    "(wall band RING_Z0 - split). The 10 case screws pass through both."},
+        "rev": P.REV,
         "battery_pocket_left": {"x": round((bx0 + bx1) / 2, 3), "y": round((by0 + by1) / 2, 3),
                                 "w": lay['batt_wh'][0], "h": lay['batt_wh'][1],
                                 "depth": P.BATT_POCKET_DEPTH,
                                 "floor_z": z['batt_pocket_floor'],
-                                "max_battery_mm": [lay['batt_wh'][0] - 2, lay['batt_wh'][1] - 2, P.BATT_MAX_T],
-                                "recommended_cell": "4.0 mm thick, 402030 / 403035 / 403040 class (gets 1.5 mm air)",
+                                                                "max_battery_mm": [P.BATT_MAX_WL[0], P.BATT_MAX_WL[1], P.BATT_MAX_T],
+                                "recommended_cell": "6.0 x 30 x 48-50 mm, 603048 / 603050 class, ~900-1000 mAh, protected, JST-PH 2.0 (gets 1.5 mm air)",
+                                "demo_cell_mm": list(P.BATT_NOM),
+                                "under": "column 4 (R / F / V keys), between the underglow LED columns 3 and 5",
                                 "note": "x,y = centre. Max MEASURED cell thickness %.1f mm incl. protection board and tape "
                                         "keeps %.1f mm air: pocket floor z=%.1f, hot-swap socket bottoms z=%.1f. "
-                                        "5 mm cells (502030/503040) are not recommended. Put one layer of Kapton tape on "
-                                        "the cell's top face and over the solder joints above the pocket."
+                                        "34 mm wide cells (603450) do not fit: they would cover an underglow LED. "
+                                        "Put one layer of Kapton tape on the cell's top face and over the solder joints above the pocket."
                                         % (P.BATT_MAX_T, P.BATT_MARGIN, z['batt_pocket_floor'], z['socket_bottom'])},
-        "wire_route_left": {"pcb_hole": [round(v, 3) for v in lay['wire_hole']], "pcb_hole_d": 4.3,
+        "wire_route_left": {"pcb_hole": [round(v, 3) for v in lay['wire_hole']], "pcb_hole_d": lay['wire_hole_d'],
+                            "wire": "2 wires (B+ to the switch, B- to the battery), 28 AWG silicone (OD <= 1.0 mm) or 30 AWG; "
+                                    "the hole is 2.2 mm (Rev B.1 wrongly said 4.3 mm), so 26 AWG does NOT fit two-up",
                             "groove_w": 3.0, "groove_depth": 1.0,
                             "groove_paths": [[[round(a, 2), round(b, 2)] for a, b in pth] for pth in lay['wire_groove_paths']],
                             "note": "B+ (switch COM) and B- leave the controller, drop through this unused Corne M2 hole "
                                     "(open area under the OLED tower) and run in 3 x 1 mm floor grooves to the battery "
-                                    "pocket and the power-switch pocket. 26-28 AWG silicone wire; B+ to switch ~6 cm, "
-                                    "battery leads ~10 cm."},
+                                    "pocket and the power-switch pocket. B+ to switch ~8 cm, battery leads ~6 cm (Rev C)."},
         "power_switch_left": {"x": round(lay['psw_x'], 3), "y": round(lay['psw_wall_y'] - P.WALL / 2, 3),
                               "z": round(P.FLOOR + P.PSW_BODY[2] / 2, 3), "wall": "rear (top) wall, above the T key",
                               "type": "mini SPDT slide switch (Robocraze 12 x 4 mm body or SS12D00 8.6 x 3.6), lever pointing out the back",

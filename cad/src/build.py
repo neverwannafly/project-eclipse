@@ -251,6 +251,14 @@ def main():
     plate, cuts = build_plate(lay)
     cover = build_cover(lay)
 
+    # Rev C: split the tray into an opaque tub (floor + low wall, carries the screw heads) and a translucent light ring
+    assert P.RING_Z0 >= P.SCREW_HEAD_DEPTH + 1.0, "screw heads must bear on the tub, not the ring"
+    co = lay['case_outer'].bounds
+    def zbox(z0, z1):
+        return (cq.Workplane("XY").workplane(offset=z0)
+                .center((co[0] + co[2]) / 2, -(co[1] + co[3]) / 2).rect(co[2] - co[0] + 20, co[3] - co[1] + 20).extrude(z1 - z0))
+    ring = tray.intersect(zbox(P.RING_Z0, z['split'] + 1))
+    tray = tray.intersect(zbox(-1, P.RING_Z0))
     # L / R engraving on the underside (never mirrored)
     lx, ly = 30.0, 35.0
     tray_L = tray.cut(text_cut("L", lx, ly, -0.01, 0.6, 10, mirror=True))
@@ -258,6 +266,7 @@ def main():
 
     out = {
         "tray-L": tray_L, "tray-R": tray_R,
+        "ring-L": ring, "ring-R": mirror_part(ring, mx),
         "frame-L": frame, "frame-R": mirror_part(frame, mx),
         "plate-L": plate, "plate-R": mirror_part(plate, mx),
         "oled-cover-L": cover, "oled-cover-R": mirror_part(cover, mx),

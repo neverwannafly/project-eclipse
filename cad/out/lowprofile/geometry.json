@@ -449,7 +449,7 @@
  "case_size_left": [
   148.75,
   106.9,
-  23.9
+  25.9
  ],
  "case_bbox_left": [
   -7.5,
@@ -1250,36 +1250,482 @@
    63.0067
   ],
   [
-   16.3309,
-   34.3712
+   18.4189,
+   44.5117
   ],
   [
    18.4189,
    25.5117
   ]
  ],
- "pcb_mount_holes_note": "Corne M2 holes (4.3 mm pads). NOT used by this gasket case (the PCB floats on the plate). Case screws go through the tray wall instead (screws_left).",
+ "pcb_mount_holes_d_left": [
+  4.3,
+  4.3,
+  4.3,
+  2.2,
+  2.2,
+  4.3,
+  4.3
+ ],
+ "pcb_mount_holes_note": "Corne holes: five 4.3 mm (standoffs of the classic sandwich pass through them) and two 2.2 mm near the controller (OLED-cover screws). Rev C fixed two errors of Rev B.1: one 4.3 mm hole is at (18.42, 44.51) (the footprint origin is offset from its hole) and the wire hole is 2.2 mm, not 4.3. NOT used by this gasket case (the PCB floats on the plate); case screws go through the tray wall.",
+ "j1_npth_left": [
+  [
+   124.4459,
+   54.5237
+  ],
+  [
+   131.4459,
+   54.5237
+  ]
+ ],
+ "leds_underglow_left": [
+  {
+   "ref": "LED1",
+   "x": 27.9189,
+   "y": 25.5117,
+   "rot": -180.0,
+   "w": 5.0,
+   "h": 5.0,
+   "t": 1.6,
+   "z_top": 10.3,
+   "z_bottom": 8.7,
+   "faces": "down"
+  },
+  {
+   "ref": "LED2",
+   "x": 65.9189,
+   "y": 18.3867,
+   "rot": -180.0,
+   "w": 5.0,
+   "h": 5.0,
+   "t": 1.6,
+   "z_top": 10.3,
+   "z_bottom": 8.7,
+   "faces": "down"
+  },
+  {
+   "ref": "LED3",
+   "x": 103.9189,
+   "y": 23.1367,
+   "rot": -180.0,
+   "w": 5.0,
+   "h": 5.0,
+   "t": 1.6,
+   "z_top": 10.3,
+   "z_bottom": 8.7,
+   "faces": "down"
+  },
+  {
+   "ref": "LED4",
+   "x": 27.9189,
+   "y": 44.5117,
+   "rot": -180.0,
+   "w": 5.0,
+   "h": 5.0,
+   "t": 1.6,
+   "z_top": 10.3,
+   "z_bottom": 8.7,
+   "faces": "down"
+  },
+  {
+   "ref": "LED5",
+   "x": 65.9189,
+   "y": 56.3867,
+   "rot": -180.0,
+   "w": 5.0,
+   "h": 5.0,
+   "t": 1.6,
+   "z_top": 10.3,
+   "z_bottom": 8.7,
+   "faces": "down"
+  },
+  {
+   "ref": "LED6",
+   "x": 103.9189,
+   "y": 61.1367,
+   "rot": -180.0,
+   "w": 5.0,
+   "h": 5.0,
+   "t": 1.6,
+   "z_top": 10.3,
+   "z_bottom": 8.7,
+   "faces": "down"
+  }
+ ],
+ "leds_perkey_left": [
+  {
+   "ref": "LED7",
+   "x": 8.9189,
+   "y": 20.7617,
+   "rot": -0.0,
+   "key": "L_R0C0",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED8",
+   "x": 27.9189,
+   "y": 20.7617,
+   "rot": -0.0,
+   "key": "L_R0C1",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED9",
+   "x": 46.9189,
+   "y": 16.0117,
+   "rot": -0.0,
+   "key": "L_R0C2",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED10",
+   "x": 65.9189,
+   "y": 13.6367,
+   "rot": -0.0,
+   "key": "L_R0C3",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED11",
+   "x": 84.9189,
+   "y": 16.0117,
+   "rot": -0.0,
+   "key": "L_R0C4",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED12",
+   "x": 103.9189,
+   "y": 18.3867,
+   "rot": -0.0,
+   "key": "L_R0C5",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED13",
+   "x": 8.9189,
+   "y": 39.7617,
+   "rot": -0.0,
+   "key": "L_R1C0",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED14",
+   "x": 27.9189,
+   "y": 39.7617,
+   "rot": -0.0,
+   "key": "L_R1C1",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED15",
+   "x": 46.9189,
+   "y": 35.0117,
+   "rot": -0.0,
+   "key": "L_R1C2",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED16",
+   "x": 65.9189,
+   "y": 32.6367,
+   "rot": -0.0,
+   "key": "L_R1C3",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED17",
+   "x": 84.9189,
+   "y": 35.0117,
+   "rot": -0.0,
+   "key": "L_R1C4",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED18",
+   "x": 103.9189,
+   "y": 37.3867,
+   "rot": -0.0,
+   "key": "L_R1C5",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED19",
+   "x": 8.9189,
+   "y": 58.7617,
+   "rot": -0.0,
+   "key": "L_R2C0",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED20",
+   "x": 27.9189,
+   "y": 58.7617,
+   "rot": -0.0,
+   "key": "L_R2C1",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED21",
+   "x": 46.9189,
+   "y": 54.0117,
+   "rot": -0.0,
+   "key": "L_R2C2",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED22",
+   "x": 65.9189,
+   "y": 51.6367,
+   "rot": -0.0,
+   "key": "L_R2C3",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED23",
+   "x": 84.9189,
+   "y": 54.0117,
+   "rot": -0.0,
+   "key": "L_R2C4",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED24",
+   "x": 103.9189,
+   "y": 56.3867,
+   "rot": -0.0,
+   "key": "L_R2C5",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED25",
+   "x": 75.4189,
+   "y": 73.6367,
+   "rot": -0.0,
+   "key": "L_R3C3",
+   "offset_from_switch": [
+    0.0,
+    4.75
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED26",
+   "x": 95.1895,
+   "y": 76.2249,
+   "rot": 15.0,
+   "key": "L_R3C4",
+   "offset_from_switch": [
+    -1.229,
+    4.588
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  },
+  {
+   "ref": "LED27",
+   "x": 122.7825,
+   "y": 77.7617,
+   "rot": -60.0,
+   "key": "L_R3C5",
+   "offset_from_switch": [
+    4.114,
+    2.375
+   ],
+   "w": 3.2,
+   "h": 2.8,
+   "z_top_EST": 11.8,
+   "z_bottom_EST": 9.7,
+   "faces": "up"
+  }
+ ],
+ "leds_note": "From the KiCad file (all on B.Cu). Underglow: 6 x WS2812B 5050, chain order LED3-2-1-4-5-6, then the 21 per-key SK6812MINI-E (reverse-mounted in a PCB cutout, lens up, centre 4.75 mm toward the user from the switch centre, in the key's own rotated frame). Right half = mirror (LED28-54). Heights are EST.",
+ "light_ring_left": {
+  "z0": 6.8,
+  "z1": 14.4,
+  "material": "translucent / clear PETG or translucent PLA",
+  "note": "Rev C: the tray is two prints, an opaque tub (z 0 - RING_Z0) and a translucent ring (wall band RING_Z0 - split). The 10 case screws pass through both."
+ },
+ "rev": "C",
  "battery_pocket_left": {
-  "x": 62.0,
-  "y": 36.5,
-  "w": 36.0,
-  "h": 46.0,
+  "x": 84.92,
+  "y": 31.5,
+  "w": 31.5,
+  "h": 52.5,
   "depth": 1.4,
   "floor_z": 1.0,
   "max_battery_mm": [
-   34.0,
-   44.0,
-   4.5
+   31.0,
+   52.0,
+   6.5
   ],
-  "recommended_cell": "4.0 mm thick, 402030 / 403035 / 403040 class (gets 1.5 mm air)",
-  "note": "x,y = centre. Max MEASURED cell thickness 4.5 mm incl. protection board and tape keeps 1.0 mm air: pocket floor z=1.0, hot-swap socket bottoms z=6.5. 5 mm cells (502030/503040) are not recommended. Put one layer of Kapton tape on the cell's top face and over the solder joints above the pocket."
+  "recommended_cell": "6.0 x 30 x 48-50 mm, 603048 / 603050 class, ~900-1000 mAh, protected, JST-PH 2.0 (gets 1.5 mm air)",
+  "demo_cell_mm": [
+   30.0,
+   50.0,
+   6.0
+  ],
+  "under": "column 4 (R / F / V keys), between the underglow LED columns 3 and 5",
+  "note": "x,y = centre. Max MEASURED cell thickness 6.5 mm incl. protection board and tape keeps 1.0 mm air: pocket floor z=1.0, hot-swap socket bottoms z=8.5. 34 mm wide cells (603450) do not fit: they would cover an underglow LED. Put one layer of Kapton tape on the cell's top face and over the solder joints above the pocket."
  },
  "wire_route_left": {
   "pcb_hole": [
    116.681,
    54.486
   ],
-  "pcb_hole_d": 4.3,
+  "pcb_hole_d": 2.2,
+  "wire": "2 wires (B+ to the switch, B- to the battery), 28 AWG silicone (OD <= 1.0 mm) or 30 AWG; the hole is 2.2 mm (Rev B.1 wrongly said 4.3 mm), so 26 AWG does NOT fit two-up",
   "groove_w": 3.0,
   "groove_depth": 1.0,
   "groove_paths": [
@@ -1289,7 +1735,7 @@
      54.49
     ],
     [
-     79.0,
+     99.67,
      50.49
     ]
    ],
@@ -1304,7 +1750,7 @@
     ]
    ]
   ],
-  "note": "B+ (switch COM) and B- leave the controller, drop through this unused Corne M2 hole (open area under the OLED tower) and run in 3 x 1 mm floor grooves to the battery pocket and the power-switch pocket. 26-28 AWG silicone wire; B+ to switch ~6 cm, battery leads ~10 cm."
+  "note": "B+ (switch COM) and B- leave the controller, drop through this unused Corne M2 hole (open area under the OLED tower) and run in 3 x 1 mm floor grooves to the battery pocket and the power-switch pocket. B+ to switch ~8 cm, battery leads ~6 cm (Rev C)."
  },
  "power_switch_left": {
   "x": 101.979,
@@ -1325,7 +1771,7 @@
  "usb_slot_left": {
   "x": 123.624,
   "y": 3.252,
-  "z_center": 12.27,
+  "z_center": 14.27,
   "w": 14.0,
   "h": 10.0,
   "plug_envelope": [
@@ -1353,21 +1799,21 @@
   "floor": 0.0,
   "floor_top": 2.4,
   "battery_pocket_floor": 1.0,
-  "socket_bottom": 6.5,
-  "pcb_bottom": 8.3,
-  "pcb_top": 9.9,
-  "plate_bottom": 13.4,
-  "plate_top": 14.9,
-  "tray_top_split": 12.4,
-  "case_top": 17.9,
-  "controller_bottom_EST": 13.9,
-  "controller_top_EST": 15.5,
-  "usb_center_EST": 12.27,
-  "oled_bottom_EST": 16.9,
-  "oled_top_EST": 19.7,
-  "tower_roof_under": 21.2,
-  "oled_cover_bottom": 22.4,
-  "tower_top": 23.9
+  "socket_bottom": 8.5,
+  "pcb_bottom": 10.3,
+  "pcb_top": 11.9,
+  "plate_bottom": 15.4,
+  "plate_top": 16.9,
+  "tray_top_split": 14.4,
+  "case_top": 19.9,
+  "controller_bottom_EST": 15.9,
+  "controller_top_EST": 17.5,
+  "usb_center_EST": 14.27,
+  "oled_bottom_EST": 18.9,
+  "oled_top_EST": 21.7,
+  "tower_roof_under": 23.2,
+  "oled_cover_bottom": 24.4,
+  "tower_top": 25.9
  },
  "right_half": "mirror of left across x = 137.180 (x_right = 274.359 - x_left). Measured from paired footprints (spread 0.043 mm). Non-mirrored parts: none of the mechanical features differ; the controller is mounted the same way on both halves (components facing the PCB) so its USB-C sits at the same height. Do NOT mirror any text/logo; the case carries only an engraved L / R on the underside, generated unmirrored.",
  "demo_layout": {

@@ -36,7 +36,10 @@ COLORS = {  # name: (rgba 0-1, metallic, roughness, material hint)
     "oled-pcb": ((0.05, 0.15, 0.45, 1), 0.1, 0.5, "OLED module PCB"),
     "oled-glass": ((0.01, 0.01, 0.01, 1), 0.0, 0.05, "OLED glass"),
     "oled-screen": ((0.35, 0.85, 1.0, 1), 0.0, 0.3, "OLED active area (emissive in demo)"),
-    "battery": ((0.80, 0.80, 0.82, 1), 0.6, 0.35, "LiPo pouch 403040 placeholder (4 mm)"),
+    "battery": ((0.80, 0.80, 0.82, 1), 0.6, 0.35, "LiPo pouch 603050 placeholder (6 x 30 x 50 mm)"),
+    "ring": ((0.85, 0.88, 0.92, 0.45), 0.0, 0.25, "light ring: translucent / clear PETG (printed), glows from the underglow"),
+    "led-underglow": ((0.97, 0.97, 0.94, 1), 0.0, 0.3, "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo"),
+    "led-perkey": ((0.97, 0.97, 0.94, 1), 0.0, 0.3, "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch"),
     "power-switch": ((0.25, 0.25, 0.28, 1), 0.5, 0.4, "slide switch"),
     "gasket": ((0.95, 0.55, 0.15, 1), 0.0, 0.9, "PORON / silicone strip"),
     "foot": ((0.15, 0.15, 0.15, 1), 0.0, 0.9, "rubber foot"),
@@ -111,9 +114,15 @@ def placeholders(lay):
     add("oled-pcb", "oled-pcb", ex(rbox(o['x'], o['y'], o['w'], o['h']), z['oled_bottom'], z['oled_bottom'] + 1.2))
     add("oled-glass", "oled-glass", ex(rbox(o['x'], o['y'] - 2.5, 11.5, 30.0), z['oled_bottom'] + 1.2, z['oled_top']))
     add("oled-screen", "oled-screen", ex(rbox(o['x'], o['active_center_y'], o['active_w'], o['active_h']), z['oled_top'], z['oled_top'] + 0.05))
-    # battery 403040 (4 x 30 x 40) in the pocket
+    # battery 603050 (6 x 30 x 50) in the pocket (Rev C)
     bx, by = lay['batt_c']
-    add("battery", "battery", ex(rbox(bx, by, 30.0, 40.0, 1.0), z['batt_pocket_floor'], z['batt_pocket_floor'] + 4.0))
+    bw, bl, bt = P.BATT_NOM
+    add("battery", "battery", ex(rbox(bx, by, bw, bl, 1.0), z['batt_pocket_floor'], z['batt_pocket_floor'] + bt))
+    # RGB LEDs from the KiCad file (Rev C demo nodes)
+    for i, e in enumerate(g['leds_underglow_left']):
+        add("led-underglow", f"led-ug-L{i + 1}", ex(rbox(e['x'], e['y'], 5.0, 5.0, 0.3), z['pcb_bottom'] - 1.6, z['pcb_bottom']))
+    for e in g['leds_perkey_left']:
+        add("led-perkey", f"led-key-{e['key']}", ex(rbox(e['x'], e['y'], 3.2, 2.8, 0.2, e['rot']), z['pcb_bottom'] - 0.6, z['pcb_top'] - 0.1))
     # power switch
     px, py = lay['psw_x'], lay['psw_wall_y']
     add("power-switch", "power-switch", trimesh.util.concatenate([
@@ -134,6 +143,9 @@ def right_name(name):
     """keycap-L_R0C0 -> keycap-R_R0C11 (mirror: right col = 11 - left col)."""
     import re
     m = re.match(r"(.*)-L_R(\d)C(\d+)$", name)
+    mu = re.match(r"led-ug-L(\d+)$", name)
+    if mu:
+        return f"led-ug-R{mu.group(1)}"
     if not m:
         return name + "-R"
     return f"{m.group(1)}-R_R{m.group(2)}C{11 - int(m.group(3))}"
@@ -187,7 +199,7 @@ def main():
     # printed / cut parts
     for half in ("L", "R"):
         pos = (0, 0, 0) if half == "L" else (shift_R, 0, 0)
-        for nm, kind in (("tray", "tray"), ("frame", "frame"), ("plate", "plate"), ("oled-cover", "oled-cover")):
+        for nm, kind in (("tray", "tray"), ("ring", "ring"), ("frame", "frame"), ("plate", "plate"), ("oled-cover", "oled-cover")):
             fn = f"{nm}-{half}.stl"
             m = trimesh.load(os.path.join(OUT, fn))
             push(f"{nm}-{half}", m, kind, fn, pos, "case", half)
@@ -203,9 +215,11 @@ def main():
             merged = trimesh.util.concatenate([m for _, m in meshes])
             fn = f"assembly/{kind}-{half}.stl"
             merged.export(os.path.join(OUT, fn))
-            if kind in ("keycap", "switch-stem"):   # keep keys individually addressable in the GLB
+            if kind in ("keycap", "switch-stem", "led-underglow", "led-perkey"):   # individually addressable in the GLB
                 for name, m in meshes:
                     push(right_name(name) if half == "R" else name, m, kind, fn, (0, 0, 0), "placeholder", half)
+                    # the STL is shared by all items of this kind: give each node its own placed box (CAD axes, mm)
+                    manifest["parts"][-1]["bbox_cad"] = [[round(float(v), 3) for v in r] for r in m.bounds]
             else:
                 push(f"{kind}-{half}", merged, kind, fn, (0, 0, 0), "placeholder", half)
     scene.export(os.path.join(OUT, "assembly.glb"))

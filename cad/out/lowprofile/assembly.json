@@ -8,24 +8,24 @@
   "floor": 0.0,
   "floor_top": 2.4,
   "batt_pocket_floor": 1.0,
-  "batt_top_max": 5.5,
-  "socket_bottom": 6.5,
-  "pcb_bottom": 8.3,
-  "pcb_top": 9.9,
-  "plate_top": 14.9,
-  "plate_bottom": 13.4,
-  "split": 12.4,
-  "tab_pocket_top": 15.9,
-  "case_top": 17.9,
-  "ctrl_bottom": 13.9,
-  "ctrl_top": 15.5,
-  "usb_bottom": 10.64,
-  "usb_center": 12.27,
-  "oled_bottom": 16.9,
-  "oled_top": 19.7,
-  "tower_roof_under": 21.2,
-  "cover_bottom": 22.4,
-  "tower_top": 23.9
+  "batt_top_max": 7.5,
+  "socket_bottom": 8.5,
+  "pcb_bottom": 10.3,
+  "pcb_top": 11.9,
+  "plate_top": 16.9,
+  "plate_bottom": 15.4,
+  "split": 14.4,
+  "tab_pocket_top": 17.9,
+  "case_top": 19.9,
+  "ctrl_bottom": 15.9,
+  "ctrl_top": 17.5,
+  "usb_bottom": 12.64,
+  "usb_center": 14.27,
+  "oled_bottom": 18.9,
+  "oled_top": 21.7,
+  "tower_roof_under": 23.2,
+  "cover_bottom": 24.4,
+  "tower_top": 25.9
  },
  "parts": [
   {
@@ -37,6 +37,21 @@
    "color": "#141416",
    "opacity": 1,
    "material": "PETG matte black (printed)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "ring-L",
+   "file": "ring-L.stl",
+   "kind": "ring",
+   "half": "L",
+   "group": "case",
+   "color": "#d8e0ea",
+   "opacity": 0.45,
+   "material": "light ring: translucent / clear PETG (printed), glows from the underglow",
    "position": [
     0,
     0,
@@ -97,6 +112,21 @@
    "color": "#141416",
    "opacity": 1,
    "material": "PETG matte black (printed)",
+   "position": [
+    48.143,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "ring-R",
+   "file": "ring-R.stl",
+   "kind": "ring",
+   "half": "R",
+   "group": "case",
+   "color": "#d8e0ea",
+   "opacity": 0.45,
+   "material": "light ring: translucent / clear PETG (printed), glows from the underglow",
    "position": [
     48.143,
     0,
@@ -251,6 +281,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     6.169,
+     -18.762,
+     23.5
+    ],
+    [
+     11.669,
+     -13.262,
+     27.1
+    ]
    ]
   },
   {
@@ -266,6 +308,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     25.169,
+     -18.762,
+     23.5
+    ],
+    [
+     30.669,
+     -13.262,
+     27.1
+    ]
    ]
   },
   {
@@ -281,6 +335,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     44.169,
+     -14.012,
+     23.5
+    ],
+    [
+     49.669,
+     -8.512,
+     27.1
+    ]
    ]
   },
   {
@@ -296,6 +362,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     63.169,
+     -11.637,
+     23.5
+    ],
+    [
+     68.669,
+     -6.137,
+     27.1
+    ]
    ]
   },
   {
@@ -311,6 +389,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     82.169,
+     -14.012,
+     23.5
+    ],
+    [
+     87.669,
+     -8.512,
+     27.1
+    ]
    ]
   },
   {
@@ -326,6 +416,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     101.169,
+     -16.387,
+     23.5
+    ],
+    [
+     106.669,
+     -10.887,
+     27.1
+    ]
    ]
   },
   {
@@ -341,6 +443,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     6.169,
+     -37.762,
+     23.5
+    ],
+    [
+     11.669,
+     -32.262,
+     27.1
+    ]
    ]
   },
   {
@@ -356,6 +470,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     25.169,
+     -37.762,
+     23.5
+    ],
+    [
+     30.669,
+     -32.262,
+     27.1
+    ]
    ]
   },
   {
@@ -371,6 +497,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     44.169,
+     -33.012,
+     23.5
+    ],
+    [
+     49.669,
+     -27.512,
+     27.1
+    ]
    ]
   },
   {
@@ -386,6 +524,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     63.169,
+     -30.637,
+     23.5
+    ],
+    [
+     68.669,
+     -25.137,
+     27.1
+    ]
    ]
   },
   {
@@ -401,6 +551,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     82.169,
+     -33.012,
+     23.5
+    ],
+    [
+     87.669,
+     -27.512,
+     27.1
+    ]
    ]
   },
   {
@@ -416,6 +578,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     101.169,
+     -35.387,
+     23.5
+    ],
+    [
+     106.669,
+     -29.887,
+     27.1
+    ]
    ]
   },
   {
@@ -431,6 +605,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     6.169,
+     -56.762,
+     23.5
+    ],
+    [
+     11.669,
+     -51.262,
+     27.1
+    ]
    ]
   },
   {
@@ -446,6 +632,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     25.169,
+     -56.762,
+     23.5
+    ],
+    [
+     30.669,
+     -51.262,
+     27.1
+    ]
    ]
   },
   {
@@ -461,6 +659,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     44.169,
+     -52.012,
+     23.5
+    ],
+    [
+     49.669,
+     -46.512,
+     27.1
+    ]
    ]
   },
   {
@@ -476,6 +686,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     63.169,
+     -49.637,
+     23.5
+    ],
+    [
+     68.669,
+     -44.137,
+     27.1
+    ]
    ]
   },
   {
@@ -491,6 +713,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     82.169,
+     -52.012,
+     23.5
+    ],
+    [
+     87.669,
+     -46.512,
+     27.1
+    ]
    ]
   },
   {
@@ -506,6 +740,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     101.169,
+     -54.387,
+     23.5
+    ],
+    [
+     106.669,
+     -48.887,
+     27.1
+    ]
    ]
   },
   {
@@ -521,6 +767,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     72.669,
+     -71.637,
+     23.5
+    ],
+    [
+     78.169,
+     -66.137,
+     27.1
+    ]
    ]
   },
   {
@@ -536,6 +794,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     93.051,
+     -75.005,
+     23.5
+    ],
+    [
+     99.787,
+     -68.269,
+     27.1
+    ]
    ]
   },
   {
@@ -551,6 +821,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     114.912,
+     -79.143,
+     23.5
+    ],
+    [
+     122.425,
+     -71.63,
+     27.1
+    ]
    ]
   },
   {
@@ -566,6 +848,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     310.834,
+     -18.762,
+     23.5
+    ],
+    [
+     316.334,
+     -13.262,
+     27.1
+    ]
    ]
   },
   {
@@ -581,6 +875,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     291.834,
+     -18.762,
+     23.5
+    ],
+    [
+     297.334,
+     -13.262,
+     27.1
+    ]
    ]
   },
   {
@@ -596,6 +902,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     272.834,
+     -14.012,
+     23.5
+    ],
+    [
+     278.334,
+     -8.512,
+     27.1
+    ]
    ]
   },
   {
@@ -611,6 +929,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     253.834,
+     -11.637,
+     23.5
+    ],
+    [
+     259.334,
+     -6.137,
+     27.1
+    ]
    ]
   },
   {
@@ -626,6 +956,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     234.834,
+     -14.012,
+     23.5
+    ],
+    [
+     240.334,
+     -8.512,
+     27.1
+    ]
    ]
   },
   {
@@ -641,6 +983,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     215.834,
+     -16.387,
+     23.5
+    ],
+    [
+     221.334,
+     -10.887,
+     27.1
+    ]
    ]
   },
   {
@@ -656,6 +1010,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     310.834,
+     -37.762,
+     23.5
+    ],
+    [
+     316.334,
+     -32.262,
+     27.1
+    ]
    ]
   },
   {
@@ -671,6 +1037,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     291.834,
+     -37.762,
+     23.5
+    ],
+    [
+     297.334,
+     -32.262,
+     27.1
+    ]
    ]
   },
   {
@@ -686,6 +1064,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     272.834,
+     -33.012,
+     23.5
+    ],
+    [
+     278.334,
+     -27.512,
+     27.1
+    ]
    ]
   },
   {
@@ -701,6 +1091,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     253.834,
+     -30.637,
+     23.5
+    ],
+    [
+     259.334,
+     -25.137,
+     27.1
+    ]
    ]
   },
   {
@@ -716,6 +1118,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     234.834,
+     -33.012,
+     23.5
+    ],
+    [
+     240.334,
+     -27.512,
+     27.1
+    ]
    ]
   },
   {
@@ -731,6 +1145,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     215.834,
+     -35.387,
+     23.5
+    ],
+    [
+     221.334,
+     -29.887,
+     27.1
+    ]
    ]
   },
   {
@@ -746,6 +1172,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     310.834,
+     -56.762,
+     23.5
+    ],
+    [
+     316.334,
+     -51.262,
+     27.1
+    ]
    ]
   },
   {
@@ -761,6 +1199,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     291.834,
+     -56.762,
+     23.5
+    ],
+    [
+     297.334,
+     -51.262,
+     27.1
+    ]
    ]
   },
   {
@@ -776,6 +1226,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     272.834,
+     -52.012,
+     23.5
+    ],
+    [
+     278.334,
+     -46.512,
+     27.1
+    ]
    ]
   },
   {
@@ -791,6 +1253,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     253.834,
+     -49.637,
+     23.5
+    ],
+    [
+     259.334,
+     -44.137,
+     27.1
+    ]
    ]
   },
   {
@@ -806,6 +1280,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     234.834,
+     -52.012,
+     23.5
+    ],
+    [
+     240.334,
+     -46.512,
+     27.1
+    ]
    ]
   },
   {
@@ -821,6 +1307,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     215.834,
+     -54.387,
+     23.5
+    ],
+    [
+     221.334,
+     -48.887,
+     27.1
+    ]
    ]
   },
   {
@@ -836,6 +1334,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     244.334,
+     -71.637,
+     23.5
+    ],
+    [
+     249.834,
+     -66.137,
+     27.1
+    ]
    ]
   },
   {
@@ -851,6 +1361,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     222.715,
+     -75.005,
+     23.5
+    ],
+    [
+     229.452,
+     -68.269,
+     27.1
+    ]
    ]
   },
   {
@@ -866,6 +1388,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     200.077,
+     -79.143,
+     23.5
+    ],
+    [
+     207.59,
+     -71.63,
+     27.1
+    ]
    ]
   },
   {
@@ -881,6 +1415,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     -0.081,
+     -25.012,
+     22.9
+    ],
+    [
+     17.919,
+     -7.012,
+     30.5
+    ]
    ]
   },
   {
@@ -896,6 +1442,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     18.919,
+     -25.012,
+     22.9
+    ],
+    [
+     36.919,
+     -7.012,
+     30.5
+    ]
    ]
   },
   {
@@ -911,6 +1469,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     37.919,
+     -20.262,
+     22.9
+    ],
+    [
+     55.919,
+     -2.262,
+     30.5
+    ]
    ]
   },
   {
@@ -926,6 +1496,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     56.919,
+     -17.887,
+     22.9
+    ],
+    [
+     74.919,
+     0.113,
+     30.5
+    ]
    ]
   },
   {
@@ -941,6 +1523,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     75.919,
+     -20.262,
+     22.9
+    ],
+    [
+     93.919,
+     -2.262,
+     30.5
+    ]
    ]
   },
   {
@@ -956,6 +1550,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     94.919,
+     -22.637,
+     22.9
+    ],
+    [
+     112.919,
+     -4.637,
+     30.5
+    ]
    ]
   },
   {
@@ -971,6 +1577,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     -0.081,
+     -44.012,
+     22.9
+    ],
+    [
+     17.919,
+     -26.012,
+     30.5
+    ]
    ]
   },
   {
@@ -986,6 +1604,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     18.919,
+     -44.012,
+     22.9
+    ],
+    [
+     36.919,
+     -26.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1001,6 +1631,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     37.919,
+     -39.262,
+     22.9
+    ],
+    [
+     55.919,
+     -21.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1016,6 +1658,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     56.919,
+     -36.887,
+     22.9
+    ],
+    [
+     74.919,
+     -18.887,
+     30.5
+    ]
    ]
   },
   {
@@ -1031,6 +1685,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     75.919,
+     -39.262,
+     22.9
+    ],
+    [
+     93.919,
+     -21.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1046,6 +1712,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     94.919,
+     -41.637,
+     22.9
+    ],
+    [
+     112.919,
+     -23.637,
+     30.5
+    ]
    ]
   },
   {
@@ -1061,6 +1739,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     -0.081,
+     -63.012,
+     22.9
+    ],
+    [
+     17.919,
+     -45.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1076,6 +1766,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     18.919,
+     -63.012,
+     22.9
+    ],
+    [
+     36.919,
+     -45.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1091,6 +1793,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     37.919,
+     -58.262,
+     22.9
+    ],
+    [
+     55.919,
+     -40.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1106,6 +1820,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     56.919,
+     -55.887,
+     22.9
+    ],
+    [
+     74.919,
+     -37.887,
+     30.5
+    ]
    ]
   },
   {
@@ -1121,6 +1847,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     75.919,
+     -58.262,
+     22.9
+    ],
+    [
+     93.919,
+     -40.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1136,6 +1874,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     94.919,
+     -60.637,
+     22.9
+    ],
+    [
+     112.919,
+     -42.637,
+     30.5
+    ]
    ]
   },
   {
@@ -1151,6 +1901,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     66.419,
+     -77.887,
+     22.9
+    ],
+    [
+     84.419,
+     -59.887,
+     30.5
+    ]
    ]
   },
   {
@@ -1166,6 +1928,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     85.531,
+     -82.524,
+     22.9
+    ],
+    [
+     107.306,
+     -60.749,
+     30.5
+    ]
    ]
   },
   {
@@ -1181,6 +1955,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     104.213,
+     -91.585,
+     22.9
+    ],
+    [
+     133.124,
+     -59.188,
+     30.5
+    ]
    ]
   },
   {
@@ -1196,6 +1982,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     304.584,
+     -25.012,
+     22.9
+    ],
+    [
+     322.584,
+     -7.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1211,6 +2009,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     285.584,
+     -25.012,
+     22.9
+    ],
+    [
+     303.584,
+     -7.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1226,6 +2036,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     266.584,
+     -20.262,
+     22.9
+    ],
+    [
+     284.584,
+     -2.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1241,6 +2063,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     247.584,
+     -17.887,
+     22.9
+    ],
+    [
+     265.584,
+     0.113,
+     30.5
+    ]
    ]
   },
   {
@@ -1256,6 +2090,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     228.584,
+     -20.262,
+     22.9
+    ],
+    [
+     246.584,
+     -2.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1271,6 +2117,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     209.584,
+     -22.637,
+     22.9
+    ],
+    [
+     227.584,
+     -4.637,
+     30.5
+    ]
    ]
   },
   {
@@ -1286,6 +2144,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     304.584,
+     -44.012,
+     22.9
+    ],
+    [
+     322.584,
+     -26.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1301,6 +2171,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     285.584,
+     -44.012,
+     22.9
+    ],
+    [
+     303.584,
+     -26.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1316,6 +2198,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     266.584,
+     -39.262,
+     22.9
+    ],
+    [
+     284.584,
+     -21.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1331,6 +2225,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     247.584,
+     -36.887,
+     22.9
+    ],
+    [
+     265.584,
+     -18.887,
+     30.5
+    ]
    ]
   },
   {
@@ -1346,6 +2252,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     228.584,
+     -39.262,
+     22.9
+    ],
+    [
+     246.584,
+     -21.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1361,6 +2279,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     209.584,
+     -41.637,
+     22.9
+    ],
+    [
+     227.584,
+     -23.637,
+     30.5
+    ]
    ]
   },
   {
@@ -1376,6 +2306,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     304.584,
+     -63.012,
+     22.9
+    ],
+    [
+     322.584,
+     -45.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1391,6 +2333,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     285.584,
+     -63.012,
+     22.9
+    ],
+    [
+     303.584,
+     -45.012,
+     30.5
+    ]
    ]
   },
   {
@@ -1406,6 +2360,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     266.584,
+     -58.262,
+     22.9
+    ],
+    [
+     284.584,
+     -40.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1421,6 +2387,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     247.584,
+     -55.887,
+     22.9
+    ],
+    [
+     265.584,
+     -37.887,
+     30.5
+    ]
    ]
   },
   {
@@ -1436,6 +2414,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     228.584,
+     -58.262,
+     22.9
+    ],
+    [
+     246.584,
+     -40.262,
+     30.5
+    ]
    ]
   },
   {
@@ -1451,6 +2441,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     209.584,
+     -60.637,
+     22.9
+    ],
+    [
+     227.584,
+     -42.637,
+     30.5
+    ]
    ]
   },
   {
@@ -1466,6 +2468,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     238.084,
+     -77.887,
+     22.9
+    ],
+    [
+     256.084,
+     -59.887,
+     30.5
+    ]
    ]
   },
   {
@@ -1481,6 +2495,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     215.196,
+     -82.524,
+     22.9
+    ],
+    [
+     236.971,
+     -60.749,
+     30.5
+    ]
    ]
   },
   {
@@ -1496,6 +2522,18 @@
     0,
     0,
     0
+   ],
+   "bbox_cad": [
+    [
+     189.378,
+     -91.585,
+     22.9
+    ],
+    [
+     218.289,
+     -59.188,
+     30.5
+    ]
    ]
   },
   {
@@ -1686,7 +2724,7 @@
    "group": "placeholder",
    "color": "#ccccd1",
    "opacity": 1,
-   "material": "LiPo pouch 403040 placeholder (4 mm)",
+   "material": "LiPo pouch 603050 placeholder (6 x 30 x 50 mm)",
    "position": [
     0,
     0,
@@ -1701,11 +2739,1469 @@
    "group": "placeholder",
    "color": "#ccccd1",
    "opacity": 1,
-   "material": "LiPo pouch 403040 placeholder (4 mm)",
+   "material": "LiPo pouch 603050 placeholder (6 x 30 x 50 mm)",
    "position": [
     0,
     0,
     0
+   ]
+  },
+  {
+   "name": "led-ug-L1",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     25.419,
+     -28.012,
+     8.7
+    ],
+    [
+     30.419,
+     -23.012,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L2",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     63.419,
+     -20.887,
+     8.7
+    ],
+    [
+     68.419,
+     -15.887,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L3",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     101.419,
+     -25.637,
+     8.7
+    ],
+    [
+     106.419,
+     -20.637,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L4",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     25.419,
+     -47.012,
+     8.7
+    ],
+    [
+     30.419,
+     -42.012,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L5",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     63.419,
+     -58.887,
+     8.7
+    ],
+    [
+     68.419,
+     -53.887,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L6",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     101.419,
+     -63.637,
+     8.7
+    ],
+    [
+     106.419,
+     -58.637,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R1",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     292.084,
+     -28.012,
+     8.7
+    ],
+    [
+     297.084,
+     -23.012,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R2",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     254.084,
+     -20.887,
+     8.7
+    ],
+    [
+     259.084,
+     -15.887,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R3",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     216.084,
+     -25.637,
+     8.7
+    ],
+    [
+     221.084,
+     -20.637,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R4",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     292.084,
+     -47.012,
+     8.7
+    ],
+    [
+     297.084,
+     -42.012,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R5",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     254.084,
+     -58.887,
+     8.7
+    ],
+    [
+     259.084,
+     -53.887,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R6",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     216.084,
+     -63.637,
+     8.7
+    ],
+    [
+     221.084,
+     -58.637,
+     10.3
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C0",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     7.319,
+     -22.162,
+     9.7
+    ],
+    [
+     10.519,
+     -19.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C1",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     26.319,
+     -22.162,
+     9.7
+    ],
+    [
+     29.519,
+     -19.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C2",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     45.319,
+     -17.412,
+     9.7
+    ],
+    [
+     48.519,
+     -14.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C3",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     64.319,
+     -15.037,
+     9.7
+    ],
+    [
+     67.519,
+     -12.237,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C4",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     83.319,
+     -17.412,
+     9.7
+    ],
+    [
+     86.519,
+     -14.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C5",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     102.319,
+     -19.787,
+     9.7
+    ],
+    [
+     105.519,
+     -16.987,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C0",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     7.319,
+     -41.162,
+     9.7
+    ],
+    [
+     10.519,
+     -38.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C1",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     26.319,
+     -41.162,
+     9.7
+    ],
+    [
+     29.519,
+     -38.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C2",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     45.319,
+     -36.412,
+     9.7
+    ],
+    [
+     48.519,
+     -33.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C3",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     64.319,
+     -34.037,
+     9.7
+    ],
+    [
+     67.519,
+     -31.237,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C4",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     83.319,
+     -36.412,
+     9.7
+    ],
+    [
+     86.519,
+     -33.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C5",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     102.319,
+     -38.787,
+     9.7
+    ],
+    [
+     105.519,
+     -35.987,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C0",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     7.319,
+     -60.162,
+     9.7
+    ],
+    [
+     10.519,
+     -57.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C1",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     26.319,
+     -60.162,
+     9.7
+    ],
+    [
+     29.519,
+     -57.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C2",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     45.319,
+     -55.412,
+     9.7
+    ],
+    [
+     48.519,
+     -52.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C3",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     64.319,
+     -53.037,
+     9.7
+    ],
+    [
+     67.519,
+     -50.237,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C4",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     83.319,
+     -55.412,
+     9.7
+    ],
+    [
+     86.519,
+     -52.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C5",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     102.319,
+     -57.787,
+     9.7
+    ],
+    [
+     105.519,
+     -54.987,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R3C3",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     73.819,
+     -75.037,
+     9.7
+    ],
+    [
+     77.019,
+     -72.237,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R3C4",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     93.327,
+     -77.946,
+     9.7
+    ],
+    [
+     97.052,
+     -74.503,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R3C5",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     120.843,
+     -79.774,
+     9.7
+    ],
+    [
+     124.722,
+     -75.749,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C11",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     311.984,
+     -22.162,
+     9.7
+    ],
+    [
+     315.184,
+     -19.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C10",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     292.984,
+     -22.162,
+     9.7
+    ],
+    [
+     296.184,
+     -19.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C9",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     273.984,
+     -17.412,
+     9.7
+    ],
+    [
+     277.184,
+     -14.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C8",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     254.984,
+     -15.037,
+     9.7
+    ],
+    [
+     258.184,
+     -12.237,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C7",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     235.984,
+     -17.412,
+     9.7
+    ],
+    [
+     239.184,
+     -14.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C6",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     216.984,
+     -19.787,
+     9.7
+    ],
+    [
+     220.184,
+     -16.987,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C11",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     311.984,
+     -41.162,
+     9.7
+    ],
+    [
+     315.184,
+     -38.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C10",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     292.984,
+     -41.162,
+     9.7
+    ],
+    [
+     296.184,
+     -38.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C9",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     273.984,
+     -36.412,
+     9.7
+    ],
+    [
+     277.184,
+     -33.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C8",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     254.984,
+     -34.037,
+     9.7
+    ],
+    [
+     258.184,
+     -31.237,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C7",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     235.984,
+     -36.412,
+     9.7
+    ],
+    [
+     239.184,
+     -33.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C6",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     216.984,
+     -38.787,
+     9.7
+    ],
+    [
+     220.184,
+     -35.987,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C11",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     311.984,
+     -60.162,
+     9.7
+    ],
+    [
+     315.184,
+     -57.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C10",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     292.984,
+     -60.162,
+     9.7
+    ],
+    [
+     296.184,
+     -57.362,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C9",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     273.984,
+     -55.412,
+     9.7
+    ],
+    [
+     277.184,
+     -52.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C8",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     254.984,
+     -53.037,
+     9.7
+    ],
+    [
+     258.184,
+     -50.237,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C7",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     235.984,
+     -55.412,
+     9.7
+    ],
+    [
+     239.184,
+     -52.612,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C6",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     216.984,
+     -57.787,
+     9.7
+    ],
+    [
+     220.184,
+     -54.987,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R3C8",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     245.484,
+     -75.037,
+     9.7
+    ],
+    [
+     248.684,
+     -72.237,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R3C7",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     225.45,
+     -77.946,
+     9.7
+    ],
+    [
+     229.176,
+     -74.503,
+     11.8
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R3C6",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     197.781,
+     -79.774,
+     9.7
+    ],
+    [
+     201.659,
+     -75.749,
+     11.8
+    ]
    ]
   },
   {

@@ -7,7 +7,8 @@
 #      uv downloads a private Python 3.12 and installs cad/requirements.txt into cad/.venv
 #      (~1.4 GB on disk, mostly the OpenCascade CAD kernel; 2-5 min on a good connection).
 #      Nothing is installed outside cad/.
-#   3. Builds both header-stack variants into cad/out/standard-headers/ and cad/out/lowprofile/
+#   3. Builds both header-stack variants of the Rev C case into cad/out/standard-headers/ and cad/out/lowprofile/,
+#      and the option A sandwich parts into cad/out/sandwich/,
 #      and copies the recommended one's geometry.json / assembly.* / fit / drawings to cad/out/.
 #   About 1.5 minutes on an Apple-silicon Mac after the first install.
 # Custom heights:  ECLIPSE_CTRL_SOCKET_H=7.2 ECLIPSE_OLED_H=10.6 sh cad/run_all.sh  -> cad/out/custom-ctrl7.2-oled10.6/
@@ -30,7 +31,7 @@ build_one() {
   $PY src/drawings.py      # fit-L/R.svg, drawings/*.svg
   $PY src/render.py        # previews/*.png
   $PY src/verify.py        # verify-report.json
-  [ -n "$ECLIPSE_VARIANT" ] && cp out/PRINT-CARD.md "out/$ECLIPSE_VARIANT/PRINT-CARD.md" || true
+  [ -n "$ECLIPSE_VARIANT" ] && cp out/PRINT-CARD.md out/LASER-CARD.md "out/$ECLIPSE_VARIANT/" || true
 }
 if [ -n "$ECLIPSE_CTRL_SOCKET_H$ECLIPSE_OLED_H" ]; then
   build_one
@@ -51,4 +52,7 @@ for q in d["parts"]: q["file"] = "standard-headers/" + q["file"]
 d["note"] += " Top-level copy: file paths are relative to cad/out/."
 json.dump(d, open(p, "w"), indent=1)
 PYEOF
-echo "done: out/standard-headers (recommended), out/lowprofile"
+echo "=== option A: sandwich (no printed case) ==="
+$PY src/sandwich.py      # out/sandwich/: bottom/switch plate + OLED cover DXFs, printed stops/holder, GLB, checks
+cp out/PRINT-CARD.md out/LASER-CARD.md out/sandwich/
+echo "done: out/standard-headers (recommended Rev C), out/lowprofile, out/sandwich (option A)"

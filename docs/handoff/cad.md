@@ -1,5 +1,10 @@
 # CAD handoff - Eclipse 42 Rev B
 
+> **Superseded in part by CAD Rev C** (battery revision for the RGB build): see `docs/handoff/case-revC.md`.
+> Rev C changes: 603048 cell (pocket 31.5 x 52.5 x 1.4 mm under column 4), everything +2.0 mm taller (rim 19.9, tower 29.9 / 25.9),
+> tray split into `tray` (tub) + `ring` (translucent), PCB hole fixes ((18.42, 44.51); wire hole is 2.2 mm), 78 checks per variant,
+> and the new option A sandwich build in `cad/out/sandwich/`. Numbers below are Rev B / B.1 where they differ.
+
 ## Rev B.1 changes (after review; supersedes the numbers below where they differ)
 
 **Folders.** The flat `cad/out/*.stl` set and `cad/out/variant-std-headers/` are gone. Every print file now lives in a variant folder;

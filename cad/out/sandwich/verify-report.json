@@ -1,0 +1,275 @@
+{
+ "checks": [
+  {
+   "name": "official Corne plates align with the v3.0.1 PCB (holes + switch centres)",
+   "pass": true,
+   "detail": "fit offset (-61.095, -61.106); worst residual 0.134 mm (holes 0.134 mm). Official plates are rev 2.1 (2018); hole + cutout POSITIONS in our DXFs use the v3.0.1 PCB"
+  },
+  {
+   "name": "bottom-plate-L: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 27.46 cm3, solids 1"
+  },
+  {
+   "name": "bottom-plate-R: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 27.46 cm3, solids 1"
+  },
+  {
+   "name": "switch-plate-L: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 5.88 cm3, solids 1"
+  },
+  {
+   "name": "switch-plate-R: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 5.88 cm3, solids 1"
+  },
+  {
+   "name": "oled-cover-L: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 2.21 cm3, solids 1"
+  },
+  {
+   "name": "oled-cover-R: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 2.21 cm3, solids 1"
+  },
+  {
+   "name": "battery-stop-rear-L: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 0.27 cm3, solids 1"
+  },
+  {
+   "name": "battery-stop-rear-R: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 0.27 cm3, solids 1"
+  },
+  {
+   "name": "battery-stop-front-L: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 0.22 cm3, solids 1"
+  },
+  {
+   "name": "battery-stop-front-R: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 0.22 cm3, solids 1"
+  },
+  {
+   "name": "switch-holder-L: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 0.48 cm3, solids 1"
+  },
+  {
+   "name": "switch-holder-R: watertight STL + single valid STEP solid",
+   "pass": true,
+   "detail": "volume 0.48 cm3, solids 1"
+  },
+  {
+   "name": "switch-plate-L.dxf: 21 x 14.0 mm cutouts at the switch centres + 5 standoff holes",
+   "pass": true,
+   "detail": "21 cutouts (side 14.000), 5 holes, max centre error 0.0000 mm"
+  },
+  {
+   "name": "switch plate web (cutout -> outline) >= 1.0 mm",
+   "pass": true,
+   "detail": "min 1.95 mm"
+  },
+  {
+   "name": "bottom-plate-L.dxf: holes at the 5 PCB standoff holes (+ 2 corral + 2 switch-holder holes)",
+   "pass": true,
+   "detail": "9 holes, max centre error 0.0000 mm, d 2.4"
+  },
+  {
+   "name": "bottom plate covers the PCB outline (within 1 mm all round)",
+   "pass": true,
+   "detail": "area differing 41.9 mm2 (official 2018 outline vs v3.0.1 PCB)"
+  },
+  {
+   "name": "M2 hex standoffs (3.5 mm across flats) pass the PCB's 4.3 mm holes",
+   "pass": true,
+   "detail": "corner radius 2.02 vs hole radius 2.15: 0.13 mm clearance at the corners; do NOT use 4 mm hex standoffs"
+  },
+  {
+   "name": "frame standoffs miss the switch housings between PCB and plate",
+   "pass": true,
+   "detail": "min centre -> housing 2.84 mm (corner radius 2.02)"
+  },
+  {
+   "name": "M2 x 15 standoffs leave room under the PCB for tape + the largest cell + 1.0 mm air",
+   "pass": true,
+   "detail": "PCB bottom 9.90 mm above the bottom plate (1.6 mm FR4 plate: +0.1); needs 9.80; air over a 6.0 mm cell 1.60, over a 6.5 mm cell 1.10"
+  },
+  {
+   "name": "battery (any position in the corral) stays >= 0.5 mm off every underglow LED body (plan)",
+   "pass": true,
+   "detail": "min 0.75 mm; corral inner 31.5 x 50.8 at x 46.92"
+  },
+  {
+   "name": "battery clears the frame standoffs (plan, >= 1.0 mm)",
+   "pass": true,
+   "detail": "min 1.23 mm"
+  },
+  {
+   "name": "battery is fully under the PCB and on the bottom plate",
+   "pass": true,
+   "detail": "cell area x 31.17-62.67, y 7.75-58.50"
+  },
+  {
+   "name": "every underglow LED looks straight down onto clear acrylic (nothing within LED body + 0.5 mm)",
+   "pass": true,
+   "detail": "min gap 0.25 mm from LED keep-out to corral / battery / holder / standoffs"
+  },
+  {
+   "name": "rubber feet: >= 6 mm from LED centres, clear of screw heads, on the plate, taller than the heads",
+   "pass": true,
+   "detail": "min foot -> LED 15.8 mm, -> screw 10.8 mm, feet 3.0 mm tall vs heads 2.0"
+  },
+  {
+   "name": "corral and switch holder stay below the socket bottoms / PCB-bottom pins",
+   "pass": true,
+   "detail": "corral top 6.0, holder top 9.7, pin stubs below the PCB from z 11.4"
+  },
+  {
+   "name": "switch lever face is flush with the PCB / plate inner edge (lever sticks out 1.5-4 mm)",
+   "pass": true,
+   "detail": "pocket 13.0 x 4.6 x 5.5 at y 40.0, lever face x 133.59"
+  },
+  {
+   "name": "[standard-headers] M2 x 15 cover standoffs: OLED glass -> cover air >= 1.0 mm",
+   "pass": true,
+   "detail": "OLED top z 28.3, cover underside z 29.5, air 1.20 mm"
+  },
+  {
+   "name": "[lowprofile] M2 x 12 cover standoffs: OLED glass -> cover air >= 1.0 mm",
+   "pass": true,
+   "detail": "OLED top z 24.3, cover underside z 26.5, air 2.20 mm"
+  },
+  {
+   "name": "cover covers the controller + OLED and keeps >= 0.5 mm off every keycap (plan)",
+   "pass": true,
+   "detail": "cover 20.2 x 59.8 mm; min gap to caps 0.50 mm"
+  },
+  {
+   "name": "cover: >= 1.2 mm of acrylic around each screw hole",
+   "pass": true,
+   "detail": "webs 2.06, 1.27 mm"
+  },
+  {
+   "name": "switch plate stays clear of the two cover standoffs",
+   "pass": true,
+   "detail": "min gap 1.16 mm"
+  },
+  {
+   "name": "battery wires: 2 free 1.2 mm holes (unused TRRS footprint) next to the controller, not blocked",
+   "pass": true,
+   "detail": "holes at (124.4459, 54.5237), (131.4459, 54.5237); one 30 AWG silicone wire (OD <= 0.9 mm) per hole"
+  },
+  {
+   "name": "every screw engages 2.0-4.0 mm (standoff thread EST 4 mm deep)",
+   "pass": true,
+   "detail": "switch plate (1.5) / M2x5: 3.5; bottom plate (3.0) / M2x6: 3.0; PCB (1.6) / M2x5 into cover standoff: 3.4; cover (2.0) / M2x5: 3.0; corral / holder (into PETG) M2x6: 3.0"
+  },
+  {
+   "name": "no collision battery vs battery-stop-rear",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision battery vs battery-stop-front",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision battery vs bottom-plate",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision socket vs battery-stop-rear",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision socket vs battery-stop-front",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision led-underglow vs battery-stop-front",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision power-switch vs switch-holder",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision controller vs oled-cover",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision oled-glass vs oled-cover",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision usb-c vs oled-cover",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision keycap vs oled-cover",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision keycap vs switch-plate",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision header vs switch-plate",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision pcb vs switch-holder",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision pcb vs battery-stop-rear",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision standoff vs battery-stop-front",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision standoff vs socket",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision standoff vs switch-housing",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision standoff vs keycap",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "pressed keycaps (-4 mm) clear the OLED cover",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  }
+ ],
+ "note": "CAD-model checks only (option A sandwich); nothing was cut, printed or test-fitted."
+}

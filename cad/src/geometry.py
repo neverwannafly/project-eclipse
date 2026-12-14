@@ -175,14 +175,43 @@ def build():
     trrs = {"x": L(*trrs_c)[0], "y": L(*trrs_c)[1], "w": 11.75, "h": 5.8, "kicad_ref": "J1",
             "used": False, "note": "TRRS jack footprint; not fitted on the wireless build, wall is closed there"}
 
-    holes = [L(f['x'], f['y']) for f in fps if f['lib'] == 'kbd:M2_HOLE_v2' and f['x'] < LEFT_MAX_X]
+    # Rev C fix: use the PAD position (one footprint has its hole offset from its origin) and keep the drill size.
+    # Five holes are 4.3 mm (the classic Corne standoff holes), two near the controller are 2.2 mm (OLED-cover screws).
+    holes, holes_d = [], []
+    for f in fps:
+        if f['lib'] == 'kbd:M2_HOLE_v2' and f['x'] < LEFT_MAX_X:
+            pad = f['pads'][0]
+            holes.append(L(*kicad_xform(f, pad['at'][0], pad['at'][1])))
+            holes_d.append(float(pad['drill'][0]))
+    # unused TRRS footprint J1: its two unplated 1.2 mm locating holes (free for one thin wire each)
+    j1_npth = [L(*kicad_xform(j1, p['at'][0], p['at'][1])) for p in j1['pads'] if p['type'] == 'np_thru_hole']
+
+    # RGB LEDs (all on B.Cu). Underglow WS2812B 5050 (body 5.0 x 5.0 x ~1.6, shines DOWN) and per-key
+    # SK6812MINI-E (reverse-mounted in a 3.6 x 3.1 PCB cutout, shines UP through the switch).
+    def led_list(prefix_lib):
+        out = []
+        for f in fps:
+            if f['x'] < LEFT_MAX_X and f['lib'].startswith(prefix_lib):
+                x, y = L(f['x'], f['y'])
+                out.append({"ref": f['ref'], "x": x, "y": y, "rot": round(-f['rot'], 3)})
+        return out
+    ug = led_list('LED_SMD:LED_WS2812B')
+    pk = led_list('kbd:YS-SK6812MINI-E')
+    # attach the nearest switch id to each per-key LED
+    for e in pk:
+        k = min(keys_left, key=lambda k: math.dist((k['x'], k['y']), (e['x'], e['y'])))
+        e['key'] = k['id']
+        e['offset_from_switch'] = [round(e['x'] - k['x'], 3), round(e['y'] - k['y'], 3)]
+    ug.sort(key=lambda e: int(e['ref'][3:]))
+    pk.sort(key=lambda e: int(e['ref'][3:]))
 
     pcb_left = [L(*p) for p in outline_k]
     return {
         "X0": X0, "Y0": Y0, "mirror_x": mirror_x, "mirror_spread": mirror_spread,
         "pcb_outline_left": pcb_left, "keys_left": keys_left, "keys_right": keys_right,
         "controller_left": ctrl, "oled_left": oled, "reset_left": reset, "trrs_left": trrs,
-        "pcb_holes_left": holes,
+        "pcb_holes_left": holes, "pcb_holes_d_left": holes_d, "j1_npth_left": j1_npth,
+        "leds_underglow_left": ug, "leds_perkey_left": pk,
     }
 
 

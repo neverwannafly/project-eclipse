@@ -17,7 +17,8 @@ OUT = os.environ.get("ECLIPSE_OUT", os.path.join(ROOT, "out", P.VARIANT))
 DR = os.path.join(OUT, "drawings")
 
 FONT = "Helvetica, Arial, sans-serif"
-INK = "#1d1f24"; BLUE = "#1f5fbf"; GREY = "#8a8f98"; LIGHT = "#e9ecf1"; RED = "#c0392b"; GREEN = "#2e7d4f"; ORANGE = "#d9822b"
+INK = "#1d1f24"; BLUE = "#1f5fbf"; GREY = "#8a8f98"; LIGHT = "#e9ecf1"; RED = "#c0392b"; GREEN = "#2e7d4f"; PURPLE = "#8e44c9"
+ORANGE = "#d9822b"
 
 
 class SVG:
@@ -132,6 +133,8 @@ def fit_template(lay, half, path):
     svg.path_poly(feats['psw'], tx, stroke=RED, sw=0.3)
     svg.path_poly(feats['cover'], tx, stroke=GREY, sw=0.25)
     svg.path_poly(feats['win'], tx, stroke=GREY, sw=0.25)
+    for bdy in lay['ug_bodies']:   # Rev C: underglow LEDs (under the PCB)
+        svg.path_poly(mirror_poly(bdy, mx) if half == "R" else bdy, tx, stroke=PURPLE, sw=0.3, fill="#efe3fb")
     for k in keys:
         kk = dict(k)
         if half == "R":
@@ -170,6 +173,7 @@ def fit_template(lay, half, path):
     bb = feats['batt'].bounds
     X, Y = tx((bb[0] + bb[2]) / 2, bb[3])
     svg.text(X, Y - 1.5, "battery pocket (under PCB)", 2.2, "middle", ORANGE)
+    svg.text(X, Y + 2.0, f"max cell {P.BATT_MAX_WL[0]:g} x {P.BATT_MAX_WL[1]:g} x {P.BATT_MAX_T:g}", 2.0, "middle", ORANGE)
     # scale bar + legend
     sx, sy = 14, H - 22
     svg.rect(sx, sy, 50, 3, fill=INK, sw=0.2)
@@ -182,7 +186,7 @@ def fit_template(lay, half, path):
     lx, ly = 100, H - 26
     leg = [(INK, "case outline (cut paper here to test desk footprint)"), (GREEN, "PCB outline"),
            (GREY, "18 mm keycaps  /  black: 14 mm switch holes"), (BLUE, "M2 screws (from below), controller"),
-           (RED, "USB-C slot, power switch"), (ORANGE, "battery pocket")]
+           (RED, "USB-C slot, power switch"), (ORANGE, "battery pocket (Rev C)"), (PURPLE, "underglow LEDs (keep uncovered)")]
     for i, (col, t) in enumerate(leg):
         yy = ly + i * 3.6
         svg.line(lx, yy - 0.8, lx + 6, yy - 0.8, stroke=col, sw=0.6)
@@ -225,6 +229,8 @@ def top_drawing(lay, path):
     svg.path_poly(lay['usb_slot'].intersection(co), tx, stroke=RED, sw=0.35, fill="#f9e1de")
     svg.path_poly(lay['psw_pocket'].union(lay['psw_slot']).intersection(co), tx, stroke=RED, sw=0.3, fill="#f9e1de")
     svg.path_poly(lay['batt'], tx, stroke=ORANGE, sw=0.3, dash="2,1")
+    for bdy in lay['ug_bodies']:
+        svg.path_poly(bdy, tx, stroke=PURPLE, sw=0.3, fill="#efe3fb")
     for t in lay['tabs']:
         svg.path_poly(t['poly'], tx, stroke=ORANGE, sw=0.25, fill="#fbe7cf")
     for i, (x, y) in enumerate(lay['screws']):
@@ -261,7 +267,9 @@ def top_drawing(lay, path):
         ("OLED window", f"8.5 x 26 mm over the active area; acrylic 15 x 42 x {P.OLED_COVER_T} mm"),
         ("Reset hole", f"d {P.RESET_HOLE_D} mm at ({g['reset_left']['x']:.2f}, {g['reset_left']['y']:.2f}) - use a paperclip"),
         ("Power switch", f"pocket {P.PSW_BODY[0]} x {P.PSW_BODY[1]} x {P.PSW_BODY[2]}, lever slot {P.PSW_LEVER_SLOT[0]} x {P.PSW_LEVER_SLOT[1]} at x = {lay['psw_x']:.2f}"),
-        ("Battery pocket", f"{lay['batt_wh'][0]:.0f} x {lay['batt_wh'][1]:.0f} x {P.BATT_POCKET_DEPTH} deep, centre ({lay['batt_c'][0]:.1f}, {lay['batt_c'][1]:.1f})"),
+        ("Battery pocket", f"{lay['batt_wh'][0]:g} x {lay['batt_wh'][1]:g} x {P.BATT_POCKET_DEPTH} deep, centre ({lay['batt_c'][0]:.1f}, {lay['batt_c'][1]:.1f}); cell max {P.BATT_MAX_WL[0]:g} x {P.BATT_MAX_WL[1]:g} x {P.BATT_MAX_T}"),
+        ("Underglow LEDs", "6 x WS2812B under the PCB (purple); the battery stays >= 0.5 mm off them"),
+        ("Light ring", f"tray printed as tub (z 0-{P.RING_Z0}) + translucent ring (z {P.RING_Z0}-{z['split']})"),
         ("Gasket tabs", f"{len(lay['tabs'])} tabs, {P.TAB_W:.0f} mm wide, {P.TAB_OUT} mm out (orange)"),
         ("Plate", f"{P.PLATE_T} mm, {P.SW_CUT} mm square switch holes"),
         ("Rubber feet", f"{len(lay['feet'])} recesses d {P.FOOT_D} x {P.FOOT_DEPTH} deep (bottom)"),
@@ -276,7 +284,7 @@ def top_drawing(lay, path):
                                    (RED, "USB-C slot, power switch"), (BLUE, "screws / dimensions")]):
         svg.line(tx0, ly + i * 4 - 0.9, tx0 + 7, ly + i * 4 - 0.9, stroke=col, sw=0.7)
         svg.text(tx0 + 9, ly + i * 4, t, 2.6)
-    title_block(svg, W - 150, H - 30, 135, "Case top view - left", "tray + frame + plate, Corne Cherry v3.0.1", "1.5:1 (A3)", "sheet 1/3")
+    title_block(svg, W - 150, H - 30, 135, "Case top view - left (Rev C)", "tray + ring + frame + plate, Corne Cherry v3.0.1", "1.5:1 (A3)", "sheet 1/3")
     svg.save(path, "top view")
 
 
@@ -313,10 +321,10 @@ def section_drawing(lay, path):
     svg = SVG(W, H)
     z = lay['z']; g = lay['g']
     S = 2.0  # drawing scale 2:1
-    parts = [("tray-L", "#9aa3ad", "tray (printed)"), ("frame-L", "#6c757f", "frame (printed)"),
+    parts = [("tray-L", "#9aa3ad", "tray tub (printed)"), ("ring-L", "#d9e8f3", "light ring (translucent print)"), ("frame-L", "#6c757f", "frame (printed)"),
              ("plate-L", "#c8d3dc", "plate"), ("oled-cover-L", "#3a3f47", "acrylic cover")]
     ph = [("pcb", "#2f6f4f", "PCB"), ("socket", "#444", "hot-swap socket"), ("switch-housing", "#b9b9c2", "switch"),
-          ("keycap", "#202226", "keycap"), ("battery", "#e0b050", "battery 5 mm"), ("controller", "#284a8c", "controller"),
+          ("keycap", "#202226", "keycap"), ("battery", "#e0b050", "battery 6 mm"), ("led-underglow", "#b36ae2", "underglow LED"), ("controller", "#284a8c", "controller"),
           ("usb-c", "#cfcfd4", "USB-C"), ("oled-pcb", "#3c6fd0", "OLED"), ("oled-glass", "#111", "OLED glass"),
           ("header", "#555", "sockets"), ("gasket", ORANGE, "gasket"), ("foot", "#333", "foot")]
     meshes = [(trimesh.load(os.path.join(OUT, f + ".stl")), col, lab) for f, col, lab in parts]
@@ -342,7 +350,7 @@ def section_drawing(lay, path):
         # z ladder
         zl = [("floor", z['floor']), ("floor top", z['floor_top']), ("battery pocket floor", z['batt_pocket_floor']),
               ("socket bottom", z['socket_bottom']), ("PCB bottom", z['pcb_bottom']), ("PCB top", z['pcb_top']),
-              ("tray top / split", z['split']), ("plate bottom", z['plate_bottom']), ("plate top", z['plate_top']),
+              ("tub / light ring split", P.RING_Z0), ("ring top / frame split", z['split']), ("plate bottom", z['plate_bottom']), ("plate top", z['plate_top']),
               ("case top", z['case_top']), ("tower top", z['tower_top'])]
         if axis == 0 and abs(value - lay['usb_x']) < 1:
             zl = [("floor", z['floor']), ("PCB top", z['pcb_top']), ("USB-C centre (EST)", z['usb_center']),
@@ -366,10 +374,10 @@ def section_drawing(lay, path):
     usb_x = lay['usb_x']
     draw_section(0, usb_x, 20, 50, f"Section A-A: through the controller column (x = {usb_x:.1f}), 2:1 - rear (USB slot) at the left", (-8, 100))
     bx = lay['batt_c'][0]
-    draw_section(0, bx, 20, 165, f"Section B-B: through the battery pocket and column 3 (x = {bx:.1f}), 2:1", (-8, 90))
+    draw_section(0, bx, 20, 165, f"Section B-B: through the battery pocket under column 4 (x = {bx:.1f}), 2:1", (-8, 90))
     # legend
-    lx, ly = 300, 190
-    svg.text(lx, ly - 14, f"Variant: {P.VARIANT}", 3.4, fill=RED, weight="bold")
+    lx, ly = 300, 176
+    svg.text(lx, ly - 14, f"Variant: {P.VARIANT}  (Rev {P.REV})", 3.4, fill=RED, weight="bold")
     svg.text(lx, ly - 6, "Legend", 3.4, weight="bold")
     for i, (f, col, lab) in enumerate(parts + ph):
         svg.rect(lx, ly + i * 4.2 - 2.6, 5, 3, fill=col, sw=0.15)

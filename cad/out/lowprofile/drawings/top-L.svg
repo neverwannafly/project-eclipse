@@ -99,7 +99,13 @@
 <path d="M247.754,133.394 L247.740,133.179 L247.698,132.967 L247.628,132.763 L247.533,132.569 L247.413,132.390 L247.271,132.227 L247.108,132.085 L246.929,131.965 L246.735,131.870 L246.531,131.800 L246.319,131.758 L246.104,131.744 L245.888,131.758 L245.677,131.800 L245.472,131.870 L245.279,131.965 L245.099,132.085 L244.937,132.227 L244.795,132.390 L244.675,132.569 L244.579,132.763 L244.510,132.967 L244.468,133.179 L244.454,133.394 L244.468,133.609 L244.510,133.821 L244.579,134.025 L244.675,134.219 L244.795,134.399 L244.937,134.561 L245.099,134.703 L245.279,134.823 L245.472,134.918 L245.677,134.988 L245.888,135.030 L246.104,135.044 L246.319,135.030 L246.531,134.988 L246.735,134.918 L246.929,134.823 L247.108,134.703 L247.271,134.561 L247.413,134.399 L247.533,134.219 L247.628,134.025 L247.698,133.821 L247.740,133.609 L247.754,133.394 Z " fill="none" fill-rule="evenodd" stroke="#1d1f24" stroke-width="0.25" opacity="1.0"/>
 <path d="M224.186,72.268 L245.186,72.268 L245.186,62.501 L228.474,62.502 L227.997,62.477 L227.525,62.401 L227.064,62.276 L226.619,62.102 L226.194,61.882 L225.796,61.619 L224.989,61.021 L224.186,60.540 L224.186,72.268 Z " fill="#f9e1de" fill-rule="evenodd" stroke="#c0392b" stroke-width="0.35" opacity="1.0"/>
 <path d="M192.469,68.890 L211.969,68.890 L211.969,61.975 L207.469,61.975 L207.469,59.125 L200.431,59.125 L200.018,59.106 L199.608,59.049 L199.205,58.954 L198.812,58.823 L198.433,58.657 L198.071,58.456 L197.729,58.223 L197.409,57.959 L197.384,57.936 L196.969,57.628 L196.969,61.975 L192.469,61.975 L192.469,68.890 Z " fill="#f9e1de" fill-rule="evenodd" stroke="#c0392b" stroke-width="0.3" opacity="1.0"/>
-<path d="M169.250,86.500 L169.224,86.108 L169.148,85.724 L169.022,85.352 L168.848,85.000 L168.630,84.674 L168.371,84.379 L168.076,84.120 L167.750,83.902 L167.398,83.728 L167.026,83.602 L166.642,83.526 L166.250,83.500 L118.250,83.500 L117.858,83.526 L117.474,83.602 L117.102,83.728 L116.750,83.902 L116.424,84.120 L116.129,84.379 L115.870,84.674 L115.652,85.000 L115.478,85.352 L115.352,85.724 L115.276,86.108 L115.250,86.500 L115.250,149.500 L115.276,149.892 L115.352,150.276 L115.478,150.648 L115.652,151.000 L115.870,151.326 L116.129,151.621 L116.424,151.880 L116.750,152.098 L117.102,152.272 L117.474,152.398 L117.858,152.474 L118.250,152.500 L166.250,152.500 L166.642,152.474 L167.026,152.398 L167.398,152.272 L167.750,152.098 L168.076,151.880 L168.371,151.621 L168.630,151.326 L168.848,151.000 L169.022,150.648 L169.148,150.276 L169.224,149.892 L169.250,149.500 L169.250,86.500 Z " fill="none" fill-rule="evenodd" stroke="#d9822b" stroke-width="0.3" stroke-dasharray="2,1" opacity="1.0"/>
+<path d="M200.255,72.325 L200.245,72.168 L200.214,72.014 L200.164,71.866 L200.094,71.725 L200.007,71.594 L199.904,71.476 L199.786,71.373 L199.655,71.286 L199.514,71.216 L199.366,71.166 L199.212,71.135 L199.055,71.125 L154.205,71.125 L154.048,71.135 L153.894,71.166 L153.746,71.216 L153.605,71.286 L153.474,71.373 L153.356,71.476 L153.253,71.594 L153.166,71.725 L153.096,71.866 L153.046,72.014 L153.015,72.168 L153.005,72.325 L153.005,148.675 L153.015,148.832 L153.046,148.986 L153.096,149.134 L153.166,149.275 L153.253,149.406 L153.356,149.524 L153.474,149.627 L153.605,149.714 L153.746,149.784 L153.894,149.834 L154.048,149.865 L154.205,149.875 L199.055,149.875 L199.212,149.865 L199.366,149.834 L199.514,149.784 L199.655,149.714 L199.786,149.627 L199.904,149.524 L200.007,149.406 L200.094,149.275 L200.164,149.134 L200.214,148.986 L200.245,148.832 L200.255,148.675 L200.255,72.325 Z " fill="none" fill-rule="evenodd" stroke="#d9822b" stroke-width="0.3" stroke-dasharray="2,1" opacity="1.0"/>
+<path d="M94.878,97.768 L94.878,105.268 L87.378,105.268 L87.378,97.768 L94.878,97.768 Z " fill="#efe3fb" fill-rule="evenodd" stroke="#8e44c9" stroke-width="0.3" opacity="1.0"/>
+<path d="M151.878,87.080 L151.878,94.580 L144.378,94.580 L144.378,87.080 L151.878,87.080 Z " fill="#efe3fb" fill-rule="evenodd" stroke="#8e44c9" stroke-width="0.3" opacity="1.0"/>
+<path d="M208.878,94.205 L208.878,101.705 L201.378,101.705 L201.378,94.205 L208.878,94.205 Z " fill="#efe3fb" fill-rule="evenodd" stroke="#8e44c9" stroke-width="0.3" opacity="1.0"/>
+<path d="M94.878,126.268 L94.878,133.768 L87.378,133.768 L87.378,126.268 L94.878,126.268 Z " fill="#efe3fb" fill-rule="evenodd" stroke="#8e44c9" stroke-width="0.3" opacity="1.0"/>
+<path d="M151.878,144.080 L151.878,151.580 L144.378,151.580 L144.378,144.080 L151.878,144.080 Z " fill="#efe3fb" fill-rule="evenodd" stroke="#8e44c9" stroke-width="0.3" opacity="1.0"/>
+<path d="M208.878,151.205 L208.878,158.705 L201.378,158.705 L201.378,151.205 L208.878,151.205 Z " fill="#efe3fb" fill-rule="evenodd" stroke="#8e44c9" stroke-width="0.3" opacity="1.0"/>
 <path d="M43.252,106.947 L49.252,106.947 L49.251,124.947 L43.251,124.947 L43.252,106.947 Z " fill="#fbe7cf" fill-rule="evenodd" stroke="#d9822b" stroke-width="0.25" opacity="1.0"/>
 <path d="M86.752,67.751 L86.752,73.751 L68.752,73.752 L68.752,67.752 L86.752,67.751 Z " fill="#fbe7cf" fill-rule="evenodd" stroke="#d9822b" stroke-width="0.25" opacity="1.0"/>
 <path d="M157.253,57.250 L157.253,63.250 L139.253,63.250 L139.253,57.250 L157.253,57.250 Z " fill="#fbe7cf" fill-rule="evenodd" stroke="#d9822b" stroke-width="0.25" opacity="1.0"/>
@@ -191,11 +197,11 @@
 <text x="285.000" y="93.800" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1f5fbf" font-weight="bold">S10</text>
 <text x="295.000" y="93.800" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="normal">x =   11.15   y =   67.51</text>
 <text x="285.000" y="104.000" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Case per half</text>
-<text x="310.000" y="104.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">148.8 x 106.9 mm, 17.9 mm tall at the rim, 23.9 mm at the OLED tower</text>
+<text x="310.000" y="104.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">148.8 x 106.9 mm, 19.9 mm tall at the rim, 25.9 mm at the OLED tower</text>
 <text x="285.000" y="108.600" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Wall</text>
 <text x="310.000" y="108.600" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">6.5 mm; inner face 1.0 mm outside the PCB edge</text>
 <text x="285.000" y="113.200" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">USB-C slot</text>
-<text x="310.000" y="113.200" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">14.0 x 10.0 mm, centre x = 123.62, z = 12.27</text>
+<text x="310.000" y="113.200" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">14.0 x 10.0 mm, centre x = 123.62, z = 14.27</text>
 <text x="285.000" y="117.800" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Controller</text>
 <text x="310.000" y="117.800" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">centre (123.62, 24.88), 17.8 x 33.05, USB end at y = 7.05</text>
 <text x="285.000" y="122.400" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">OLED window</text>
@@ -205,30 +211,34 @@
 <text x="285.000" y="131.600" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Power switch</text>
 <text x="310.000" y="131.600" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">pocket 13.0 x 4.6 x 5.5, lever slot 7.0 x 3.0 at x = 101.98</text>
 <text x="285.000" y="136.200" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Battery pocket</text>
-<text x="310.000" y="136.200" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">36 x 46 x 1.4 deep, centre (62.0, 36.5)</text>
-<text x="285.000" y="140.800" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Gasket tabs</text>
-<text x="310.000" y="140.800" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">8 tabs, 12 mm wide, 3.5 mm out (orange)</text>
-<text x="285.000" y="145.400" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Plate</text>
-<text x="310.000" y="145.400" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">1.5 mm, 14.0 mm square switch holes</text>
-<text x="285.000" y="150.000" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Rubber feet</text>
-<text x="310.000" y="150.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">5 recesses d 10.5 x 1.0 deep (bottom)</text>
-<line x1="285.000" y1="159.700" x2="292.000" y2="159.700" stroke="#1d1f24" stroke-width="0.7"/>
-<text x="294.000" y="160.600" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">case outline / frame opening</text>
-<line x1="285.000" y1="163.700" x2="292.000" y2="163.700" stroke="#2e7d4f" stroke-width="0.7"/>
-<text x="294.000" y="164.600" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">PCB outline (dashed)</text>
-<line x1="285.000" y1="167.700" x2="292.000" y2="167.700" stroke="#8a8f98" stroke-width="0.7"/>
-<text x="294.000" y="168.600" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">plate outline</text>
-<line x1="285.000" y1="171.700" x2="292.000" y2="171.700" stroke="#d9822b" stroke-width="0.7"/>
-<text x="294.000" y="172.600" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">gasket tabs, battery pocket</text>
-<line x1="285.000" y1="175.700" x2="292.000" y2="175.700" stroke="#c0392b" stroke-width="0.7"/>
-<text x="294.000" y="176.600" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">USB-C slot, power switch</text>
-<line x1="285.000" y1="179.700" x2="292.000" y2="179.700" stroke="#1f5fbf" stroke-width="0.7"/>
-<text x="294.000" y="180.600" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">screws / dimensions</text>
+<text x="310.000" y="136.200" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">31.5 x 52.5 x 1.4 deep, centre (84.9, 31.5); cell max 31 x 52 x 6.5</text>
+<text x="285.000" y="140.800" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Underglow LEDs</text>
+<text x="310.000" y="140.800" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">6 x WS2812B under the PCB (purple); the battery stays &gt;= 0.5 mm off them</text>
+<text x="285.000" y="145.400" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Light ring</text>
+<text x="310.000" y="145.400" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">tray printed as tub (z 0-6.8) + translucent ring (z 6.8-14.4)</text>
+<text x="285.000" y="150.000" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Gasket tabs</text>
+<text x="310.000" y="150.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">8 tabs, 12 mm wide, 3.5 mm out (orange)</text>
+<text x="285.000" y="154.600" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Plate</text>
+<text x="310.000" y="154.600" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">1.5 mm, 14.0 mm square switch holes</text>
+<text x="285.000" y="159.200" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="start" fill="#1d1f24" font-weight="bold">Rubber feet</text>
+<text x="310.000" y="159.200" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" fill="#1d1f24" font-weight="normal">5 recesses d 10.5 x 1.0 deep (bottom)</text>
+<line x1="285.000" y1="168.900" x2="292.000" y2="168.900" stroke="#1d1f24" stroke-width="0.7"/>
+<text x="294.000" y="169.800" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">case outline / frame opening</text>
+<line x1="285.000" y1="172.900" x2="292.000" y2="172.900" stroke="#2e7d4f" stroke-width="0.7"/>
+<text x="294.000" y="173.800" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">PCB outline (dashed)</text>
+<line x1="285.000" y1="176.900" x2="292.000" y2="176.900" stroke="#8a8f98" stroke-width="0.7"/>
+<text x="294.000" y="177.800" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">plate outline</text>
+<line x1="285.000" y1="180.900" x2="292.000" y2="180.900" stroke="#d9822b" stroke-width="0.7"/>
+<text x="294.000" y="181.800" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">gasket tabs, battery pocket</text>
+<line x1="285.000" y1="184.900" x2="292.000" y2="184.900" stroke="#c0392b" stroke-width="0.7"/>
+<text x="294.000" y="185.800" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">USB-C slot, power switch</text>
+<line x1="285.000" y1="188.900" x2="292.000" y2="188.900" stroke="#1f5fbf" stroke-width="0.7"/>
+<text x="294.000" y="189.800" font-family="Helvetica, Arial, sans-serif" font-size="2.6" text-anchor="start" fill="#1d1f24" font-weight="normal">screws / dimensions</text>
 <rect x="270.000" y="267.000" width="135.000" height="20.000" rx="0" fill="none" stroke="#1d1f24" stroke-width="0.35"/>
 <line x1="270.000" y1="275.000" x2="405.000" y2="275.000" stroke="#1d1f24" stroke-width="0.2"/>
 <line x1="344.250" y1="275.000" x2="344.250" y2="287.000" stroke="#1d1f24" stroke-width="0.2"/>
-<text x="272.000" y="272.600" font-family="Helvetica, Arial, sans-serif" font-size="4.0" text-anchor="start" fill="#1d1f24" font-weight="bold">Case top view - left</text>
-<text x="272.000" y="279.000" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="start" fill="#1d1f24" font-weight="normal">tray + frame + plate, Corne Cherry v3.0.1</text>
+<text x="272.000" y="272.600" font-family="Helvetica, Arial, sans-serif" font-size="4.0" text-anchor="start" fill="#1d1f24" font-weight="bold">Case top view - left (Rev C)</text>
+<text x="272.000" y="279.000" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="start" fill="#1d1f24" font-weight="normal">tray + ring + frame + plate, Corne Cherry v3.0.1</text>
 <text x="272.000" y="284.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" fill="#8a8f98" font-weight="normal">Project Eclipse 42 - Rev B  |  units: mm</text>
 <text x="346.250" y="279.000" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="start" fill="#1d1f24" font-weight="normal">scale 1.5:1 (A3)</text>
 <text x="346.250" y="284.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" fill="#8a8f98" font-weight="normal">sheet 1/3  |  2026-12-14</text>

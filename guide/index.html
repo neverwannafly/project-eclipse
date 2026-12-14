@@ -333,9 +333,10 @@ figcaption .tap{display:none}
       <li><span>Screens</span><span>0.91″ 128×32 OLED per half</span></li>
       <li><span>Lights</span><span>27 RGB LEDs per half: 21 per-key (SK6812MINI-E) + 6 underglow (WS2812B), set from the keyboard</span></li>
       <li><span>Switches</span><span>LEOBOG Reaper linear, hot-swap</span></li>
-      <li><span>Case</span><span>Printed tray + frame, gasket mount</span></li>
-      <li><span>Size per half</span><span>148.75 × 106.9 mm; 17.9 mm at the rim, 27.9 mm at the OLED tower (23.9 mm with low-profile sockets)</span></li>
-      <li><span>Budget</span><span>≈ ₹14,610–21,050 computed, RGB included; your target is ₹15,000 (see <a href="#budget">how</a>)</span></li>
+      <li><span>Case</span><span>First: a clear-acrylic sandwich on brass standoffs. Later, optionally: printed Rev C case (tub + translucent light ring + frame, gasket mount)</span></li>
+      <li><span>Battery</span><span>603048 LiPo, about 900 mAh per half: a working day with the lights at 10 % (estimate)</span></li>
+      <li><span>Size per half</span><span>Sandwich: about 134 × 92 mm. Rev C case: 148.75 × 106.9 mm; 19.9 mm at the rim, 29.9 mm at the OLED tower (25.9 mm with low-profile sockets)</span></li>
+      <li><span>Budget</span><span>≈ ₹14,810–23,350 computed, RGB and 900 mAh cells included; your target is ₹15,000 (see <a href="#budget">how</a>)</span></li>
     </ul>
   </div>
 
@@ -353,7 +354,7 @@ figcaption .tap{display:none}
     <li><a href="#stage-2"><span class="st">Ch 5 · order</span><h4>Stage 2: switches + tools</h4><p>100 Reapers, a temperature-controlled iron, a meter, calipers. Order when Stage 1B works.</p><div class="nums"><span>shopping</span><span>≈ ₹5,400–5,900</span></div></a></li>
     <li><a href="#ch-6"><span class="st">Ch 6 · Stage 3</span><h4>Order the PCBs</h4><p>JLCPCB, plus sockets, SMD diodes and the 70 RGB LEDs. Then wait.</p><div class="nums"><span>1 h + 1–3 wk wait</span><span>≈ ₹3,510–6,300</span></div></a></li>
     <li><a href="#stage-4"><span class="st">When PCBs ship · order</span><h4>Stages 4 + 5</h4><p>Case hardware, caps, batteries, plate. Order both the day JLCPCB ships, so they arrive with the boards.</p><div class="nums"><span>shopping</span><span>≈ ₹2,600–4,750</span></div></a></li>
-    <li><a href="#ch-7"><span class="st">Ch 7 · PCBs here</span><h4>Case</h4><p>Measure the controller and OLED heights, then your friend prints the case.</p><div class="nums"><span>1 weekend</span><span>filament</span></div></a></li>
+    <li><a href="#ch-7"><span class="st">Ch 7 · PCBs here</span><h4>Case</h4><p>First a quick sandwich (clear acrylic + standoffs), later the printed Rev C case if you want it.</p><div class="nums"><span>1–3 days</span><span>acrylic</span></div></a></li>
     <li><a href="#ch-8"><span class="st">Ch 8 · build</span><h4>Solder both halves</h4><p>Diodes, controller sockets, the 27 LEDs, hot-swap sockets, OLED, battery, with a test after each group.</p><div class="nums"><span>3–4 evenings/half</span><span>–</span></div></a></li>
     <li><a href="#ch-9"><span class="st">Ch 9–10 · finish</span><h4>Firmware, assembly, sound</h4><p>Flash both halves, pair, close the case, tune it.</p><div class="nums"><span>2 evenings</span><span>–</span></div></a></li>
   </ol>
@@ -750,7 +751,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <div><dt>You need</dt><dd>A printer (or a print shop), a ruler, scissors. Optional: one switch and keycap.</dd></div>
   </dl>
   <figure class="wide"><a class="zoom" href="assets/cad/fit-L.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/cad/fit-L.svg" alt="Paper fit template for the left half: key squares, controller, USB-C, power switch and battery pocket outlines, and a 50 mm scale bar."></div></a>
-  <figcaption><b>fit-L.svg</b> (A4 landscape, 1:1). It shows every key, the controller, the USB-C, the power switch and the battery pocket under the PCB. <span class="fn">cad/out/fit-L.svg · cad/out/fit-R.svg</span></figcaption></figure>
+  <figcaption><b>fit-L.svg</b> (A4 landscape, 1:1). It shows every key, the controller, the USB-C, the power switch and the Rev C battery pocket under the PCB (column 4) and the six underglow LEDs. <span class="fn">cad/out/fit-L.svg · cad/out/fit-R.svg</span></figcaption></figure>
   <ol class="steps">
     <li>Open <code>cad/out/fit-L.svg</code> in Google Chrome (drag the file onto a Chrome window).</li>
     <li>Press <kbd>⌘</kbd> <kbd>P</kbd>. Set <b>Paper size: A4</b> and <b>Layout: Landscape</b>.</li>
@@ -766,7 +767,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li><b>Bar is 47–48 mm:</b> the printer shrank it to fit. Find the "Fit to page" or "Scale" setting again, or save as PDF and print that from Preview with <b>Scale 100%</b>.</li>
     <li><b>The thumb fan feels cramped:</b> that's the stock Corne layout, and the PCB can't change. You can still remap which thumb does what in Chapter 9.</li>
   </ul></div></details>
-  <p>While you're here: send your friend <code>cad/out/standard-headers/coupon.stl</code> and the print card (Chapter 7). The coupon is a 15-minute print that tells you which switch hole and insert hole size suit their printer. Its two checks need parts you don't own yet: Check 1 needs one switch (Stage 2), and Check 2 needs the M2 inserts (Stage 4). Do the checks when they arrive, or buy a small insert pack early (≈ ₹250).</p>
+  <p>While you're here: send your friend the print card (Chapter 7). For option A (the sandwich, built first) they print only four small parts. For option B (the Rev C case) send <code>cad/out/standard-headers/coupon.stl</code> early. The coupon is a 15-minute print that tells you which switch hole and insert hole size suit their printer. Its two checks need parts you don't own yet: Check 1 needs one switch (Stage 2), and Check 2 needs the M2 inserts (Stage 4). Do the checks when they arrive, or buy a small insert pack early (≈ ₹250).</p>
   <div class="callout done"><span class="lbl">Done when</span>Both prints measure true on the 50 mm bar, and the layout feels comfortable under your hands.</div>
 </section>
 
@@ -777,7 +778,7 @@ eclipse_breadboard.uf2</code></pre></div>
   <p class="ch-lede">Six small orders instead of one big one. Each stage proves the next is worth paying for. Prices were checked on 2026-12-14. Stock and prices change weekly, so check each listing before you pay.</p>
   <dl class="meta">
     <div><dt>Goal</dt><dd>Buy the right part the first time.</dd></div>
-    <div><dt>Budget</dt><dd>≈ ₹14,610–21,050 in total with the RGB LEDs, computed from the rows. Your target is ₹15,000: see "Staying under ₹15,000".</dd></div>
+    <div><dt>Budget</dt><dd>≈ ₹14,810–23,350 in total with the RGB LEDs and the 900 mAh batteries, computed from the rows. Your target is ₹15,000: see "Staying under ₹15,000".</dd></div>
     <div><dt>When</dt><dd>Stage 1 today · Stage 2 when Stage 1B works · Stage 3 after the paper test · Stages 4 + 5 when the PCBs ship</dd></div>
     <div><dt>Shops</dt><dd>Probots, Robu, Robocraze, Computech, Meckeys, Zbotic, JLCPCB, Amazon.in, a local laser shop</dd></div>
     <div class="wide"><dt>How to read the ₹ column</dt><dd><span class="tag o">O</span> observed: someone saw that price on the listing on 2026-12-14. <span class="tag e">E</span> estimate: nobody saw it. <span class="tag s">S</span> search-result snippet only. Indian shops show prices including GST. JLCPCB prices are in USD, without duty.</dd></div>
@@ -787,9 +788,9 @@ eclipse_breadboard.uf2</code></pre></div>
   <ol style="margin:.3rem 0 0;padding-left:1.2rem">
     <li><b>OLED: buy the 4-pin I²C module</b> (GND VCC SCL SDA on a small board). Not the bare 14-pin panel, which Robu sells at a similar price. Its pins are usually in the opposite order to the Corne header, so you will match them by label (8.7).</li>
     <li><b>SMD diodes: SOD-123</b> (1N4148<b>W</b>). Not SOD-323 (1N4148<b>WS</b>, too small) and not MiniMELF / SOD-80.</li>
-    <li><b>LiPo: protected</b> (a little protection board under the tape), and no bigger than <b>34 × 44 × 4.5 mm</b>, measured with its tape and protection board. Buy a <b>4 mm</b> cell (402030, 403035, 403040). Reject 5 mm cells (502030, 503040) now, as well as 602040, 902030 and every 18650.</li>
+    <li><b>LiPo: protected</b> (a little protection board under the tape), size <b>603048</b> (6 × 30 × 48 mm, about 900 mAh). Measured with its tape and protection board it must be no bigger than <b>31 × 50 × 6.5 mm</b> (that fits both case options). <b>Width matters most:</b> a 603450 (34 mm wide) covers an underglow LED. Reject 8 mm cells and every 18650. JST red/black order differs between sellers, so check polarity with the meter (8.8).</li>
     <li><b>Keyboard controllers need round male pins</b> to fit machine-pin sockets. Square pins ruin the sockets. Square pins go only on the breadboard board.</li>
-    <li><b>Screws: M2 × 12, socket head or pan head, NOT countersunk.</b> 10 per half. A 10 mm screw barely grips, and a 14 mm screw hits the top of the frame.</li>
+    <li><b>Screws depend on the case option.</b> Option A (sandwich): M2 × 5 and M2 × 6, 9 of each per half, with M2 × 15 standoffs that are <b>no more than 3.5 mm across the hex</b>. Option B (Rev C case): M2 × 12, socket or pan head, NOT countersunk, 10 per half. Never countersunk.</li>
     <li><b>PCB files: crkbd tag <code>v3-final</code></b> (release <code>corne-cherry-v3.0.1</code>), never <code>main</code>. <code>main</code> is now Corne v4 with an RP2040 chip and no Pro Micro footprint. It's the wrong board.</li>
     <li><b>Customs: India's duty-free threshold is $0.</b> Any import can be charged duty + IGST at delivery. Couriers (DHL/UPS/FedEx) ask for <a class="term" href="#g-kyc"><b>KYC</b></a> (Aadhaar/PAN) by email or WhatsApp. Answer quickly or the parcel waits.</li>
     <li><b>Hot-swap sockets must be MX</b> (Kailh CPG151101S11), not Choc. The colour doesn't matter.</li>
@@ -843,13 +844,15 @@ eclipse_breadboard.uf2</code></pre></div>
     <tr><td>Customs duty, IGST and courier clearance</td><td class="num">–</td><td>India's duty-free threshold is $0. Paid to the courier on delivery.</td><td>courier</td><td class="num">500–1,500 <span class="tag e">E</span></td></tr>
       <tr><td>SK6812MINI-E RGB LEDs, reverse-mount (per-key)</td><td class="num">50</td><td>You need 42 (21 per half); 8 are spares. Must say <b>MINI-E</b>. Bare parts in a bag or on tape. Tiny (about 3.2 × 2.8 mm) and easy to lose.</td><td>Meckeys · Robu · Amazon.in (search "SK6812 MINI-E") · <a href="https://www.lcsc.com/product-detail/C5149201.html" target="_blank" rel="noopener">LCSC C5149201</a> if you place an LCSC order (≈ $0.05–0.09 each <span class="tag s">S</span>)</td><td class="num">500–1,000 <span class="tag e">E</span></td></tr>
       <tr><td>WS2812B 5050 SMD RGB LEDs (underglow)</td><td class="num">20</td><td>You need 12 (6 per half); 8 are spares. <b>Bare 5 × 5 mm 4-pad chip.</b> They are first in the chain, so all 6 per half must be fitted.</td><td>Robu · Robocraze · Amazon.in (search "WS2812B 5050 SMD LED chip")</td><td class="num">160–300 <span class="tag e">E</span></td></tr>
+    <tr><td><b>Option A:</b> official Corne FR4 switch plate, same JLCPCB order</td><td class="num">5</td><td>Upload <code>plates-top-gerber.zip</code> from the same release as a second item (Chapter 6). 1.6 mm FR4, any colour. One design for both halves (flip one). Skip it for option B.</td><td><a href="https://jlcpcb.com" target="_blank" rel="noopener">jlcpcb.com</a></td><td class="num">800–1,500 <span class="tag e">E</span></td></tr>
     </tbody>
-    <tfoot><tr><td colspan="4">Stage 3 subtotal (sum of the rows)</td><td class="num">≈ 3,510–6,300</td></tr></tfoot>
+    <tfoot><tr><td colspan="4">Stage 3 subtotal (sum of the rows; + 800–1,500 for the option A plate)</td><td class="num">≈ 3,510–6,300</td></tr></tfoot>
   </table></div>
   <aside class="callout why"><span class="lbl">Why? The LEDs are in Stage 3</span>The Corne v3 PCB already has a footprint for every LED: 27 per half. You solder them right after the controller sockets and before the hot-swap sockets (Chapter 8), so they must be here when the PCBs land. Nobody saw an Indian price for either LED on 2026-12-14, so both rows are estimates. Per-key LEDs are sold in packs of 10–100; buy at least 50.</aside>
 
   <h3 id="stage-4">Stage 4 · order the day JLCPCB ships</h3>
   <p>Everything here is needed the day the boards land, so order it as soon as JLCPCB says your PCBs have shipped. Indian shops usually deliver before the courier does.</p>
+  <div class="callout warn"><span class="lbl">Pick your case option first</span>Chapter 7 has two case options. <b>Option A, the sandwich</b> (clear acrylic bottom, brass standoffs, FR4 switch plate) is the recommended first build. <b>Option B, the Rev C printed case</b>, needs inserts, M2 × 12 screws and gasket foam instead. Rows marked <b>Option A:</b> or <i>(option B only)</i> are needed for one option only; everything else is needed for both. Buying both sets costs only about ₹500–900 more.</div>
   <p class="scroll-hint">Swipe the table sideways; the ₹ column stays pinned on the right.</p>
   <div class="tbl order"><table>
     <thead><tr><th>Item</th><th class="num">Qty</th><th>Check on the listing</th><th>Where</th><th class="num">₹</th></tr></thead>
@@ -857,20 +860,24 @@ eclipse_breadboard.uf2</code></pre></div>
       <tr><td>Round (machine-pin) female header, 40-pin</td><td class="num">2 strips</td><td>Round turned contacts, 2.54 mm. Cut 4 × 12-pin pieces. Standard height (about 8.5 mm controller gap).</td><td><a href="https://zbotic.in/product/40pin-2-54mm-single-row-round-female-pin-header-1pcs/" target="_blank" rel="noopener">Zbotic AI3985</a> · low-profile Mill-Max via <a href="https://www.mouser.in/en/c/connectors/ic-component-sockets/?b=Mill-Max" target="_blank" rel="noopener">Mouser India</a> (not priced)</td><td class="num">59 <span class="tag o">O</span></td></tr>
       <tr><td>Round male pins</td><td class="num">2 strips</td><td>Must fit the round sockets (or Mill-Max 3320 pins). Solder to the 2 <b>keyboard</b> controllers. <b>Free alternative</b> (from the original Corne guide): clipped legs of 1N4148 diodes from the Stage 1 bag. They fit machine-pin sockets.</td><td>Zbotic / Amazon.in ("round male header 2.54 machine pin")</td><td class="num">0–120 <span class="tag e">E</span></td></tr>
       <tr><td>Female header 40×1 (OLED socket)</td><td class="num">1 strip</td><td>Cut 2 × 4-pin pieces</td><td><a href="https://robocraze.com/products/40x1-female-berg-strip" target="_blank" rel="noopener">Robocraze</a></td><td class="num">12 <span class="tag o">O</span></td></tr>
-      <tr><td>M2 heat-set inserts</td><td class="num">30</td><td><b>OD 3.2 mm</b>, length 3–4 mm. You use 20.</td><td>Amazon.in small pack · <a href="https://robu.in/product/brass-heat-set-insert-nut-hot-melt-knurled-threaded-m2-500pcs/" target="_blank" rel="noopener">Robu 500-pc kit</a></td><td class="num">250 <span class="tag e">E</span> / 959 <span class="tag o">O</span></td></tr>
-      <tr><td>M2 × 12 screws</td><td class="num">30</td><td><b>M2 × 12, socket or pan head, NOT countersunk.</b> You use 20.</td><td>Amazon.in / Robu ("M2 x 12 socket head screw")</td><td class="num">150–300 <span class="tag e">E</span></td></tr>
-      <tr><td>Gasket sheet 1.5 mm, self-adhesive</td><td class="num">1 sheet</td><td><a class="term" href="#g-poron">PORON</a>, silicone or EVA foam. Cut 32 strips of about 3 × 12 mm.</td><td>Amazon.in / stationery shop (EVA ≈ ₹30–60 per A4)</td><td class="num">150–300 <span class="tag e">E</span></td></tr>
-      <tr><td>Rubber feet 10 mm</td><td class="num">12</td><td>≤ 2 mm tall. You use 10.</td><td>Amazon.in ("3M bumpon 10mm")</td><td class="num">≈ 100 <span class="tag e">E</span></td></tr>
+      <tr><td>M2 heat-set inserts <i>(option B only)</i></td><td class="num">30</td><td><b>OD 3.2 mm</b>, length 3–4 mm. You use 20.</td><td>Amazon.in small pack · <a href="https://robu.in/product/brass-heat-set-insert-nut-hot-melt-knurled-threaded-m2-500pcs/" target="_blank" rel="noopener">Robu 500-pc kit</a></td><td class="num">250 <span class="tag e">E</span> / 959 <span class="tag o">O</span></td></tr>
+      <tr><td>M2 × 12 screws <i>(option B only)</i></td><td class="num">30</td><td><b>M2 × 12, socket or pan head, NOT countersunk.</b> You use 20.</td><td>Amazon.in / Robu ("M2 x 12 socket head screw")</td><td class="num">150–300 <span class="tag e">E</span></td></tr>
+      <tr><td>Gasket sheet 1.5 mm, self-adhesive <i>(option B only)</i></td><td class="num">1 sheet</td><td><a class="term" href="#g-poron">PORON</a>, silicone or EVA foam. Cut 32 strips of about 3 × 12 mm.</td><td>Amazon.in / stationery shop (EVA ≈ ₹30–60 per A4)</td><td class="num">150–300 <span class="tag e">E</span></td></tr>
+      <tr><td>Rubber feet 10 mm <i>(option B only)</i></td><td class="num">12</td><td>≤ 2 mm tall. You use 10.</td><td>Amazon.in ("3M bumpon 10mm")</td><td class="num">≈ 100 <span class="tag e">E</span></td></tr>
+      <tr><td><b>Option A:</b> M2 × 15 hex standoffs, female–female</td><td class="num">20</td><td><b>Hex ≤ 3.5 mm across the flats</b> (they pass through the PCB's 4.3 mm holes; 4 mm ones don't). You use 14. Low-profile sockets: 4 of them become M2 × 12.</td><td>Robu / Amazon.in ("M2 x 15 brass standoff female female")</td><td class="num">150–300 <span class="tag e">E</span></td></tr>
+      <tr><td><b>Option A:</b> M2 × 5 and M2 × 6 screws</td><td class="num">25 + 25</td><td>Socket or pan head. You use 18 of each.</td><td>Robu / Amazon.in ("M2 x 5 socket head screw")</td><td class="num">160–300 <span class="tag e">E</span></td></tr>
+      <tr><td><b>Option A:</b> rubber feet, at least 3 mm tall</td><td class="num">12</td><td>Taller than the 2 mm screw heads under the plate. You use 10.</td><td>Amazon.in ("rubber bumper feet self adhesive 8mm")</td><td class="num">≈ 100 <span class="tag e">E</span></td></tr>
+      <tr><td><b>Option A:</b> double-sided foam tape, 0.5–1 mm</td><td class="num">1 roll</td><td>Holds the battery on the acrylic</td><td>Amazon.in / stationery shop</td><td class="num">≈ 80 <span class="tag e">E</span></td></tr>
       <tr><td>Blank DSA PBT keycaps, black, 1u</td><td class="num">40</td><td>DSA profile, MX stem</td><td><a href="https://meckeys.com/shop/accessories/keyboard-accessories/keycaps/blank/blank-dsa-keycaps-1u/" target="_blank" rel="noopener">Meckeys</a> (8 sets of 5)</td><td class="num">760 <span class="tag o">O</span></td></tr>
       <tr><td>Optional: accent DSA caps (any colour)</td><td class="num">0–14</td><td>The look only: grey caps on the 2 outer columns (12) and orange or red on the thumbs. DSA, MX stem. Not in the budget total.</td><td>Meckeys · Amazon.in ("blank DSA keycaps grey")</td><td class="num">not in total</td></tr>
       <tr><td>Blank DSA keycaps, black, 1.5u</td><td class="num">2</td><td>For the two inner thumbs (SPACE, ENTER). Check that the set lists 1.5u.</td><td><a href="https://www.amazon.in/YMDK-Profile-Ergodox-Preonic-Keyboard/dp/B098DVM2DT" target="_blank" rel="noopener">YMDK DSA ergo set</a> (Amazon) · Meckeys (out of stock)</td><td class="num">80–200 <span class="tag e">E</span></td></tr>
     <tr><td>Reset button, 2-pin tactile switch</td><td class="num">4</td><td>2 legs, 6.5 mm apart (Corne RSW1 footprint), sold as "6x3.5 2 pin tactile switch". Strongly recommended: once the case is closed, the paperclip hole is the easy way into the bootloader.</td><td>Robu / Robocraze / Amazon.in</td><td class="num">20–50 <span class="tag e">E</span></td></tr>
       <tr><td>1.5 mm hex key (or #1 Phillips)</td><td class="num">1</td><td>1.5 mm hex for M2 socket-head screws; #1 Phillips for M2 pan-head.</td><td>Amazon.in / hardware shop</td><td class="num">50–100 <span class="tag e">E</span></td></tr>
     </tbody>
-    <tfoot><tr><td colspan="4">Stage 4 subtotal (sum of the rows)</td><td class="num">≈ 1,650–3,000</td></tr></tfoot>
+    <tfoot><tr><td colspan="4">Stage 4 subtotal (your option's rows)</td><td class="num">≈ 1,450–3,000</td></tr></tfoot>
   </table></div>
   <aside class="callout why" id="caps-light"><span class="lbl">Why? Light with blank black caps</span>Blank black caps are solid: they are <b>not</b> shine-through, so no light comes through the top. The per-key LED sits under the switch and lights up its housing (the Reaper's top housing is listed by sellers as PC, usually clear or milky; look at yours). The light then escapes <b>around the edges of each cap and between the keys</b>. That is exactly the glow-between-black-keys look of ready-made RGB Cornes. Accent caps in grey or orange change the look but not the light.</aside>
-  <div class="callout warn"><span class="lbl">Measure before your friend prints the case</span>Once the sockets, round pins and OLED header arrive, fit them on a spare PCB and measure two heights: <b>X</b>, PCB top to controller underside (at least 3.4 mm), and <b>Y</b>, PCB top to OLED underside. With the headers listed here, expect X ≈ 8.5 and Y ≈ 11.0, which is the recommended <code>standard-headers</code> case. <a href="#ch-7-measure">Chapter 7</a> has the table.</div>
+  <div class="callout warn"><span class="lbl">Option B only: measure before your friend prints the case</span>Once the sockets, round pins and OLED header arrive, fit them on a spare PCB and measure two heights: <b>X</b>, PCB top to controller underside (at least 3.4 mm), and <b>Y</b>, PCB top to OLED underside. With the headers listed here, expect X ≈ 8.5 and Y ≈ 11.0, which is the recommended <code>standard-headers</code> case. <a href="#ch-7-measure">Chapter 7</a> has the table.</div>
 
   <h3 id="stage-5">Stage 5 · order the day JLCPCB ships, too</h3>
   <p>"Last" means last to be used, not last to be ordered. The battery is needed in Chapter 8, group 6, and a laser shop takes 1–3 days.</p>
@@ -878,16 +885,18 @@ eclipse_breadboard.uf2</code></pre></div>
   <div class="tbl order"><table>
     <thead><tr><th>Item</th><th class="num">Qty</th><th>Check on the listing</th><th>Where</th><th class="num">₹</th></tr></thead>
     <tbody>
-      <tr><td>Protected 3.7 V LiPo</td><td class="num">2</td><td><b>Protection PCB</b> under the tape. <b>4 mm class</b>: 402030, 403035 or 403040 (180–500 mAh). With the lights, pick the <b>biggest that fits</b> (403040, about 400–500 mAh). A 1000 mAh cell would suit the lights better but doesn't fit this case yet (<a href="#ch-9-rgb">9.7</a>). Max <b>34 × 44 × 4.5 mm</b>, measured with the tape and protection board: measure it the day it arrives. 5 mm cells (502030, 503040) no longer fit the B.1 case. JST-PH 2.0 plug or bare leads.</td><td><a href="https://www.amazon.in/NOVEL-Rechargeable-402030-Earphones-Wearables/dp/B0H4VQM72F" target="_blank" rel="noopener">NOVEL 402030 200 mAh</a> (Amazon.in, protected, likely bare leads) · <a href="https://www.amazon.in/YTKavq-Lithium-Polymer-Rechargeable-Connector/dp/B08TTTPWJK" target="_blank" rel="noopener">YTKavq 402030 180 mAh</a> (PH 2.0 plug; protection not stated, so check under the tape) · <a href="https://robocraze.com/products/320mah-3-7v-li-po-rechargeable-battery402030" target="_blank" rel="noopener">Robocraze 402030</a> (₹161, was out of stock)</td><td class="num">300–600 <span class="tag e">E</span></td></tr>
+      <tr><td><b>Protected 3.7 V LiPo, 603048</b> (about 900 mAh)</td><td class="num">2</td><td><b>Protection PCB</b> under the tape. Size <b>603048</b>: 6 × 30 × 48 mm, typically 750–1,000 mAh (most list 900). A <b>603050</b> (≈ 1,000 mAh) is fine if its measured length fits. <b>Max with tape and protection board: 31 × 50 × 6.5 mm</b> for option A, 31 × 52 × 6.5 mm for option B. Measure it the day it arrives. <b>Don't buy a 603450</b>: at 34 mm wide it covers an underglow LED. JST-PH 2.0 plug or bare leads; the red/black order on JST plugs <b>varies by seller</b>, so check polarity with the meter (8.8). No Indian listing was checked for this size.</td><td>Robu · Robocraze · Amazon.in (search "603048 lipo protected JST PH 2.0", "603048 900mAh lipo", "603050 1000mAh lipo")</td><td class="num">700–1,400 <span class="tag e">E</span></td></tr>
       <tr><td>JST-PH 2.0 pigtails</td><td class="num">5 pairs</td><td><b>PH 2.0 mm</b> pitch, not XH 2.5 and not 1.25 mm. <b>Always needed</b>: the socket side goes to the switch and B−. With a bare-lead battery you also use the plug side on the battery.</td><td>Robocraze ("JST PH 2.0 2 pin connector with wire")</td><td class="num">55 <span class="tag o">O</span></td></tr>
-      <tr><td>SPDT slide switch</td><td class="num">4</td><td>Body about 12 × 4 mm, 3 pins at 2.54 mm. Must fit the case pocket (13 × 4.6 × 5.5 mm).</td><td><a href="https://robocraze.com/products/slide-switch-3-pin-2-way-spdt" target="_blank" rel="noopener">Robocraze SPDT</a></td><td class="num">64 <span class="tag o">O</span></td></tr>
-      <tr><td>Polycarbonate plate, 1.5 mm, laser cut</td><td class="num">2</td><td>Cut from <code>cad/out/standard-headers/plate-L.dxf</code> and <code>plate-R.dxf</code>. Many CO₂-laser shops refuse polycarbonate (it burns and yellows). If they do, ask for 1.5 mm FR4 or 1.5 mm aluminium from a CNC/PCB vendor, or keep the printed PETG plate: it works. Take the DXF on a pen drive and say "units mm, cut at 1:1, check one 14.0 mm square". Expect 1–3 days.</td><td>Local laser, signage or acrylic shop ("laser cutting near me")</td><td class="num">300–800 <span class="tag e">E</span></td></tr>
-      <tr><td>Smoked acrylic OLED window, 1.5 mm</td><td class="num">2</td><td><code>cad/out/standard-headers/oled-cover-L.dxf</code> and <code>-R.dxf</code>, 15 × 42 mm. Same shop, same job.</td><td>Local laser shop</td><td class="num">not estimated</td></tr>
-      <tr><td>Silicone wire 26–28 AWG, red + black</td><td class="num">1 m each</td><td>Flexible silicone insulation</td><td>Robocraze / Amazon.in</td><td class="num">≈ 60 <span class="tag e">E</span></td></tr>
+      <tr><td>SPDT slide switch</td><td class="num">4</td><td>Body about 12 × 4 mm, 3 pins at 2.54 mm. Must fit the case pocket or the option A holder (13 × 4.6 × 5.5 mm).</td><td><a href="https://robocraze.com/products/slide-switch-3-pin-2-way-spdt" target="_blank" rel="noopener">Robocraze SPDT</a></td><td class="num">64 <span class="tag o">O</span></td></tr>
+      <tr><td>Polycarbonate plate, 1.5 mm, laser cut <i>(option B only)</i> optional</td><td class="num">2</td><td>Cut from <code>cad/out/standard-headers/plate-L.dxf</code> and <code>plate-R.dxf</code>. Many CO₂-laser shops refuse polycarbonate (it burns and yellows). If they do, ask for 1.5 mm FR4 or 1.5 mm aluminium from a CNC/PCB vendor, or keep the printed PETG plate: it works. Take the DXF on a pen drive and say "units mm, cut at 1:1, check one 14.0 mm square". Expect 1–3 days.</td><td>Local laser, signage or acrylic shop ("laser cutting near me")</td><td class="num">300–800 <span class="tag e">E</span></td></tr>
+      <tr><td>Smoked acrylic OLED window, 1.5 mm <i>(option B only)</i></td><td class="num">2</td><td><code>cad/out/standard-headers/oled-cover-L.dxf</code> and <code>-R.dxf</code>, 15 × 42 mm. Same shop, same job.</td><td>Local laser shop</td><td class="num">not estimated</td></tr>
+      <tr><td>Silicone wire, red + black</td><td class="num">1 m each</td><td>Flexible silicone insulation. <b>28 AWG</b> for option B (two wires through one 2.2 mm hole); <b>30 AWG</b> for option A (one wire through each 1.2 mm hole).</td><td>Robocraze / Amazon.in</td><td class="num">≈ 60 <span class="tag e">E</span></td></tr>
+      <tr><td><b>Option A:</b> clear acrylic bottom plate, 3 mm, laser cut</td><td class="num">2</td><td><b>Clear</b> cast acrylic so the underglow shows. Files <code>cad/out/sandwich/bottom-plate-L/R.dxf</code>, with the <a href="#laser-card">laser card</a>.</td><td>Local laser, signage or acrylic shop</td><td class="num">300–600 <span class="tag e">E</span></td></tr>
+      <tr><td><b>Option A:</b> smoked acrylic OLED cover, 2 mm</td><td class="num">2</td><td><code>cad/out/sandwich/oled-cover-L/R.dxf</code>, about 20 × 60 mm. Same shop, same job.</td><td>Local laser shop</td><td class="num">100–200 <span class="tag e">E</span></td></tr>
       <tr><td>Heat-shrink tube, thin</td><td class="num">1 pack</td><td>For every battery-wire joint</td><td>Robocraze / Amazon.in</td><td class="num">not estimated</td></tr>
     <tr><td><a class="term" href="#g-kapton">Kapton</a> (polyimide) tape, 10–20 mm</td><td class="num">1 roll</td><td>Insulates the battery from the solder joints above it (Chapter 8, group 6)</td><td>Robu / Robocraze / Amazon.in ("kapton tape")</td><td class="num">≈ 150 <span class="tag e">E</span></td></tr>
     </tbody>
-    <tfoot><tr><td colspan="4">Stage 5 subtotal (sum of the rows)</td><td class="num">≈ 950–1,750</td></tr></tfoot>
+    <tfoot><tr><td colspan="4">Stage 5 subtotal (your option's rows)</td><td class="num">≈ 1,350–2,550</td></tr></tfoot>
   </table></div>
 
   <h3 id="budget">Budget summary and staying under ₹15,000</h3>
@@ -897,11 +906,12 @@ eclipse_breadboard.uf2</code></pre></div>
       <tr><td>1 · breadboard, solder, flux, tweezers (2 / 3 controllers)</td><td class="num">2,800</td><td class="num">3,500</td></tr>
       <tr><td>2 · switches + tools</td><td class="num">5,400</td><td class="num">5,900</td></tr>
       <tr><td>3 · PCBs, sockets, diodes, customs, 70 RGB LEDs</td><td class="num">3,510</td><td class="num">6,300</td></tr>
-      <tr><td>4 · case hardware, caps</td><td class="num">1,650</td><td class="num">3,000</td></tr>
-      <tr><td>5 · batteries, switches, plate, Kapton</td><td class="num">950</td><td class="num">1,750</td></tr>
+      <tr><td>3a · option A FR4 switch plate (0 for option B)</td><td class="num">0</td><td class="num">1,500</td></tr>
+      <tr><td>4 · case hardware, caps</td><td class="num">1,450</td><td class="num">3,000</td></tr>
+      <tr><td>5 · 900 mAh batteries, switches, plates, Kapton</td><td class="num">1,350</td><td class="num">2,550</td></tr>
       <tr><td>Shop shipping (about 4 shops)</td><td class="num">300</td><td class="num">600</td></tr>
     </tbody>
-    <tfoot><tr><td>Total (sum of the stage rows)</td><td class="num">≈ 14,610</td><td class="num">≈ 21,050</td></tr></tfoot>
+    <tfoot><tr><td>Total (sum of the stage rows)</td><td class="num">≈ 14,810</td><td class="num">≈ 23,350</td></tr></tfoot>
   </table></div>
   <p><b>Be ready for this to go over ₹15,000</b> if you buy every tool new and the PCB quote lands at the high end. Most of the money is tools (iron, meter, calipers: about ₹3,000–3,400) and the switches (₹2,171). These levers bring it well under the ceiling:</p>
   <div class="tbl" style="max-width:40rem"><table>
@@ -910,15 +920,15 @@ eclipse_breadboard.uf2</code></pre></div>
       <tr><td>Borrow the temperature-controlled iron and the multimeter</td><td class="num">≈ 2,700–3,050</td></tr>
       <tr><td>Small insert pack instead of the 500-piece kit</td><td class="num">≈ 700</td></tr>
       <tr><td>Skip the 3rd controller and move the pins (harder, see Chapter 3)</td><td class="num">699</td></tr>
-      <tr><td>Keep the printed plate instead of a laser-cut one</td><td class="num">300–800</td></tr>
+      <tr><td>Print the switch plate in PETG instead of FR4 (option A) or laser-cut PC (option B)</td><td class="num">300–1,500</td></tr>
       <tr><td>Noel 90 W iron instead of the T12</td><td class="num">345</td></tr>
       <tr><td>Borrow calipers</td><td class="num">300–400</td></tr>
       <tr><td>Skip the breadboard and M-M jumpers if your kit has them</td><td class="num">124</td></tr>
       <tr><td>Diode legs instead of round male pins</td><td class="num">60–120</td></tr>
       <tr><td>Buy the LEDs from LCSC together with other parts, if you place an LCSC order anyway</td><td class="num">≈ 200–600 (E)</td></tr>
     </tbody></table></div>
-  <p>With the first two levers alone, the low end is about ₹11,200 and the high end about ₹17,300. Leaving the LEDs out would save ₹660–1,300, but this guide treats them as part of the build. The sourcing check's single recommended cart came to ₹14,051 before shipping and customs, but it priced M2×6 or M2×8 screws (the wrong length; B.1 needs M2×12) and had no calipers, Kapton or reset buttons.</p>
-  <p class="muted"><small>Full line-by-line data: <code>bom/bom.csv</code> (40 item lines, with search terms). Listing tables with URLs: <code>bom/sourcing.md</code>. Amazon.in couldn't be checked by the sourcing agent, so open those links and check price, stock and seller rating yourself.</small></p>
+  <p>With the first two levers alone, the low end is about ₹11,400 and the high end about ₹19,600. The bigger 900 mAh cells add about ₹400–800 over the old 4 mm ones. Leaving the LEDs out would save ₹660–1,300, but this guide treats them as part of the build. The sourcing check's single recommended cart came to ₹14,051 before shipping and customs, but it priced M2×6 or M2×8 screws only (option B needs M2×12; option A needs M2×5 + M2×6 and standoffs) and had no calipers, Kapton or reset buttons.</p>
+  <p class="muted"><small>Full line-by-line data: <code>bom/bom.csv</code> (48 item lines, with search terms; each row says which option needs it). Listing tables with URLs: <code>bom/sourcing.md</code>. Amazon.in couldn't be checked by the sourcing agent, so open those links and check price, stock and seller rating yourself.</small></p>
   <div class="callout done"><span class="lbl">Done when</span>Each stage's parts have arrived and match the "Check on the listing" column.</div>
 </section>
 
@@ -935,12 +945,13 @@ eclipse_breadboard.uf2</code></pre></div>
   </dl>
   <ol class="steps">
     <li>Open the release page <a href="https://github.com/foostan/crkbd/releases/tag/corne-cherry-v3.0.1" target="_blank" rel="noopener">github.com/foostan/crkbd/releases/tag/corne-cherry-v3.0.1</a>.</li>
-    <li>Download <a href="https://github.com/foostan/crkbd/releases/download/corne-cherry-v3.0.1/corne-cherry-gerber.zip"><code>corne-cherry-gerber.zip</code></a>. Don't unzip it. (Ignore <code>plates-top-gerber.zip</code> and <code>plates-bottom-gerber.zip</code>: this build uses a laser-cut plate.)</li>
+    <li>Download <a href="https://github.com/foostan/crkbd/releases/download/corne-cherry-v3.0.1/corne-cherry-gerber.zip"><code>corne-cherry-gerber.zip</code></a>. Don't unzip it. <b>Option A:</b> also download <code>plates-top-gerber.zip</code> from the same release; it's the FR4 switch plate (see the step below). Ignore <code>plates-bottom-gerber.zip</code>: the bottom plate is clear acrylic from the laser shop, so the underglow shows.</li>
     <li>Optional check: in Terminal, run <code>shasum -a 256 ~/Downloads/corne-cherry-gerber.zip</code>. It should print <code>4290c2878d2ecd83f8ac4ca03ab3a01dcbe918127cc839ec5139fb1a2630696e</code>.</li>
     <li>Go to <a href="https://jlcpcb.com" target="_blank" rel="noopener">jlcpcb.com</a>, click <b>Order now</b>, and upload the zip. These are the board's <a class="term" href="#g-gerber">Gerber files</a>.</li>
     <li>Check the viewer: <b>one board of about 275.5 × 105.6 mm</b> holding both halves (left and right) in a breakaway frame.</li>
     <li>Set the options in the table below. Leave everything else at its default.</li>
     <li>Read the price. Expect <b>roughly $12–25</b> for 5 panels. If it says much more, re-check the quantity and the size.</li>
+    <li><b>Option A only: add the switch plate.</b> Click <b>Add new item</b> and upload <code>plates-top-gerber.zip</code>, unopened. Same settings as the PCB (FR-4, 2 layers, 1.6 mm, qty 5, any colour; black matches). It's one plate design: you flip one plate over for the right half. Expect roughly $8–15 extra (E); the shipping is shared. If the viewer shows a plate full of square holes about 133 × 91 mm, it's the right file.</li>
     <li>Choose shipping. <b>UPS</b> (≈ $9.11, 5–7 business days) is the usual sweet spot.</li>
     <li>Pay. Then watch your email and WhatsApp for the courier's <b>KYC</b> request, and answer it the same day.</li>
     <li><b>When JLCPCB marks the order "Shipped", order Stages 4 and 5</b> (Chapter 5), so the parts arrive with the boards.</li>
@@ -976,35 +987,106 @@ eclipse_breadboard.uf2</code></pre></div>
 </section>
 
 <!-- ===================================================== CH 7 -->
-<section class="chapter" id="ch-7" data-title="Printing the case" data-num="7">
+<section class="chapter" id="ch-7" data-title="The case" data-num="7">
   <p class="ch-kicker">Chapter 7 · Stage 4</p>
-  <h2>Printing the case</h2>
-  <p class="ch-lede">The case hugs the Corne outline: a printed tray at the bottom, a printed frame on top with a raised OLED tower, and a switch plate held between soft gasket strips. Your friend prints it; you measure one number first.</p>
+  <h2>The case: sandwich first, printed case later</h2>
+  <p class="ch-lede">There are two ways to hold the board, and both take the bigger 900 mAh battery. <b>Option A, the "sandwich"</b>, is the classic Corne stack: switch plate, PCB, brass standoffs and a clear acrylic bottom plate that shows off the underglow. It's quick: a laser shop cuts two plates and your friend prints four small parts. <b>Option B, the Rev C case</b>, is the printed tray-and-frame case with a translucent light ring. Build A first; print B later if you want it.</p>
   <dl class="meta">
-    <div><dt>Goal</dt><dd>Two trays, two frames and 20 heat-set inserts, ready for assembly.</dd></div>
-    <div><dt>Time</dt><dd>Coupon 15 min; case about a weekend of printer time</dd></div>
-    <div><dt>Cost</dt><dd>Filament (your friend's), inserts and screws from Stage 4</dd></div>
-    <div><dt>You need</dt><dd>A controller with round pins + socket strips, the OLED + 4-pin headers, a spare PCB, calipers (or a steel ruler), a switch (Stage 2), the Stage 4 inserts</dd></div>
+    <div><dt>Goal</dt><dd>A: two clear bottom plates, two OLED covers, 4 small prints and the standoffs. B: tub, light ring and frame per half, plus 20 heat-set inserts.</dd></div>
+    <div><dt>Time</dt><dd>A: laser shop 1–3 days, prints about 1 hour. B: coupon 15 min, case about a weekend of printer time.</dd></div>
+    <div><dt>Cost</dt><dd>A: acrylic ≈ ₹400–800 E, FR4 switch plate with the PCB order ≈ ₹800–1,500 E, standoffs and screws ≈ ₹300–600 E. B: filament (your friend's), inserts and screws from Stage 4.</dd></div>
+    <div><dt>You need</dt><dd>A: the files in <code>cad/out/sandwich/</code>, the <a href="#laser-card">laser card</a>, the <a href="#print-card">print card</a>. B: a controller with round pins + socket strips, the OLED + 4-pin header, a spare PCB, calipers, a switch, the Stage 4 inserts.</dd></div>
   </dl>
+
+  <div class="callout honest" id="case-todo"><span class="lbl">Why the case changed (Rev C)</span>
+  <p>The Rev B.1 case was drawn before the lights were added. It only took a 4 mm battery (about 400 mAh), and with the lights at 10 % that lasts only 5–11 hours. Rev C fixes that in both options:</p>
+  <ul style="margin:.3rem 0;padding-left:1.1rem">
+    <li><b>Battery:</b> a <b>603048</b> cell (6 × 30 × 48 mm, about 900 mAh, protected). That's a full working day with the lights at 10 %, and weeks with them off (<a href="#runtime">9.7</a>). The space under the PCB decided the size. The hot-swap sockets stick out 1.8 mm below the board, and the 6 underglow LEDs sit in three columns only <b>33 mm apart</b>. That's why a 34 mm-wide 603450 is too wide: it would cover an LED. A 30–31 mm wide cell fits neatly between two LED columns.</li>
+    <li><b>Light:</b> option A shines straight down through clear acrylic onto your desk. Option B has a translucent ring around the lower wall, which glows.</li>
+    <li>Nothing here has been built or printed yet. Every number comes from the CAD checks (<code>cad/out/*/verify-report.json</code>: 78 checks per Rev C folder, 54 for the sandwich, all passing).</li>
+  </ul></div>
+
+  <h3 id="ch-7-sandwich">7.1 Option A: the sandwich build (recommended first)</h3>
   <div class="figrow">
-    <figure><a class="zoom" href="assets/cad/preview-tray-L.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-tray-L.png" alt="Left tray: bottom tub with battery pocket and switch pocket."></div></a><figcaption><b>Tray</b>: battery pocket, power-switch pocket, lower USB slot, screw counterbores, feet recesses.</figcaption></figure>
+    <figure><a class="zoom" href="assets/cad/preview-sandwich-L.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-sandwich-L.png" alt="Left half as a sandwich: keycaps, switch plate, PCB, brass standoffs, clear acrylic bottom plate with rubber feet, and a smoked cover over the OLED."></div></a><figcaption><b>The sandwich</b>: switch plate on top, PCB, brass standoffs, clear acrylic bottom, and a smoked cover over the controller and OLED.</figcaption></figure>
+    <figure><a class="zoom" href="assets/cad/preview-sandwich-bottom.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-sandwich-bottom.png" alt="The sandwich seen from below through the clear plate: battery between two LED columns, purple underglow LEDs uncovered, slide switch at the inner edge."></div></a><figcaption><b>From below</b>, through the clear plate (mirror image). The battery sits between two LED columns; all 6 underglow LEDs (purple) stay uncovered. The switch holder is at the inner edge.</figcaption></figure>
+  </div>
+  <p>The battery lies flat on the acrylic, under the second column (W / S / X on the left half). Two small printed stops keep it from sliding. Five <b>M2 × 15 mm</b> standoffs run from the bottom plate, through the PCB's big holes, up to the switch plate. The PCB hangs on the switches, the classic Corne way. Two more standoffs hold a small acrylic cover over the controller and OLED.</p>
+  <aside class="callout why"><span class="lbl">Why? The heights</span>From the desk up (feet not counted): acrylic 0–3.0 · battery tape 3.0–3.5 · battery 3.5–9.5 (a 6.5 mm cell reaches 10.0) · hot-swap socket bottoms 11.1 · PCB 12.9–14.5 · switch plate 18.0–19.5. A 6.0 mm cell gets <b>1.6 mm of air</b> below the sockets; the thickest allowed cell (6.5 mm) gets 1.1 mm. The battery area is 31.5 × 50.75 mm, so the largest cell is <b>31 × 50 × 6.5 mm</b>, measured with its tape and protection board. Each standoff must be <b>3.5 mm across the flats</b> or less: its corners then clear the PCB's 4.3 mm hole by 0.13 mm. The outlines are the official Corne plate files (MIT licence), fitted to the v3.0.1 PCB to within 0.13 mm.</aside>
+
+  <h4>What to buy (per keyboard, both halves)</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th class="num">Used</th><th>Where it goes</th></tr></thead>
+    <tbody>
+      <tr><td><b>M2 × 15 hex standoffs</b>, female–female, ≤ 3.5 mm hex</td><td class="num">14</td><td>5 per half between the bottom plate and the switch plate, 2 per half under the OLED cover. <b>Low-profile sockets:</b> the cover ones are M2 × 12 instead (4).</td></tr>
+      <tr><td><b>M2 × 5 screws</b>, socket or pan head</td><td class="num">18</td><td>Per half: 5 through the switch plate, 2 from under the PCB into the cover standoffs, 2 through the cover.</td></tr>
+      <tr><td><b>M2 × 6 screws</b></td><td class="num">18</td><td>Per half: 5 through the bottom plate into the standoffs, 2 into the battery stops, 2 into the switch holder.</td></tr>
+      <tr><td>Rubber feet, <b>at least 3 mm tall</b></td><td class="num">10</td><td>5 per half. The screw heads under the plate are 2 mm tall, so 2 mm feet would rock.</td></tr>
+      <tr><td>Switch plate, 1.5–1.6 mm</td><td class="num">2</td><td><b>Best: the official FR4 plate</b> from JLCPCB (<code>plates-top-gerber.zip</code>, same order as the PCBs, <a href="#ch-6">Chapter 6</a>). One design for both halves: flip one over. Or laser-cut <code>switch-plate-L/R.dxf</code> in aluminium or FR4 (not acrylic, which cracks), or print <code>switch-plate-L/R.stl</code> in PETG.</td></tr>
+      <tr><td>Double-sided foam tape, 0.5–1 mm; Kapton tape</td><td class="num">–</td><td>Foam holds the cell on the acrylic; Kapton covers the joints above it.</td></tr>
+      <tr><td>30 AWG silicone wire, red + black</td><td class="num">–</td><td>The wires go up through two 1.2 mm holes (8.8).</td></tr>
+    </tbody></table></div>
+
+  <h4 id="laser-card">The laser card (show this to the acrylic shop)</h4>
+  <div class="callout honest">
+  <p>Bring the DXF files on a pen drive and say: <b>"units millimetres, cut at 1:1, don't scale or mirror; cut the inner holes first, then the outline; leave the film on."</b> The L and R files are already mirror images of each other, so each one is cut once.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>File (in <code>cad/out/sandwich/</code>)</th><th>Material</th><th>Qty</th><th>Check after cutting</th></tr></thead>
+    <tbody>
+      <tr><td><code>bottom-plate-L.dxf</code>, <code>bottom-plate-R.dxf</code></td><td><b>3 mm CLEAR cast acrylic</b></td><td>1 each</td><td>About 133.7 × 91.4 mm, 9 round holes of 2.4 mm</td></tr>
+      <tr><td><code>oled-cover-L.dxf</code>, <code>oled-cover-R.dxf</code></td><td>2 mm smoked (or clear) acrylic</td><td>1 each</td><td>About 20.2 × 59.8 mm, two 2.4 mm holes + one 2.2 mm hole (the reset pin)</td></tr>
+      <tr><td><i>optional:</i> <code>switch-plate-L/R.dxf</code></td><td>1.5 mm aluminium or FR4 only</td><td>1 each</td><td>21 square holes of exactly 14.0 mm. Skip it if you ordered the FR4 plate from JLCPCB.</td></tr>
+    </tbody></table></div>
+  <p>Rough price: ₹300–800 for the job (estimate, not quoted). Source: <code>cad/out/LASER-CARD.md</code>.</p>
+  </div>
+  <figure class="wide"><a class="zoom" href="assets/cad/sandwich-bottom-plate-L.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/cad/sandwich-bottom-plate-L.svg" alt="1:1 template of the left bottom plate with standoff, battery-stop and switch-holder holes, battery area, LED squares and feet."></div></a><figcaption><b>Bottom plate template</b>, left half, 1:1. Print it at 100 % and lay the cut plate on it: every hole should line up. It also shows where the battery, LEDs and feet go. <span class="fn">cad/out/sandwich/bottom-plate-L.svg</span></figcaption></figure>
+  <div class="callout see"><span class="lbl">What you should see</span>Two clear plates that match the paper template hole for hole, and two small covers. Push an M2 screw through a 2.4 mm hole: it goes through freely without wobbling much.</div>
+
+  <h4>What to print (option A)</h4>
+  <div class="figrow">
+    <figure><a class="zoom" href="assets/cad/preview-sandwich-battery.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-sandwich-battery.png" alt="Printed rear battery stop: a low 3 mm end piece with one screw boss."></div></a><figcaption><b>Battery stops</b>: two 3 mm tall end pieces, one M2 × 6 screw each.</figcaption></figure>
+    <figure><a class="zoom" href="assets/cad/preview-sandwich-switch-holder.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-sandwich-switch-holder.png" alt="Printed slide-switch holder with two screw bosses."></div></a><figcaption><b>Switch holder</b>: the slide switch sits in it, lever pointing out of the inner edge.</figcaption></figure>
+  </div>
+  <p>Four tiny parts per keyboard, about an hour of printing. They're on the <a href="#print-card">print card</a> (option A part). Clear or translucent PETG looks best, because they sit in the light.</p>
+
+  <h4 id="ch-7-sandwich-build">Putting the sandwich together</h4>
+  <p>Do this after Chapter 8, when the half is soldered and tested on USB. The battery wiring (8.8) uses the option A route.</p>
+  <ol class="steps">
+    <li><b>Cover standoffs.</b> Screw two standoffs (M2 × 15, or M2 × 12 for low-profile sockets) onto the PCB's top side at the two small holes beside the controller, with an M2 × 5 screw from underneath each. Snug, not hard.</li>
+    <li><b>Frame standoffs.</b> Lay the switch plate face-down. Screw five M2 × 15 standoffs onto its underside with M2 × 5 screws from the top, at the 5 round holes.</li>
+    <li><b>Plate onto PCB.</b> Lower the plate onto the PCB so the five standoffs go down through the PCB's big holes. Push the four corner switches through the plate into their sockets, pressing each socket from below with a finger. Then fit the other 17 switches.</li>
+    <li><b>Prepare the bottom plate.</b> Peel the protective film off. Screw the two battery stops and the switch holder on from below with M2 × 6 screws. Push the slide switch into its holder, lever outward.</li>
+    <li><b>Battery.</b> Put a strip of Kapton on the PCB underside where the battery will sit (column 2). Stick foam tape on the acrylic between the stops, then press the battery onto it, wires toward the switch. Lay the wires flat on the acrylic and keep them off the LED squares (the template shows them). Tape them down with Kapton.</li>
+    <li><b>Close it.</b> Lower the PCB-and-plate onto the bottom plate so the five standoffs land on their holes. Drive five M2 × 6 screws up through the acrylic into the standoffs, criss-cross, snug.</li>
+    <li><b>Feet and cover.</b> Stick 5 feet at the circles on the template (the four corners and under the thumb row). Lay the OLED cover on its standoffs and fit two M2 × 5 screws.</li>
+  </ol>
+  <div class="callout see"><span class="lbl">What you should see</span>Looking up through the acrylic you see the battery between two rows of LED squares, with nothing over any LED. The board sits flat and doesn't rock. Pressing hard on a key doesn't make the PCB touch the battery. The lever of the slide switch sticks out 1.5–4 mm at the inner edge. With the lights on, the desk under the board glows.</div>
+  <details class="fix"><summary>If something doesn't fit</summary><div><ul>
+    <li><b>A standoff won't go through a PCB hole:</b> it's 4 mm across the flats. Buy 3.5 mm ones; don't drill the PCB.</li>
+    <li><b>The battery is thicker than 6.5 mm or wider than 31 mm</b> (measured with the tape): it doesn't fit. Get a 603048 / 603050 whose numbers match.</li>
+    <li><b>The board rocks:</b> the feet are too thin. They must be taller than the screw heads (at least 3 mm).</li>
+    <li><b>A screw spins and won't bite in a printed part:</b> the pilot is too big. Use an M2 × 8 or a drop of superglue in the hole.</li>
+    <li><b>The OLED cover touches a keycap:</b> loosen its screws and push it toward the board's inner edge.</li>
+  </ul></div></details>
+
+  <h3 id="ch-7-revc">7.2 Option B: the Rev C printed case</h3>
+  <p>The printed case hugs the Corne outline. A tub at the bottom holds the battery pocket and the power switch. A translucent <b>light ring</b> sits on the tub. A frame on top carries the raised OLED tower, and a switch plate sits between soft gasket strips. Your friend prints it; you measure two numbers first.</p>
+  <div class="figrow">
+    <figure><a class="zoom" href="assets/cad/preview-tray-L-top.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-tray-L-top.png" alt="Left tub from above: battery pocket under column 4, wire grooves, switch pocket in the rear wall."></div></a><figcaption><b>Tub</b>: battery pocket under column 4 (R / F / V), wire grooves, switch pocket, USB slot, feet recesses.</figcaption></figure>
+    <figure><a class="zoom" href="assets/cad/preview-ring-L.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-ring-L.png" alt="Left light ring: a 7.6 mm tall translucent band."></div></a><figcaption><b>Light ring</b> (new): a 7.6 mm band in clear or translucent PETG. The underglow lights it from inside.</figcaption></figure>
     <figure><a class="zoom" href="assets/cad/preview-frame-L.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-frame-L.png" alt="Left frame: top bezel with OLED tower."></div></a><figcaption><b>Frame</b>: clamps the plate tabs, carries the OLED tower and the reset pin hole.</figcaption></figure>
+  </div>
+  <div class="figrow">
+    <figure><a class="zoom" href="assets/cad/preview-case-L-rear.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-case-L-rear.png" alt="Left case from the rear, showing the translucent ring band between the tub and the frame."></div></a><figcaption>From the rear: the ring is the lighter band between the tub and the frame.</figcaption></figure>
     <figure><a class="zoom" href="assets/cad/preview-plate-L.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-plate-L.png" alt="Left switch plate with gasket tabs."></div></a><figcaption><b>Plate</b>: 1.5 mm, 21 square 14.0 mm holes, 8 gasket tabs. It stops at column 5.</figcaption></figure>
   </div>
 
   <figure class="wide"><a class="zoom" href="assets/render/exploded.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img src="assets/render/exploded.png" alt="Exploded view, bottom to top: tray and feet, battery and power switch, PCB with hot-swap sockets, controller, OLED, gasket strips, plate, switches, top frame with acrylic window, keycaps."></div></a>
-  <figcaption><b>The stack</b>, bottom to top: tray + feet, battery + power switch, PCB + hot-swap sockets, controller, OLED, gasket strips, plate, switches, frame + acrylic window, caps. Parts only move straight up, so some layers overlap in the picture. <span class="fn">Illustration (render).</span></figcaption></figure>
+  <figcaption><b>The stack</b>, bottom to top: tray + feet, battery + power switch, PCB + hot-swap sockets, controller, OLED, gasket strips, plate, switches, frame + acrylic window, caps. Parts only move straight up, so some layers overlap in the picture. <span class="fn">Illustration (render of Rev B.1; Rev C adds the ring between tray and frame and a thicker battery).</span></figcaption></figure>
 
-  <div class="callout warn" id="case-todo"><span class="lbl">TODO: case revision pending (battery pocket)</span>
-  <p>The case files (CAD Rev B.1) were drawn <b>before</b> the lights were added. Two things follow:</p>
-  <ul style="margin:.3rem 0;padding-left:1.1rem">
-    <li><b>Battery:</b> the pocket takes a cell up to 34 × 44 × <b>4.5 mm</b> (a 4 mm, 180–500 mAh cell). A 1000 mAh cell (usually 6–8 mm thick, for example 603450 or 803040) <b>does not fit</b>. A deeper or larger pocket is a pending case revision; nothing in <code>cad/out/</code> has changed yet. Until then: the largest 4 mm cell, lights at low brightness, and the habits in <a href="#ch-9-rgb">9.7</a>.</li>
-    <li><b>Light:</b> the per-key light comes up through the switches and out around the caps; the case doesn't change that. The 6 underglow LEDs shine <b>down</b> at the opaque tray floor, so in this case they mostly light the inside. They still must be fitted, because they are the start of the data chain. A translucent tray is a possible later revision too.</li>
-    <li>The renders and the 3D demo show no LEDs.</li>
-  </ul></div>
-  <h3 id="ch-7-measure">7.1 Measure two heights and pick the folder</h3>
+  <h3 id="ch-7-measure">7.3 Option B: measure two heights and pick the folder</h3>
   <p>The controller sits <b>face-down</b> (chips toward the PCB), so its USB-C socket hangs underneath it. The OLED sits above the controller. Your sockets decide both heights, and both decide where the USB slot and the OLED tower must be. Measure before anything but the coupon is printed.</p>
-  <div class="callout warn"><span class="lbl">Order of events</span>Your friend can print the coupon early, but its two checks need a switch (Stage 2) and inserts (Stage 4). <b>Don't print the tray or frame until both coupon checks pass and you've measured X and Y.</b></div>
+  <div class="callout warn"><span class="lbl">Order of events</span>Your friend can print the coupon early, but its two checks need a switch (Stage 2) and inserts (Stage 4). <b>Don't print the tub, ring or frame until both coupon checks pass and you've measured X and Y.</b></div>
   <ol class="steps">
     <li>Solder round male pins to one <b>keyboard</b> controller (or just push a round-pin strip into a round socket strip if you haven't soldered yet).</li>
     <li>Push the socket strips into a spare Corne PCB's controller holes, without soldering. Push a 4-pin female header into the OLED holes, and the OLED (on its male header) into that.</li>
@@ -1017,39 +1099,52 @@ eclipse_breadboard.uf2</code></pre></div>
     <thead><tr><th>You measured</th><th>What it means</th><th>Print from</th></tr></thead>
     <tbody>
       <tr><td><b>X below 3.4 mm</b></td><td>Too low. The USB-C receptacle would hit the PCB.</td><td>Don't use these sockets.</td></tr>
-      <tr><td><b>X 7.0–8.7</b> and <b>Y 10.0–11.5</b> and <b>Y − X ≥ 2.5</b></td><td>Standard 8.5 mm round female headers (like the Zbotic strip) and a standard 4-pin female header. Tower 27.9 mm. <b>Recommended default</b>: these are the headers in the Stage 4 order.</td><td><code>cad/out/standard-headers/</code></td></tr>
-      <tr><td><b>X 3.4–5.5</b> and <b>Y 6.0–7.5</b> and <b>Y − X ≥ 2.5</b></td><td>Mill-Max 315 low-profile sockets for both the controller and the OLED. Tower 23.9 mm.</td><td><code>cad/out/lowprofile/</code></td></tr>
+      <tr><td><b>X 7.0–8.7</b> and <b>Y 10.0–11.5</b> and <b>Y − X ≥ 2.5</b></td><td>Standard 8.5 mm round female headers (like the Zbotic strip) and a standard 4-pin female header. Tower 29.9 mm. <b>Recommended default</b>: these are the headers in the Stage 4 order.</td><td><code>cad/out/standard-headers/</code></td></tr>
+      <tr><td><b>X 3.4–5.5</b> and <b>Y 6.0–7.5</b> and <b>Y − X ≥ 2.5</b></td><td>Mill-Max 315 low-profile sockets for both the controller and the OLED. Tower 25.9 mm.</td><td><code>cad/out/lowprofile/</code></td></tr>
       <tr><td>anything else</td><td>Rebuild the case for your exact numbers (below).</td><td><code>cad/out/custom-ctrlX-oledY/</code></td></tr>
     </tbody></table></div>
-  <p>Every file (tray, frame, plate, OLED cover, coupon, tent foot) has the same name in each folder. The coupon, plate and tent foot are identical in both.</p>
+  <p>Every file (tray, ring, frame, plate, OLED cover, coupon, tent foot) has the same name in each folder. The coupon, plate and tent foot are identical in both.</p>
   <details class="fix"><summary>Custom rebuild for other heights</summary><div>
   <ol>
     <li>Install the Python tool manager: <code>brew install uv</code>.</li>
     <li>From the kit folder, run (with your numbers): <code>ECLIPSE_CTRL_SOCKET_H=7.2 ECLIPSE_OLED_H=10.6 sh cad/run_all.sh</code></li>
     <li>The first run downloads Python 3.12 and the CAD libraries into <code>cad/.venv</code> (about 1.4 GB, 2–5 min). Later runs take under a minute.</li>
-    <li>It writes <code>cad/out/custom-ctrl7.2-oled10.6/</code>, with the same file names, and runs the 62 model checks. Send that folder to your friend.</li>
+    <li>It writes <code>cad/out/custom-ctrl7.2-oled10.6/</code>, with the same file names, and runs the 78 model checks. Send that folder to your friend.</li>
   </ol>
   <p class="muted"><small>The script was checked to parse, and its requirements to resolve. A full install from zero wasn't tested.</small></p></div></details>
   <div class="figrow">
-    <figure><a class="zoom" href="assets/cad/preview-std-assembly.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-std-assembly.png" alt="Standard-headers assembly"></div></a><figcaption><code>standard-headers</code> (X ≈ 8.5, Y ≈ 11.0): tower 27.9 mm. Recommended.</figcaption></figure>
-    <figure><a class="zoom" href="assets/cad/preview-lowprofile-assembly.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-lowprofile-assembly.png" alt="Low-profile assembly"></div></a><figcaption><code>lowprofile</code> (X ≈ 4.0, Y ≈ 7.0): tower 23.9 mm.</figcaption></figure>
+    <figure><a class="zoom" href="assets/cad/preview-std-assembly.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-std-assembly.png" alt="Standard-headers assembly"></div></a><figcaption><code>standard-headers</code> (X ≈ 8.5, Y ≈ 11.0): tower 29.9 mm. Recommended.</figcaption></figure>
+    <figure><a class="zoom" href="assets/cad/preview-lowprofile-assembly.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-lowprofile-assembly.png" alt="Low-profile assembly"></div></a><figcaption><code>lowprofile</code> (X ≈ 4.0, Y ≈ 7.0): tower 25.9 mm.</figcaption></figure>
   </div>
-  <aside class="callout why"><span class="lbl">Why? The z-stack</span>Heights from under the tray floor: battery pocket floor 1.0 · floor top 2.4 · socket bottoms 6.5 · PCB 8.3–9.9 · plate 13.4–14.9 (5.0 mm above the PCB, the MX standard) · case rim 17.9. Standard headers: controller underside 18.4, OLED glass top 23.7, tower roof 25.2 (1.5 mm of air), acrylic 26.4–27.9. Between the controller's pin stubs and the OLED there is only <b>0.1 mm</b> to spare, which is why 8.4 and 8.7 tell you to clip every stub flush. Low-profile: tower 23.9, 0.6 mm spare. The USB slot is 14 × 10 mm, so a 12 × 7 mm cable plug has 1.0 mm to spare at the sides and 1.5 mm above and below (slot centre 16.77 mm standard, 12.27 mm low-profile). Use a USB-C cable with a <b>slim</b> plug. The battery pocket is 36 × 46 × 1.4 mm deep: a 4.5 mm cell gets 1.0 mm of air, a 4.0 mm cell 1.5 mm.</aside>
-  <figure class="wide"><a class="zoom" href="assets/cad/sections.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/cad/sections.svg" alt="Cross-sections through the controller column and the battery pocket with the z-stack labelled."></div></a><figcaption><b>Sections</b>, cut from the real meshes at 2:1. Top: through the controller column and USB slot. Bottom: through the battery pocket. <span class="fn">cad/out/drawings/sections.svg (standard-headers)</span></figcaption></figure>
+  <aside class="callout why"><span class="lbl">Why? The z-stack (Rev C)</span>Heights from under the tub floor: battery pocket floor 1.0 · floor top 2.4 · tallest allowed cell top 7.5 · socket bottoms 8.5 · PCB 10.3–11.9 · plate 15.4–16.9 (5.0 mm above the PCB, the MX standard) · case rim 19.9. The tub stops at 6.8 and the light ring runs from 6.8 to 14.4, where the frame starts. Everything is <b>2.0 mm taller than Rev B.1</b>, to make room for the 6 mm cell. Standard headers: controller underside 20.4, OLED glass top 25.7, tower roof 27.2 (1.5 mm of air), acrylic 28.4–29.9. Between the controller's pin stubs and the OLED there is only <b>0.1 mm</b> to spare, which is why 8.4 and 8.7 tell you to clip every stub flush. Low-profile: tower 25.9. The USB slot is 14 × 10 mm, so a 12 × 7 mm cable plug has 1.0 mm to spare at the sides and 1.5 mm above and below (slot centre 18.77 mm standard, 14.27 mm low-profile). Use a USB-C cable with a <b>slim</b> plug. The battery pocket is 31.5 × 52.5 mm and 1.4 mm deep, under column 4, between two underglow LED columns: a 6.0 mm cell gets <b>1.5 mm of air</b> under the sockets, a 6.5 mm cell 1.0 mm. Largest cell: 31 × 52 × 6.5 mm, measured with its tape and protection board.</aside>
+  <figure class="wide"><a class="zoom" href="assets/cad/sections.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/cad/sections.svg" alt="Cross-sections through the controller column and the battery pocket with the z-stack labelled."></div></a><figcaption><b>Sections</b>, cut from the real meshes at 2:1. Top: through the controller column and USB slot. Bottom: through the battery pocket and the light ring. <span class="fn">cad/out/drawings/sections.svg (standard-headers, Rev C)</span></figcaption></figure>
 
   <figure class="wide"><a class="zoom" href="assets/cad/top-L.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/cad/top-L.svg" alt="Dimensioned top view of the left case with screw and feature tables."></div></a><figcaption><b>Top view, dimensioned</b> (A3, 1.5:1), with the screw and feature tables. Bottom view: <a href="assets/cad/bottom-L.svg" target="_blank">bottom-L.svg</a>. Right-half template: <a href="assets/cad/fit-R.svg" target="_blank">fit-R.svg</a>. <span class="fn">cad/out/drawings/</span></figcaption></figure>
-  <h3 id="print-card">7.2 The print card (send this page to your friend)</h3>
+  <h3 id="print-card">7.4 The print card (send this page to your friend)</h3>
   <div class="callout honest">
-  <p><b>Thank you for printing this!</b> The design has never been printed, so please <b>print the coupon first</b>.</p>
-  <h4>Which folder?</h4>
-  <p>The owner fills this in after measuring (section 7.1):</p>
-  <p style="font-size:1.05rem"><b>Tray and frame from folder: <code>cad/out/________________________/</code></b></p>
+  <p><b>Thank you for printing this!</b> Nothing here has been printed before. The owner builds in one of two ways, and each needs different prints.</p>
+  <p style="font-size:1.05rem"><b>Option: ____ (A = sandwich, the first build / B = Rev C case)</b></p>
+  <h4>Option A: sandwich build (small parts only, about 1 hour)</h4>
+  <p>All files are in <code>cad/out/sandwich/</code>. The keyboard has no printed case; you print only these:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>File</th><th>Qty</th><th>On the bed</th><th>Supports</th></tr></thead>
+    <tbody>
+      <tr><td><code>battery-stop-rear-L/R.stl</code>, <code>battery-stop-front-L/R.stl</code></td><td>1 each</td><td>flat side down (as exported)</td><td>none</td></tr>
+      <tr><td><code>switch-holder-L.stl</code>, <code>switch-holder-R.stl</code></td><td>1 each</td><td>as exported: open pocket <b>down</b>, 1.2 mm roof up</td><td>none (the roof bridges 4.6 mm)</td></tr>
+      <tr><td><i>only if the laser shop can't cut it:</i> <code>oled-cover-L/R.stl</code></td><td>1 each</td><td>flat</td><td>none</td></tr>
+      <tr><td><i>only if there's no FR4 or metal plate:</i> <code>switch-plate-L/R.stl</code></td><td>1 each</td><td>flat</td><td>none</td></tr>
+    </tbody></table></div>
+  <p>Settings: PETG, <b>clear or translucent</b> for the stops and holder (they sit in the underglow), 0.2 mm layers, 4 walls, 100 % infill (they're tiny). A printed switch plate: PETG, 4 walls, 40 % infill, and check that one switch clicks in first. The small holes are 1.8 mm pilot holes for M2 × 6 screws: don't drill them out.</p>
+
+  <h4>Option B: Rev C case (about a weekend)</h4>
+  <p>The owner fills this in after measuring (section 7.3):</p>
+  <p style="font-size:1.05rem"><b>Tub, ring and frame from folder: <code>cad/out/________________________/</code></b></p>
   <ul>
     <li>The default is <code>cad/out/standard-headers/</code> (<b>recommended</b>).</li>
     <li>Use <code>cad/out/lowprofile/</code> only if the owner bought Mill-Max low-profile sockets.</li>
     <li>The coupon, plate and tent foot are identical in both folders.</li>
   </ul>
-  <h4>0. Coupon (15 min): print it now, test it later</h4>
+  <h4>B0. Coupon (15 min): print it now, test it later</h4>
   <figure class="small" style="float:right;margin:0 0 1rem 1.2rem;width:14rem"><div class="frame" style="padding:0;overflow:hidden"><img src="assets/cad/preview-coupon.png" alt="Test coupon with three switch holes and three insert bosses."></div><figcaption>coupon.stl</figcaption></figure>
   <ul>
     <li>File: <code>cad/out/standard-headers/coupon.stl</code>. Flat side down, no supports.</li>
@@ -1057,42 +1152,44 @@ eclipse_breadboard.uf2</code></pre></div>
     <li><b>Check 2 needs M2 heat-set inserts</b> (Stage 4, or a small pack bought early). Heat-set one into each boss: 2.8, 3.0 and 3.2. The right one goes in straight, sits flush, and doesn't spin when you drive a screw in.</li>
     <li>If the best switch hole isn't 14.0, or the best boss isn't 3.0, the owner changes <code>cad/src/params.py</code>, runs <code>sh cad/run_all.sh</code> again, and sends new files. <b>Don't print the case before both checks are done.</b></li>
   </ul>
-  <h4>1. Parts (all from the folder named above)</h4>
+  <h4>B1. Parts (all from the folder named above)</h4>
   <div class="tbl"><table>
-    <thead><tr><th>File</th><th>Qty</th><th>On the bed</th><th>Supports</th></tr></thead>
+    <thead><tr><th>File</th><th>Qty</th><th>Colour</th><th>On the bed</th><th>Supports</th></tr></thead>
     <tbody>
-      <tr><td><code>tray-L.stl</code>, <code>tray-R.stl</code></td><td>1 each</td><td>as exported: <b>floor down</b></td><td>none</td></tr>
-      <tr><td><code>frame-L.stl</code>, <code>frame-R.stl</code></td><td>1 each</td><td>as exported: <b>flat underside down</b>, OLED tower up</td><td>none (the tower roof is a ~20 mm bridge)</td></tr>
-      <tr><td><code>plate-L.stl</code>, <code>plate-R.stl</code></td><td>1 each, only until the laser-cut plates exist (or keep them)</td><td>flat</td><td>none</td></tr>
-      <tr><td><code>tent-foot.stl</code></td><td>0–4, optional</td><td>small plug pointing <b>up</b></td><td>none</td></tr>
+      <tr><td><code>tray-L.stl</code>, <code>tray-R.stl</code> (the <b>tub</b>)</td><td>1 each</td><td>opaque: black, or white/grey for a brighter glow</td><td>as exported: <b>floor down</b></td><td>none</td></tr>
+      <tr><td><code>ring-L.stl</code>, <code>ring-R.stl</code> (the <b>light ring</b>, new)</td><td>1 each</td><td><b>clear or translucent PETG</b> (or translucent PLA)</td><td>as exported: flat bottom down</td><td>none</td></tr>
+      <tr><td><code>frame-L.stl</code>, <code>frame-R.stl</code></td><td>1 each</td><td>opaque black</td><td>as exported: <b>flat underside down</b>, OLED tower up</td><td>none (the tower roof is a ~20 mm bridge)</td></tr>
+      <tr><td><code>plate-L.stl</code>, <code>plate-R.stl</code></td><td>1 each, only until a laser-cut plate exists (or keep them)</td><td>any</td><td>flat</td><td>none</td></tr>
+      <tr><td><code>tent-foot.stl</code></td><td>0–4, optional</td><td>any</td><td>small plug pointing <b>up</b></td><td>none</td></tr>
     </tbody></table></div>
-  <p>Each half is about <b>149 × 107 mm</b> and fits a 180 × 180 mm bed. Print one half per plate on a small bed.</p>
-  <h4>2. Settings</h4>
+  <p>Each half is about <b>149 × 107 mm</b> and fits a 180 × 180 mm bed. Print one half per plate on a small bed. The 10 case screws pass through the tub <i>and</i> the ring.</p>
+  <h4>B2. Settings</h4>
   <div class="tbl"><table><tbody>
-    <tr><td>Material</td><td><b>PETG</b> (tougher, survives a hot car). PLA+ is OK indoors. Matte black looks best.</td></tr>
+    <tr><td>Material</td><td><b>PETG</b> (tougher, survives a hot car). PLA+ is OK indoors. Matte black looks best for the frame.</td></tr>
     <tr><td>Nozzle / layer</td><td>0.4 mm / <b>0.2 mm</b>. 0.16 mm for a nicer frame top.</td></tr>
     <tr><td>Walls</td><td><b>4</b> (1.6 mm). The insert holes need solid plastic around them.</td></tr>
     <tr><td>Top / bottom layers</td><td>5 / 5</td></tr>
-    <tr><td>Infill</td><td>25% <a class="term" href="#g-gyroid">gyroid</a>. 40% on the tray for more weight and a deeper sound.</td></tr>
-    <tr><td>Brim</td><td>5 mm on trays and frames</td></tr>
+    <tr><td>Infill</td><td>25% <a class="term" href="#g-gyroid">gyroid</a>; 40% on the tub. <b>Ring: 100 %</b>, so it glows evenly instead of showing the infill pattern.</td></tr>
+    <tr><td>Brim</td><td>5 mm on tubs and frames (the ring usually needs none)</td></tr>
     <tr><td>Bridges</td><td>20–25 mm/s, fan 100% (tower roof, switch pocket, tab pockets)</td></tr>
     <tr><td>Seam / ironing</td><td>aligned / rear; ironing optional, frame top only</td></tr>
   </tbody></table></div>
-  <h4>3. Hardware for the owner (not printed)</h4>
+  <h4>B3. Hardware for the owner (not printed)</h4>
   <ul>
     <li><b>10 × M2 × 12 mm socket-head or pan-head screws per half</b> (1.5 mm hex key or #1 Phillips). Not countersunk, no other length.</li>
     <li>Inserts M2, OD 3.2 mm, 3–4 mm long, 10 per frame. Gasket strips 1.5 mm, 3 × 12 mm, 16 per half. Rubber feet 10 mm, 5 per half.</li>
   </ul>
-  <h4>4. If something goes wrong</h4>
+  <h4>If something goes wrong</h4>
   <ul>
     <li><b>Corners lift:</b> use a brim, or glue stick on the bed.</li>
     <li><b>The tower roof sags:</b> slow the bridges and turn the fan up.</li>
     <li><b>An insert goes in crooked:</b> reheat it, pull it out with the iron, let the plastic cool, try again.</li>
+    <li><b>The ring looks stripy:</b> 100 % infill, or sand the outside lightly. A frosted ring glows more evenly.</li>
   </ul>
-  <p class="muted"><small>Source: <code>cad/out/PRINT-CARD.md</code> (a copy is in each folder). Laser shop files, from the same folder: <code>plate-L/R.dxf</code> (1.5 mm polycarbonate, or FR4/aluminium) and <code>oled-cover-L/R.dxf</code> (1.5 mm smoked acrylic), units mm, 1:1.</small></p>
+  <p class="muted"><small>Source: <code>cad/out/PRINT-CARD.md</code> (a copy is in each folder). Laser shop files: <a href="#laser-card">the laser card</a> and <code>cad/out/LASER-CARD.md</code>. For option B: <code>oled-cover-L/R.dxf</code> (1.5 mm smoked acrylic) and optionally <code>plate-L/R.dxf</code> (1.5 mm polycarbonate, FR4 or aluminium), units mm, 1:1.</small></p>
   </div>
 
-  <h3 id="ch-7-inserts">7.3 Heat-set inserts</h3>
+  <h3 id="ch-7-inserts">7.5 Option B: heat-set inserts</h3>
   <p>A <a class="term" href="#g-heatset">heat-set insert</a> is a small knurled brass nut that you melt into the plastic. It gives a printed part metal threads. Each frame takes 10.</p>
   <div class="callout safety"><span class="lbl">Safety: hot brass</span>The insert stays hot for a minute after you lift the iron. Don't touch it. Use the temperature-controlled iron. A basic iron runs far too hot for PETG and will sink the insert too deep.</div>
   <figure class="small"><a class="zoom" href="assets/cad/preview-frame-L-bottom.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-frame-L-bottom.png" alt="Frame seen from below, showing the insert holes in the wall."></div></a><figcaption>The frame from below. The 10 insert holes are in the wall, near the bottom edge.</figcaption></figure>
@@ -1105,7 +1202,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>Repeat for all 10 holes in this frame, then the other frame.</li>
   </ol>
   <div class="callout see"><span class="lbl">What you should see</span>Every insert is flush and straight, with no bulges on the outside wall. An M2 × 12 screw from below threads in smoothly.</div>
-  <div class="callout done"><span class="lbl">Done when</span>The coupon told you the hole sizes, you've printed the file set that matches your measured gap, and 20 inserts are set straight.</div>
+  <div class="callout done"><span class="lbl">Done when</span><b>Option A:</b> you have two clear bottom plates, two covers, the four small prints, a switch plate per half, 14 standoffs and the screws. <b>Option B:</b> the coupon told you the hole sizes, you've printed the tub, ring and frame that match your measured heights, and 20 inserts are set straight.</div>
 </section>
 
 <!-- ===================================================== CH 8 -->
@@ -1322,9 +1419,9 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>Never bend, crush, puncture or heat the cell. Don't solder onto the cell's own tabs; solder only to its wires.</li>
     <li>A swollen ("puffy") cell is dead. Stop using it, keep it outdoors, and take it to an e-waste point.</li>
     <li>Watch the first few charges. Don't charge it under a pillow or overnight until you trust it.</li>
-    <li>Cover the cell, and the PCB joints above its pocket, with <a class="term" href="#g-kapton">Kapton</a> tape. Pin stubs must never press into the cell.</li>
-    <li>Charge current is about 100 mA. Don't use a cell smaller than about 150 mAh, and expect a 600 mAh cell to take 6+ hours to fill.</li>
-    <li>Leave the controller's <a class="term" href="#g-boost">BOOST</a> charge jumper open, if your board has one. The default ~100 mA suits a 250–500 mAh cell.</li>
+    <li>Cover the cell, and the PCB joints above it, with <a class="term" href="#g-kapton">Kapton</a> tape. Pin stubs must never press into the cell, and the cell must never sit on a sharp joint: it lies flat on the tub floor (option B) or on foam tape on the acrylic (option A).</li>
+    <li>Charge current is about 100 mA, so the 900 mAh cell takes about <b>9–10 hours</b> to fill from empty. Plug it in overnight only once you trust it; topping it up while you work is fine.</li>
+    <li>Leave the controller's <a class="term" href="#g-boost">BOOST</a> charge jumper open, if your board has one. The default ~100 mA is gentle and safe for a 900 mAh cell, just slow.</li>
     <li>The lights can pull far more current than the rest of the keyboard. Keep the brightness cap from the kit's firmware (40 %), and don't charge a half with the lights on at full brightness under a cover.</li>
   </ul></div>
   <figure class="wide"><a class="zoom" href="assets/diagrams/06-battery-switch-nrf52840.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/diagrams/06-battery-switch-nrf52840.svg" alt="Diagram 06: battery to slide switch to controller B+ pad, battery black to B− pad, with polarity and switch checks."></div></a>
@@ -1342,14 +1439,18 @@ eclipse_breadboard.uf2</code></pre></div>
       </ul></li>
     <li><b>Check polarity at the far end, before anything touches the PCB.</b> Plug the battery into the <b>socket side</b> of the second pigtail (the one that goes to the keyboard). Set the meter to 20 V DC and measure at the two <b>loose ends</b> of that pigtail. Red probe on the wire you think is +. It should read <b>+3.7 to +4.2 V</b>. A minus sign means the wires are swapped. JST red/black order is <b>not standard</b> between sellers, so trust the meter, not the colours. Mark the + wire with a pen or tape. (0 V means the protection board has tripped or the cell is flat.)</li>
     <li>Unplug the battery. It stays unplugged until step 9 (the first plug-in).</li>
-    <li><b>Route the wires through the PCB.</b> Before you solder anything to B+ or B−, plan the path: all three wires go down through the Corne's <b>unused M2 screw hole</b> next to the controller, at the TRRS-jack end of the board, under the OLED tower (4.3 mm hole; CAD position 116.68, 54.49). Below the PCB, two 3 × 1 mm grooves in the tray floor lead from that hole to the battery pocket and to the switch pocket in the rear wall. Use 26–28 AWG silicone wire. Leave about 2 cm of slack. To take the controller off its sockets later, unplug the JST first.</li>
+    <li><b>Route the wires through the PCB.</b> Before you solder anything to B+ or B−, plan the path. Only <b>two</b> wires go up through the PCB: switch → B+, and the pigtail's − wire → B−. The battery, its plug and the switch stay below the board. Leave about 2 cm of slack. To take the controller off its sockets later, unplug the JST first.
+      <ul>
+        <li><b>Option A (sandwich):</b> use <b>30 AWG</b> wire. Each wire goes through one of the two small 1.2 mm holes of the unused TRRS-jack footprint, right beside the controller (CAD 124.45, 54.52 and 131.45, 54.52). The switch sits in its printed holder on the bottom plate at the inner edge; let the wires to the bottom plate be 8–10 cm, so you can lay the half open like a book.</li>
+        <li><b>Option B (Rev C case):</b> use <b>28 AWG</b>. Both wires go down through the Corne's small <b>2.2 mm</b> screw hole next to the controller, under the OLED tower (CAD 116.68, 54.49). Below the PCB, two 3 × 1 mm grooves in the tub floor lead to the battery pocket and to the switch pocket in the rear wall. 26 AWG is too thick for two wires in that hole.</li>
+      </ul></li>
     <li>Solder a short wire (about 6 cm) from the switch's <b>pin 1</b> to the controller's <a class="term" href="#g-bplus">B+</a> pad (the extra hole next to RAW). Heat-shrink the switch joint.</li>
     <li>Solder the marked <b>+</b> wire of the socket pigtail to the switch's <b>COM</b> pin. Heat-shrink it.</li>
     <li>Solder the other socket-pigtail wire (about 10 cm) to the controller's <b>B−</b> pad (the extra hole next to pin 1/TX). Keep both pad joints under 1 mm tall and clip any stub.</li>
     
     <li><b>First plug-in with the switch OFF</b> and USB unplugged. Meter on DC volts, black probe on a controller GND pin. Red probe on the switch's <b>COM</b> pin: it must read <b>+3.7 to +4.2 V</b>. Red probe on B+: about 0 V.</li>
     <li>Slide the switch ON. Red probe on B+.</li>
-    <li>Put a piece of Kapton tape over the cell's top face, and another over the PCB underside above the battery pocket.</li>
+    <li>Put a piece of Kapton tape over the cell's top face, and another over the PCB underside above the battery (column 4 for option B, column 2 for option A). Keep tape and cell off the six square underglow LEDs.</li>
   </ol>
   <div class="callout see"><span class="lbl">What you should see</span>Switch OFF: COM reads <b>3.7–4.2 V</b> and B+ about 0 V (it may float a little). Switch ON: B+ reads <b>3.7–4.2 V</b>. Then, with USB plugged in and the switch ON, the charge LED lights. With USB unplugged, the half shows up over Bluetooth by itself.</div>
   <details class="fix"><summary>If it doesn't work</summary><div><ul>
@@ -1715,18 +1816,18 @@ eclipse_breadboard.uf2</code></pre></div>
   <aside class="callout why"><span class="lbl">Why? EXT_POWER is off on purpose</span>On the Corne the LEDs and the OLED share the controller's <a class="term" href="#g-vcc">VCC</a> pin, which the nRF52840 can switch off (pin P0.13). ZMK's default is to cut VCC whenever the lights are turned off. That saves the LEDs' standby current, but it also cuts the OLED, and ZMK's own documentation says a display stays blank after its power is cut and restored (ZMK issue #674). With auto-off on idle, your animation would die after the first minute. So in this kit, "lights off" only makes the LEDs dark, and VCC off is a separate key you choose to press. The price: while VCC is on, the 27 LEDs draw a small standby current even when dark.</aside>
 
   <h4 id="runtime">How long the battery lasts</h4>
-  <p>These are <b>estimates</b> for one half, not measurements. Nobody has measured this keyboard. They assume: each LED draws about <b>0.5–1 mA even when dark</b> (a typical datasheet-class figure for this LED family); lit in one colour at 10 % real brightness, about 1–2 mA more per LED; and the rest of the half (Bluetooth, matrix, OLED) about 2–5 mA while awake. Battery life scales with capacity, so 400 mAh lasts twice as long as 200 mAh.</p>
+  <p>These are <b>estimates</b> for one half, not measurements. Nobody has measured this keyboard. They assume: each LED draws about <b>0.5–1 mA even when dark</b> (a typical datasheet-class figure for this LED family); lit in one colour at 10 % real brightness, about 1–2 mA more per LED; and the rest of the half (Bluetooth, matrix, OLED) about 2–5 mA while awake. Battery life scales with capacity (hours ≈ mAh ÷ mA), so 900 mAh lasts a bit over twice as long as 400 mAh. Real cells give a little less than their label, so read the low end of each range.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Situation (one half, awake)</th><th class="num">Current (E)</th><th class="num">200 mAh (402030)</th><th class="num">400 mAh (403040)</th><th class="num">1000 mAh (doesn't fit yet)</th></tr></thead>
+    <thead><tr><th>Situation (one half, awake)</th><th class="num">Current (E)</th><th class="num">900–1,000 mAh (603048, recommended)</th><th class="num">400 mAh (old cell)</th></tr></thead>
     <tbody>
-      <tr><td>Lights on, solid colour, 10 % real (the start setting)</td><td class="num">35–75 mA</td><td class="num">3–6 h</td><td class="num">5–11 h</td><td class="num">13–29 h</td></tr>
-      <tr><td>Lights on at the 40 % cap (BRI+ all the way)</td><td class="num">120–400 mA</td><td class="num">0.5–1.7 h</td><td class="num">1–3 h</td><td class="num">2.5–8 h</td></tr>
-      <tr><td>Lights off (RGB key or idle), VCC still on, OLED animating</td><td class="num">17–32 mA</td><td class="num">6–12 h</td><td class="num">12–24 h</td><td class="num">31–59 h</td></tr>
-      <tr><td><b>VCC off</b> (ADJ + F): no LED or OLED current</td><td class="num">0.5–2 mA</td><td class="num">4–17 days</td><td class="num">8–33 days</td><td class="num">3–12 weeks</td></tr>
-      <tr><td>Deep sleep (30 min idle on battery): ZMK cuts VCC by itself</td><td class="num">tiny</td><td class="num" colspan="3">weeks to months (depends on the clone's sleep leak)</td></tr>
-      <tr><td>Slide switch OFF</td><td class="num">0</td><td class="num" colspan="3">only the cell's own self-discharge</td></tr>
+      <tr><td>Lights on, solid colour, 10 % real (the start setting)</td><td class="num">35–75 mA</td><td class="num"><b>12–29 h</b></td><td class="num">5–11 h</td></tr>
+      <tr><td>Lights on at the 40 % cap (BRI+ all the way)</td><td class="num">120–400 mA</td><td class="num">2.3–8 h</td><td class="num">1–3 h</td></tr>
+      <tr><td>Lights off (RGB key or idle), VCC still on, OLED animating</td><td class="num">17–32 mA</td><td class="num">28–59 h</td><td class="num">12–24 h</td></tr>
+      <tr><td><b>VCC off</b> (ADJ + F): no LED or OLED current</td><td class="num">0.5–2 mA</td><td class="num"><b>2.5–12 weeks</b></td><td class="num">8–33 days</td></tr>
+      <tr><td>Deep sleep (30 min idle on battery): ZMK cuts VCC by itself</td><td class="num">tiny</td><td class="num" colspan="2">weeks to months (depends on the clone's sleep leak)</td></tr>
+      <tr><td>Slide switch OFF</td><td class="num">0</td><td class="num" colspan="2">only the cell's own self-discharge</td></tr>
     </tbody></table></div>
-  <p>In plain words: <b>with the 4 mm cells this case takes, the lights are a desk feature, not an all-day battery feature.</b> A 400 mAh cell with the lights at 10 % gives one long evening. A 1000 mAh cell would give about two to three working days at 10 %, which is why a bigger battery pocket is a pending case revision (<a href="#case-todo">Chapter 7</a>).</p>
+  <p>In plain words: <b>with the 900 mAh cell, the lights at 10 % last a full working day</b> (about 12 hours at the worst estimate), and with VCC off the keyboard runs for weeks. At the 40 % cap the lights are a desk feature: plug in. A 1,200 mAh 603450 would last a little longer, but at 34 mm wide it would cover an underglow LED, so both case options are sized for a 30 mm-wide cell (<a href="#case-todo">Chapter 7</a>). All of this is an estimate until someone measures the real current.</p>
   <h4>How to live with it</h4>
   <ol class="steps">
     <li><b>At the desk, for the full look:</b> plug both halves into USB (the left into the Mac, the right into any phone charger). They charge while the lights run.</li>
@@ -1744,7 +1845,7 @@ eclipse_breadboard.uf2</code></pre></div>
   </ol>
   <div class="callout see"><span class="lbl">What you should see</span>After VCC off, the LEDs <b>and</b> the OLED go dark, and VCC reads about <b>0 V</b> (it was about 3.3 V). After VCC on and Reset, both come back.</div>
   <details class="fix"><summary>If it doesn't work</summary><div><ul>
-    <li><b>LEDs and OLED stay lit after VCC off, and VCC still reads 3.3 V:</b> your clone has no VCC switch. The LEDs then draw their standby current all the time the slide switch is ON, even in deep sleep: roughly 17–32 mA, so a 400 mAh cell is flat in about a day. Always slide the switch OFF after use, or use a different controller (keep the spare from Stage 1 in mind).</li>
+    <li><b>LEDs and OLED stay lit after VCC off, and VCC still reads 3.3 V:</b> your clone has no VCC switch. The LEDs then draw their standby current all the time the slide switch is ON, even in deep sleep: roughly 17–32 mA, so even the 900 mAh cell is flat in one to two days. Always slide the switch OFF after use, or use a different controller (keep the spare from Stage 1 in mind).</li>
     <li><b>Everything dark after a restart:</b> VCC off is saved. Press ADJ + <kbd>G</kbd>, then Reset on each half.</li>
     <li><b>OLED stays blank after VCC on:</b> expected (ZMK issue #674). Press Reset on that half.</li>
   </ul></div></details>
@@ -1756,38 +1857,40 @@ eclipse_breadboard.uf2</code></pre></div>
 <section class="chapter" id="ch-10" data-title="Assembly + sound" data-num="10">
   <p class="ch-kicker">Chapter 10</p>
   <h2>Assembly and sound tuning</h2>
-  <p class="ch-lede">The PCB hangs from the switches, the switches clip into the plate, and the plate floats between soft strips. Nothing hard touches the case. That's a <a class="term" href="#g-gasket">gasket mount</a>, and it's most of why your AULA F75 sounds the way it does.</p>
+  <p class="ch-lede">The PCB hangs from the switches, the switches clip into the plate, and the plate floats between soft strips. Nothing hard touches the case. That's a <a class="term" href="#g-gasket">gasket mount</a>, and it's most of why your AULA F75 sounds the way it does. That's option B, the Rev C case. The option A sandwich is the classic, firmer Corne mount: standoffs straight from the bottom plate to the switch plate.</p>
   <dl class="meta">
     <div><dt>Goal</dt><dd>Two closed, screwed-together halves, then a few cheap experiments toward a softer, deeper sound.</dd></div>
     <div><dt>Time</dt><dd>1 evening to assemble; tuning as long as you enjoy it</dd></div>
     <div><dt>Cost</dt><dd>Stage 4 + 5 parts</dd></div>
-    <div><dt>You need</dt><dd>Printed tray + frame per half, plate, 16 gasket strips per half, 10 × M2 × 12 screws per half, 1.5 mm hex key (socket-head screws) or #1 Phillips (pan-head), Kapton tape, 21 switches + caps per half, 5 rubber feet per half, scissors</dd></div>
+    <div><dt>You need</dt><dd><b>Option A:</b> the parts from 7.1 (plates, standoffs, M2 × 5 and M2 × 6 screws, ≥ 3 mm feet). <b>Option B:</b> printed tub + ring + frame per half, plate, 16 gasket strips per half, 10 × M2 × 12 screws per half, 1.5 mm hex key (socket-head screws) or #1 Phillips (pan-head), Kapton tape, 21 switches + caps per half, 5 rubber feet per half, scissors</dd></div>
   </dl>
   <figure class="wide shot"><a class="zoom" href="assets/render/internals.png" target="_blank"><div class="frame"><img id="img-internals" class="shot" src="assets/render/internals.png" alt="Both halves with frame, caps and acrylic hidden: switches in the plate, gasket strips on the tabs, controller and OLED."></div></a><figcaption><b>Inside the case</b>: frame, caps and window hidden. You see the switches in the plate, the gasket strips on the plate tabs, and the controller + OLED under the tower. The exploded stack is in Chapter 7. <span class="fn">Illustration (render).</span></figcaption></figure>
 
   <h3 id="ch-10-assemble">10.1 Put one half together</h3>
+  <div class="callout warn"><span class="lbl">Option A or option B?</span><b>Option A (sandwich):</b> follow <a href="#ch-7-sandwich-build">"Putting the sandwich together"</a> in Chapter 7, then fit the keycaps (step 14 below) and come back for the "What you should see" box. <b>Option B (Rev C case):</b> the steps below.</div>
   <ol class="steps">
     <li>Cut 16 strips of about <b>3 × 12 mm</b> from the 1.5 mm gasket sheet.</li>
     <li>Stick one strip on the top and one on the bottom of each of the plate's <b>8 tabs</b>.</li>
-    <li>Check the Kapton from 8.8 is on the cell and on the PCB underside above the pocket. Then press the battery into the tray's pocket (under columns 2–4). A small piece of double-sided tape stops it rattling. Its JST lead goes toward the controller end.</li>
+    <li>Check the Kapton from 8.8 is on the cell and on the PCB underside above the pocket. Then press the battery into the tub's pocket (under column 4: R / F / V on the left half). A small piece of double-sided foam tape stops it rattling. Its JST lead goes toward the controller end. The cell must not cover any of the six square LEDs on the PCB underside; in the pocket it can't.</li>
     <li>Press the slide switch into the pocket in the rear wall, with its lever through the 7 × 3 mm slot. Check you can still slide it ON and OFF.</li>
-    <li>Lay the battery and switch wires flat in the two floor grooves that run from the pocket and the switch to the point under the unused M2 hole near the controller.</li>
+    <li>Lay the battery and switch wires flat in the two floor grooves that run from the pocket and the switch to the point under the small 2.2 mm hole near the controller.</li>
     <li>Plug the PCB's controller back in and USB for a moment: all 27 LEDs on this half still light. (Soldering the sockets next to them can disturb a joint, and it's easy to fix now, impossible once the switches are in.) Unplug again.</li>
     <li>Clip 4 switches into the plate's corner holes. Line their pins up with the PCB's sockets and press them in, supporting each socket from below.</li>
     <li>Clip in the other 17 switches, one at a time, the same way. Check each pin goes straight into its socket.</li>
-    <li>Lower the plate + PCB into the tray. The plate tabs rest on the tray rim, and the USB-C lines up with the slot in the rear wall. Make sure no wire is trapped between the PCB and a screw boss, and that the JST plug sits beside the cell, not on top of it.</li>
+    <li>Set the translucent <b>light ring</b> on the tub; it sits flat on the tub's wall, and the screw holes line up. Lower the plate + PCB into it. The plate tabs rest on the ring's top edge, and the USB-C lines up with the slot in the rear wall. Make sure no wire is trapped between the PCB and a screw boss, and that the JST plug sits beside the cell, not on top of it.</li>
     <li>Before the frame goes on, press each key above the battery firmly. You should feel only the soft gasket flex, never a hard click of PCB on battery. If you do, the cell is too thick: use a thinner one.</li>
     <li>Set the acrylic OLED window into the tower recess in the frame (a tiny piece of clear double-sided tape at each end holds it).</li>
-    <li>Lower the frame onto the tray. The tabs are now sandwiched between the gasket strips.</li>
-    <li>Turn the half over. Drive the 10 <b>M2 × 12</b> screws (1.5 mm hex key or #1 Phillips) through the tray into the inserts. Tighten them in a criss-cross order: snug, not hard.</li>
+    <li>Lower the frame onto the ring. The tabs are now sandwiched between the gasket strips.</li>
+    <li>Turn the half over. Drive the 10 <b>M2 × 12</b> screws (1.5 mm hex key or #1 Phillips) up through the tub and the ring into the inserts. Tighten them in a criss-cross order: snug, not hard.</li>
     <li>Fit the keycaps. The two <b>1.5u</b> caps go on the inner thumb keys (Space on the left, Enter on the right). DSA caps are all the same shape, so any 1u cap fits any 1u position. If you bought accent caps, the usual look is the two outer columns (Tab/Ctrl/Shift and Bksp/'/Esc) in grey and the thumbs in orange or red.</li>
     <li>Stick 5 rubber feet into the 5 round recesses underneath.</li>
   </ol>
-  <div class="callout see"><span class="lbl">What you should see</span>Every key moves freely and no cap rubs the frame. With USB in, coloured light glows around every cap and between the keys (the caps themselves stay black: see <a href="#caps-light">why</a>). The USB-C cable plugs in all the way. The slide switch moves. A straightened paperclip reaches the reset button through the small 2.2 mm hole in the tower. Pressing hard on the keys gives a slight, even flex.</div>
+  <div class="callout see"><span class="lbl">What you should see</span>Every key moves freely and no cap rubs the frame. With USB in, coloured light glows around every cap and between the keys (the caps themselves stay black: see <a href="#caps-light">why</a>). The USB-C cable plugs in all the way. The slide switch moves. With the lights on, the ring (option B) or the desk under the clear plate (option A) glows. A straightened paperclip reaches the reset button through the small 2.2 mm hole in the tower. Pressing hard on the keys gives a slight, even flex.</div>
   <details class="fix"><summary>If it doesn't work</summary><div><ul>
     <li><b>A key doesn't type after assembly:</b> a switch pin bent as it went in. Pull that switch, straighten the pin, refit it.</li>
     <li><b>The plate rattles:</b> the gaskets are too thin, or the screws are loose. Add a second strip, or tighten a little.</li>
     <li><b>The frame won't close:</b> a screw boss is hitting a wire, or the tabs have doubled-up strips. Open it and check.</li>
+    <li><b>The ring rocks or leaves a gap:</b> a brim or elephant's-foot edge is left on it. Trim it with a knife, then re-tighten the screws.</li>
     <li><b>The USB plug won't go fully in:</b> its plug body is too fat for the 14 × 10 mm slot. Use a slim-plug cable.</li>
   </ul></div></details>
   <p>Optional: the <code>tent-foot.stl</code> plugs into a foot recess. Two on the thumb/controller side tilt each half about 4°.</p>
@@ -1803,7 +1906,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <thead><tr><th>#</th><th>Experiment</th><th>Cost</th><th>What it should change (expectation, not measured)</th></tr></thead>
     <tbody>
       <tr><td>0</td><td>Baseline: printed PETG plate, your gasket strips, no foam</td><td>–</td><td>Your reference. Probably a little hollow.</td></tr>
-      <tr><td>1</td><td><b>Bottom foam</b>: 3 mm foam cut to the case outline, with the battery pocket cut out, and a 9.5 mm hole for each of the 10 screw bosses (trace them from <code>bottom-L.svg</code>). The PCB-to-floor gap is 5.9 mm. The foam hides the 6 underglow LEDs, which shine down at the floor; cut small holes over them if you like, but in this opaque tray they mostly light the inside anyway.</td><td>≈ ₹50</td><td>Removes the hollow "ping" from the empty tray. Usually the biggest single change.</td></tr>
+      <tr><td>1</td><td><b>Bottom foam</b>: 3 mm foam cut to the case outline, with the battery pocket cut out, and a 9.5 mm hole for each of the 10 screw bosses (trace them from <code>bottom-L.svg</code>). The PCB-to-floor gap is 7.9 mm in Rev C. The foam would hide the 6 underglow LEDs, so cut a 7 mm square hole under each one (they light the ring). Option A has no case to fill: try a desk mat instead.</td><td>≈ ₹50</td><td>Removes the hollow "ping" from the empty tray. Usually the biggest single change.</td></tr>
       <tr><td>2</td><td><b>Laser-cut plate</b>: polycarbonate, or FR4 / aluminium if no shop cuts PC</td><td>₹300–800</td><td>More even flex; a softer, rounder bottom-out.</td></tr>
       <tr><td>3</td><td><b>Gasket material</b>: EVA → silicone → PORON</td><td>₹150–300</td><td>Softer strips give more flex and a more muted sound. Harder strips sound crisper.</td></tr>
       <tr><td>4</td><td><b>Screw tension</b>: back each screw off a quarter turn</td><td>₹0</td><td>Less gasket squeeze, more flex. Stop if anything rattles.</td></tr>
@@ -1931,10 +2034,11 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
       <tr><td>firmware/tests/, firmware/scripts/</td><td>Host tests for the OLED compositor; the local Docker build script.</td></tr>
       <tr><td>firmware/vendor/, firmware/.venv/</td><td>Reference clones (ZMK v0.3, ZMK main, two community OLED modules) and a Python environment. <b>Not in the kit's git repo</b> (git-ignored): you only need them to read ZMK's source. Fetch ZMK v0.3 with <code>git clone --depth 1 --branch v0.3 https://github.com/zmkfirmware/zmk firmware/vendor/zmk-v0.3</code> (<code>scripts/check_keymap.py</code> uses it, if present, to check key names). Never push these.</td></tr>
       <tr><td>cad/README.md</td><td>What each case part is, and how to regenerate it.</td></tr>
-      <tr><td>cad/out/</td><td><code>PRINT-CARD.md</code>, fit templates <code>fit-L/R.svg</code>, <code>drawings/</code>, and copies of the standard-headers <code>geometry.json</code>, <code>assembly.glb/json</code> and <code>verify-report.json</code>. No print files at the top level.</td></tr>
-      <tr><td>cad/out/standard-headers/</td><td><b>Recommended.</b> Every print file (tray, frame, plate, OLED cover, coupon, tent foot as STL + STEP), plate and cover DXFs, previews, drawings, its own print card and verify report (62/62 model checks).</td></tr>
-      <tr><td>cad/out/lowprofile/</td><td>The same set for Mill-Max 315 low-profile sockets (tower 23.9 mm).</td></tr>
-      <tr><td>cad/run_all.sh</td><td>Rebuilds both variants (or a custom one with <code>ECLIPSE_CTRL_SOCKET_H</code> / <code>ECLIPSE_OLED_H</code>). Needs <code>brew install uv</code>.</td></tr>
+      <tr><td>cad/out/</td><td><code>PRINT-CARD.md</code> and <code>LASER-CARD.md</code> (both options), fit templates <code>fit-L/R.svg</code>, <code>drawings/</code>, and copies of the standard-headers <code>geometry.json</code>, <code>assembly.glb/json</code> and <code>verify-report.json</code>. No print files at the top level.</td></tr>
+      <tr><td>cad/out/standard-headers/</td><td><b>Recommended.</b> Option B, Rev C case. Every print file (tray = tub, ring, frame, plate, OLED cover, coupon, tent foot as STL + STEP), plate and cover DXFs, previews, drawings, its own print and laser cards, and verify report (78/78 model checks).</td></tr>
+      <tr><td>cad/out/lowprofile/</td><td>The same set for Mill-Max 315 low-profile sockets (tower 25.9 mm, 78/78 checks).</td></tr>
+      <tr><td>cad/out/sandwich/</td><td><b>Option A, the sandwich (first build).</b> Bottom plate, OLED cover and switch plate (DXF + STL + STEP), battery stops and switch holder (STL + STEP), the 1:1 template <code>bottom-plate-L.svg</code>, previews, <code>assembly.glb/json</code>, <code>geometry-sandwich.json</code>, the crkbd licence (the outlines come from the official MIT-licensed Corne plates) and its verify report (54/54 checks).</td></tr>
+      <tr><td>cad/run_all.sh</td><td>Rebuilds both Rev C variants and the sandwich (or a custom one with <code>ECLIPSE_CTRL_SOCKET_H</code> / <code>ECLIPSE_OLED_H</code>). Needs <code>brew install uv</code>.</td></tr>
       <tr><td>cad/src/</td><td>The Python CAD source. All dimensions live in <code>params.py</code>.</td></tr>
       <tr><td>cad/vendor/crkbd-v3/</td><td>The Corne source at tag <code>v3-final</code> (KiCad files, build guide with LED photos). <b>Not in the kit's git repo</b> (git-ignored). <code>sh cad/run_all.sh</code> fetches it on its first run, or get it by hand with <code>git clone --depth 1 --branch v3-final https://github.com/foostan/crkbd cad/vendor/crkbd-v3</code>.</td></tr>
       <tr><td>render/</td><td>Static renders (<code>render/out/</code>) and the interactive 3D demo (<code>render/demo/index.html</code>, one self-contained file that opens from disk; <code>serve.sh</code> is the fallback).</td></tr>
@@ -2036,11 +2140,11 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
     <li><a href="https://www.lcsc.com/search?q=1N4148W" target="_blank" rel="noopener">LCSC: 1N4148W</a> · <a href="https://www.lcsc.com/search?q=CPG151101S11" target="_blank" rel="noopener">CPG151101S11</a></li>
     <li><a href="https://zbotic.in/product/40pin-2-54mm-single-row-round-female-pin-header-1pcs/" target="_blank" rel="noopener">Zbotic: round female header</a> · <a href="https://www.mouser.in/en/c/connectors/ic-component-sockets/?b=Mill-Max" target="_blank" rel="noopener">Mouser India: Mill-Max</a></li>
     <li><a href="https://robu.in/product/brass-heat-set-insert-nut-hot-melt-knurled-threaded-m2-500pcs/" target="_blank" rel="noopener">Robu: M2 insert kit</a></li>
-    <li><a href="https://probots.co.in/3-7v-250mah-lipo-battery-502030-open-ended.html" target="_blank" rel="noopener">Probots: 502030 LiPo</a> · <a href="https://probots.co.in/3-7v-600mah-lipo-battery-503040-open-ended.html" target="_blank" rel="noopener">503040 LiPo</a> · <a href="https://robocraze.com/products/320mah-3-7v-li-po-rechargeable-battery402030" target="_blank" rel="noopener">Robocraze 402030</a></li>
+    <li><a href="https://probots.co.in/3-7v-250mah-lipo-battery-502030-open-ended.html" target="_blank" rel="noopener">Probots: 502030 LiPo</a> · <a href="https://probots.co.in/3-7v-600mah-lipo-battery-503040-open-ended.html" target="_blank" rel="noopener">503040 LiPo</a> · <a href="https://robocraze.com/products/320mah-3-7v-li-po-rechargeable-battery402030" target="_blank" rel="noopener">Robocraze 402030</a> (old 4 mm sizes, kept for reference; the build now uses a 603048: search Robu, Robocraze and Amazon.in for "603048 lipo protected")</li>
     <li><a href="https://robocraze.com/products/slide-switch-3-pin-2-way-spdt" target="_blank" rel="noopener">Robocraze: SPDT slide switch</a> · <a href="https://robocraze.com/products/40x1-female-berg-strip" target="_blank" rel="noopener">female berg strip</a></li>
     <li>Robocraze tools: <a href="https://robocraze.com/products/noel-adjustable-90w-soldering-iron-with-temperature-control" target="_blank" rel="noopener">Noel 90 W iron</a>, <a href="https://robocraze.com/products/951-soldering-flux-pen" target="_blank" rel="noopener">flux pen</a>, <a href="https://robocraze.com/products/soldering-wire-100g-0-8mm" target="_blank" rel="noopener">solder</a>, <a href="https://robocraze.com/products/metroq-mtq-111-digital-multimeter-with-probes" target="_blank" rel="noopener">MTQ-111</a>, <a href="https://robocraze.com/products/black-epoxy-coated-tweezer-set-of-3-ss-2a-7" target="_blank" rel="noopener">tweezers</a>, <a href="https://robocraze.com/products/multitec-mt-07-nipper" target="_blank" rel="noopener">cutter</a></li>
     <li><a href="https://robu.in/product/yihua-948db-ii-t12-presicion-soldering-iron-station" target="_blank" rel="noopener">Robu: YIHUA T12</a> (snippet price)</li>
-    <li>Amazon.in (not checked; open and verify): <a href="https://www.amazon.in/Teyleten-Robot-Development-Bluetooth-Management/dp/B0CYLNZ6V4" target="_blank" rel="noopener">nRF52840 3-pack</a>, <a href="https://www.amazon.in/YMDK-Profile-Ergodox-Preonic-Keyboard/dp/B098DVM2DT" target="_blank" rel="noopener">YMDK DSA ergo set</a>, <a href="https://www.amazon.in/NOVEL-Rechargeable-402030-Earphones-Wearables/dp/B0H4VQM72F" target="_blank" rel="noopener">NOVEL 402030 protected</a>, <a href="https://www.amazon.in/PINECIL-Smart-Mini-Portable-Soldering/dp/B096X6SG13" target="_blank" rel="noopener">Pinecil</a>, <a href="https://www.amazon.in/Soldering-Adjustable-Temperature-Shut-off-Function/dp/B0BRF31MC8" target="_blank" rel="noopener">72 W T12 station</a></li>
+    <li>Amazon.in (not checked; open and verify): <a href="https://www.amazon.in/Teyleten-Robot-Development-Bluetooth-Management/dp/B0CYLNZ6V4" target="_blank" rel="noopener">nRF52840 3-pack</a>, <a href="https://www.amazon.in/YMDK-Profile-Ergodox-Preonic-Keyboard/dp/B098DVM2DT" target="_blank" rel="noopener">YMDK DSA ergo set</a>, <a href="https://www.amazon.in/NOVEL-Rechargeable-402030-Earphones-Wearables/dp/B0H4VQM72F" target="_blank" rel="noopener">NOVEL 402030 protected</a> (old 4 mm size), <a href="https://www.amazon.in/PINECIL-Smart-Mini-Portable-Soldering/dp/B096X6SG13" target="_blank" rel="noopener">Pinecil</a>, <a href="https://www.amazon.in/Soldering-Adjustable-Temperature-Shut-off-Function/dp/B0BRF31MC8" target="_blank" rel="noopener">72 W T12 station</a></li>
   </ul>
   </div></div>
 
@@ -2058,7 +2162,7 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
     <li><b>Arduino sketches:</b> pass a strict C++ syntax and type check against stub headers. Not compiled with avr-gcc.</li>
     <li><b>Corne geometry and nets</b> were read from the real v3-final KiCad file: key positions, diode orientation, OLED header order, RAW unconnected.</li>
     <li><b>Gerber zip</b> downloaded (HTTP 200) and measured: 275.5 × 105.6 mm panel; SHA-256 recorded.</li>
-    <li><b>Case CAD:</b> 62/62 automatic checks pass per variant (watertight, no collisions with placeholder parts, USB path clear, keycaps clear).</li>
+    <li><b>Case CAD:</b> Rev C: 78/78 automatic checks pass per variant (watertight, no collisions with placeholder parts, USB path clear, keycaps clear, battery pocket clearance, underglow LEDs not blocked). Sandwich: 54/54 (official plate fit within 0.13 mm, standoff and battery clearances, LEDs uncovered, screw engagement).</li>
     <li><b>Wiring diagrams 01–05</b> were checked wire by wire against the sketches and the firmware pin map.</li>
     <li><b>Prices</b> marked O were seen on the listing on 2026-12-14.</li>
   </ul></div>
@@ -2075,7 +2179,7 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
     <li>The OLED pin order on the module you receive.</li>
     <li>The sound-tuning effects in Chapter 10 are expectations, not measurements.</li>
     <li><b>Everything about the lights on real hardware:</b> LED prices in India, the battery-life table (estimates), whether WS2812B colours look right at 3.3 V, the Reaper housing's light transmission, and whether your clone switches VCC (check it in 9.7).</li>
-    <li>The case was not changed for the lights: no bigger battery pocket yet, and the renders show no LEDs.</li>
+    <li>Case Rev C and the sandwich (option A) exist only as CAD. They pass their checks (78 per Rev C folder, 54 for the sandwich), but nothing has been cut, printed or test-fitted. The 603048 size was chosen from the CAD space check; no Indian listing for it was checked, and its price is an estimate. The static renders and the 3D demo still show Rev B.1 without LEDs until they are re-rendered.</li>
   </ul></div></div></div>
   <p class="footer">Project Eclipse 42 · Rev B build guide · prepared 2026-12-14. Corne by foostan (crkbd). ZMK by the ZMK contributors. Prices and stock change: always check before you pay.</p>
 </section>

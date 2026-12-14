@@ -3,12 +3,22 @@
   {
    "name": "watertight tray-L",
    "pass": true,
-   "detail": "faces=10946 volume=54.12 cm3"
+   "detail": "faces=10648 volume=38.77 cm3"
   },
   {
    "name": "watertight tray-R",
    "pass": true,
-   "detail": "faces=11560 volume=54.11 cm3"
+   "detail": "faces=11262 volume=38.77 cm3"
+  },
+  {
+   "name": "watertight ring-L",
+   "pass": true,
+   "detail": "faces=5170 volume=21.00 cm3"
+  },
+  {
+   "name": "watertight ring-R",
+   "pass": true,
+   "detail": "faces=5170 volume=21.00 cm3"
   },
   {
    "name": "watertight frame-L",
@@ -57,6 +67,16 @@
   },
   {
    "name": "STEP valid tray-R",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid ring-L",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid ring-R",
    "pass": true,
    "detail": "solids=1"
   },
@@ -123,27 +143,27 @@
   {
    "name": "USB-C 12x7 mm overmould path is free (tray+frame)",
    "pass": true,
-   "detail": "intersection 0.0000 mm3; slot 14.0x10.0 centred z=12.27; margins: 1.00 mm sides, 1.50 mm top/bottom"
+   "detail": "intersection 0.0000 mm3; slot 14.0x10.0 centred z=14.27; margins: 1.00 mm sides, 1.50 mm top/bottom"
   },
   {
    "name": "USB slot tolerance to controller height error",
    "pass": true,
-   "detail": "plug still clears for dz in [-1.5, 1.5] mm"
+   "detail": "plug still clears for dz in [-2.0, 1.5] mm"
   },
   {
    "name": "USB plug overmould vs PCB edge (informational)",
    "pass": true,
-   "detail": "overmould bottom z=8.77 is below PCB top z=9.9, but the receptacle face (y=7.05) is -0.05 mm from the PCB edge (y=7.00); a fat overmould can touch the PCB edge -> use a slim plug"
+   "detail": "overmould bottom z=10.77 is below PCB top z=11.9, but the receptacle face (y=7.05) is -0.05 mm from the PCB edge (y=7.00); a fat overmould can touch the PCB edge -> use a slim plug"
   },
   {
-   "name": "battery 30x40x4.5 fits pocket and clears hot-swap sockets",
+   "name": "battery 31x52x6.5 (largest cell) fits pocket and clears hot-swap sockets + LEDs",
    "pass": true,
    "detail": "tray overlap 0.000 mm3, socket overlap 0.000 mm3, air above battery 1.00 mm"
   },
   {
    "name": "battery pocket fully under the PCB",
    "pass": true,
-   "detail": "pocket (36.0, 46.0) at (62.0, 36.5)"
+   "detail": "pocket (31.5, 52.5) at (84.92, 31.5)"
   },
   {
    "name": "no collision controller vs frame-L",
@@ -236,6 +256,46 @@
    "detail": "overlap 0.000 mm3"
   },
   {
+   "name": "no collision battery vs ring-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision socket vs ring-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision pcb vs ring-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision power-switch vs ring-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision led-underglow vs tray-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision led-underglow vs ring-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision led-perkey vs tray-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision led-perkey vs plate-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
    "name": "pressed keycaps (-4 mm) clear the frame/tower",
    "pass": true,
    "detail": "overlap 0.000 mm3"
@@ -268,12 +328,12 @@
   {
    "name": "OLED glass top -> tower roof clearance >= 1.0 mm",
    "pass": true,
-   "detail": "OLED underside z=16.9 (7.0 above PCB top), top z=19.7, roof underside z=21.2, air 1.50 mm"
+   "detail": "OLED underside z=18.9 (7.0 above PCB top), top z=21.7, roof underside z=23.2, air 1.50 mm"
   },
   {
    "name": "controller top (+0.8 mm pin stubs/joints) below OLED module",
    "pass": true,
-   "detail": "controller top z=15.5, +stubs 16.30, OLED underside 16.9, spare 0.60 mm"
+   "detail": "controller top z=17.5, +stubs 18.30, OLED underside 18.9, spare 0.60 mm"
   },
   {
    "name": "OLED module footprint inside the tower void (>= 0.5 mm)",
@@ -291,63 +351,84 @@
    "detail": "overlap 0.000 mm3"
   },
   {
-   "name": "4.0 mm cell has >= 1.0 mm air under sockets",
+   "name": "6.0 mm cell has >= 1.0 mm air under sockets",
    "pass": true,
    "detail": "air 1.50 mm"
   },
   {
-   "name": "4.5 mm cell has >= 1.0 mm air under sockets",
+   "name": "6.5 mm cell has >= 1.0 mm air under sockets",
    "pass": true,
    "detail": "air 1.00 mm"
   },
   {
-   "name": "wire pass-through hole opens into the tower void, not under the plate",
+   "name": "wire pass-through hole opens into the tower void, not under the plate, and takes 2 wires of OD 1.0",
    "pass": true,
-   "detail": "Corne M2 hole at (116.68, 54.49), d 4.3"
+   "detail": "Corne M2 hole at (116.68, 54.49), d 2.2 (2 x 28 AWG silicone, OD <= 1.0)"
   },
   {
    "name": "wire grooves leave >= 1.0 mm floor and miss screw bosses/feet",
    "pass": true,
    "detail": "groove 3.0 x 1.0, floor under groove 1.4 mm"
+  },
+  {
+   "name": "screw heads seat in the tub, >= 1.0 mm below the tub/ring split",
+   "pass": true,
+   "detail": "counterbore top z=5.5, split z=6.8, boss top z=7.5 vs socket bottoms z=8.5"
+  },
+  {
+   "name": "battery pocket (every cell position) stays >= 0.5 mm off all 6 underglow LED bodies (plan)",
+   "pass": true,
+   "detail": "min gap pocket edge -> LED body 0.75 mm; nominal 30 mm cell centred: 1.50 mm; pocket (31.5, 52.5) at (84.92, 31.50)"
+  },
+  {
+   "name": "nothing (tray, ring, battery, switch) between any underglow LED and the floor (LED body + 0.5 mm column)",
+   "pass": true,
+   "detail": "overlap 0.000 mm3; LED faces z=8.70, floor top z=2.4"
+  },
+  {
+   "name": "each underglow LED has a clear plan sight line to the light ring (nearest wall)",
+   "pass": true,
+   "detail": "LED1 19.5 mm; LED2 19.4 mm; LED3 19.4 mm; LED4 19.7 mm; LED5 13.3 mm; LED6 22.5 mm"
   }
  ],
  "note": "CAD-model checks only; not a physical test fit.",
  "screw_engagement": {
-  "head_seat_z": 3.5,
-  "split_z": 12.4,
-  "M2x12_tip_z": 15.5,
-  "insert_hole_top_z": 16.9,
+  "head_seat_z": 5.5,
+  "split_z": 14.4,
+  "M2x12_tip_z": 17.5,
+  "insert_hole_top_z": 18.9,
   "engagement_mm_M2x12": 3.1
  },
  "case_size_left_mm": [
   148.75,
   106.9,
-  23.9
+  25.9
  ],
  "z_stack": {
   "floor": 0.0,
   "floor_top": 2.4,
   "batt_pocket_floor": 1.0,
-  "batt_top_max": 5.5,
-  "socket_bottom": 6.5,
-  "pcb_bottom": 8.3,
-  "pcb_top": 9.9,
-  "plate_top": 14.9,
-  "plate_bottom": 13.4,
-  "split": 12.4,
-  "tab_pocket_top": 15.9,
-  "case_top": 17.9,
-  "ctrl_bottom": 13.9,
-  "ctrl_top": 15.5,
-  "usb_bottom": 10.64,
-  "usb_center": 12.27,
-  "oled_bottom": 16.9,
-  "oled_top": 19.7,
-  "tower_roof_under": 21.2,
-  "cover_bottom": 22.4,
-  "tower_top": 23.9
+  "batt_top_max": 7.5,
+  "socket_bottom": 8.5,
+  "pcb_bottom": 10.3,
+  "pcb_top": 11.9,
+  "plate_top": 16.9,
+  "plate_bottom": 15.4,
+  "split": 14.4,
+  "tab_pocket_top": 17.9,
+  "case_top": 19.9,
+  "ctrl_bottom": 15.9,
+  "ctrl_top": 17.5,
+  "usb_bottom": 12.64,
+  "usb_center": 14.27,
+  "oled_bottom": 18.9,
+  "oled_top": 21.7,
+  "tower_roof_under": 23.2,
+  "cover_bottom": 24.4,
+  "tower_top": 25.9
  },
  "variant": "lowprofile",
+ "rev": "C",
  "header_stack": {
   "ctrl": 4.0,
   "oled": 7.0

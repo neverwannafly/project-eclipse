@@ -23,9 +23,16 @@ BOTTOM_CHAMFER = 0.5   # chamfer on the bottom outer edge of the tray
 FLOOR = 2.4            # tray floor thickness
 SOCKET_BELOW = 1.8     # Kailh MX hot-swap socket protrudes below PCB bottom (datasheet ~1.8)
 BATT_POCKET_DEPTH = 1.4   # battery pocket sunk into the floor (1.0 mm of floor left under the cell)
-BATT_MAX_T = 4.5       # max MEASURED cell thickness (incl. protection board + tape) we design for
+# Rev C (2026-12-14, for the RGB lights): a 6 mm, ~900-1000 mAh cell, 603048 / 603050 class (6 x 30 x 48-50 mm).
+# Why 30 mm wide and not a 34 mm 603450: the six underglow WS2812B sit under columns 1, 3 and 5. The free strip
+# between two LED columns is only 33.0 mm wide (LED body to LED body), so a 34 mm cell would sit under an LED.
+BATT_MAX_T = 6.5       # max MEASURED cell thickness (incl. protection board + tape) we design for (6.0 nominal)
 BATT_MARGIN = 1.0      # guaranteed air between that cell and the hot-swap socket bottoms
-# Rev B.1: a 4.0 mm cell (402030 / 403035 / 403040 class) gets 1.5 mm of air. 5 mm cells are NOT recommended.
+BATT_NOM = (30.0, 50.0, 6.0)   # nominal cell W x L x T (603050); 603048 is 30 x 48
+BATT_MAX_WL = (31.0, 52.0)     # largest cell (measured, plan) the Rev C pocket takes
+BATT_POCKET_WL = (31.5, 52.5)  # pocket in the tray floor (0.25 mm clearance per side on the max cell)
+LED_KEEPOUT = 0.5      # min plan gap between any battery position and an underglow LED body (5.0 x 5.0)
+# Rev B.1 had a 4.5 mm max / 4.0 mm recommended cell; Rev C raises everything above the floor by 2.0 mm.
 PCB_T = 1.6
 PLATE_T = 1.5
 PLATE_TO_PCB = 5.0     # MX standard: plate TOP is 5.0 mm above PCB TOP
@@ -73,9 +80,16 @@ INSERT_HOLE_D = 3.0    # M2 heat-set insert, OD 3.2 (what Robu stocks). Use 3.2 
 INSERT_HOLE_DEPTH = 4.5   # fits insert length 3 or 4 mm
 SCREW_CLEAR_D = 2.4    # M2 clearance
 SCREW_HEAD_D = 4.3     # M2 socket head (3.8) or pan head (4.0) + clearance. NOT countersunk
-SCREW_HEAD_DEPTH = 3.5 # counterbore from the bottom
+SCREW_HEAD_DEPTH = 5.5 # counterbore from the bottom (Rev C: 3.5 -> 5.5 so the same M2 x 12 screws still engage 3.1 mm)
 SCREW_BOSS_D = 9.5     # bottom boss around the counterbore (inside the tray)
-SCREW_BOSS_H = 5.5     # boss height from z=0 (stays under the hot-swap sockets)
+SCREW_BOSS_H = 7.5     # boss height from z=0 (stays 1.0 under the hot-swap sockets; Rev C 5.5 -> 7.5)
+SCREW_LEN = 12.0       # M2 x 12 socket / pan head, unchanged from Rev B.1
+
+# ---------------- Rev C light ring ----------------
+# The tray is printed in two pieces split at RING_Z0: an opaque tub (floor + 6.8 mm of wall, holds the screw heads)
+# and a translucent "light ring" (the rest of the wall, up to the frame). The underglow lights the ring from inside.
+REV = "C"
+RING_Z0 = 6.8          # tub / ring split height; must be >= SCREW_HEAD_DEPTH + 1.0 so the screw head bears on the tub
 
 # ---------------- gasket tabs ----------------
 TAB_W = 12.0           # tab width along the edge
