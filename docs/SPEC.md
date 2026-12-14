@@ -10,7 +10,7 @@ Root: `/Users/shubham/project-eclipse` (all paths below are relative to it).
 - Owns: an Arduino-style embedded kit (assume Arduino Uno R3 clone, breadboard, jumpers, push buttons, resistors; maybe not diodes), a basic non-temperature-controlled soldering iron, a multimeter is NOT guaranteed.
 - No 3D printer; a friend prints for them (so print files + a one-page "print card" for the friend are needed).
 - Loves their AULA F75 (LEOBOG Reaper linear switches, gasket mount, creamy sound). Will NOT take switches from it.
-- Wants: wireless (BLE) + USB-C, blank black keycaps, 42 keys (Corne 3x6+3), one small OLED per half playing its own animation (left: rocket, right: orbiting planet/moon), hot-swap, no RGB.
+- Wants: wireless (BLE) + USB-C, blank black keycaps, 42 keys (Corne 3x6+3), one small OLED per half playing its own animation (left: rocket, right: orbiting planet/moon), hot-swap, per-key RGB + underglow from the start (added 2026-12-14; look inspired by Parix Corne MX).
 - Budget ceiling ₹15,000 including mistakes.
 
 ## Problems with Rev A we are fixing (do not repeat them)

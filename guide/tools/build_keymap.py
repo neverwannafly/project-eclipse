@@ -71,6 +71,15 @@ def legend(b):
                 "BT_CLR_ALL": "BT Clr<small>all</small>"}[b[1]], "sys"
     if t == "&out":
         return {"OUT_USB": "USB", "OUT_BLE": "BLE", "OUT_TOG": "Out<small>toggle</small>"}[b[1]], "sys"
+    if t == "&rgb_ug":
+        return {"RGB_TOG": "RGB<small>on / off</small>", "RGB_EFF": "Eff +<small>next effect</small>",
+                "RGB_EFR": "Eff −<small>prev effect</small>", "RGB_HUI": "Hue +", "RGB_HUD": "Hue −",
+                "RGB_SAI": "Sat +", "RGB_SAD": "Sat −", "RGB_BRI": "Bri +<small>lights</small>",
+                "RGB_BRD": "Bri −<small>lights</small>", "RGB_SPI": "Spd +<small>effect</small>",
+                "RGB_SPD": "Spd −<small>effect</small>", "RGB_ON": "RGB on", "RGB_OFF": "RGB off"}[b[1]], "rgb"
+    if t == "&ext_power":
+        return {"EP_OFF": "VCC off<small>LEDs + OLED</small>", "EP_ON": "VCC on<small>then Reset</small>",
+                "EP_TOG": "VCC<small>toggle</small>"}[b[1]], "danger"
     raise SystemExit(f"unhandled binding {b}")
 
 
@@ -101,7 +110,7 @@ def main():
     hints = {"BASE": "No key held: plain QWERTY.",
              "LOWER": "Hold the <b>left</b> middle thumb (Lower). Numbers on top; each shifted symbol sits directly under its number. <b>{ }</b> on N / M, <b>[ ]</b> on , / . , <b>( )</b> on L / ;",
              "RAISE": "Hold the <b>right</b> middle thumb (Raise). Arrows on H J K L, F-keys on the left, media on the right.",
-             "ADJ": "Hold <b>Lower + Raise</b> together. Bluetooth profiles, USB/BLE output, and Boot/Reset (one copy per half: they act on the half you press)."}
+             "ADJ": "Hold <b>Lower + Raise</b> together. Bluetooth profiles, USB/BLE output, Boot/Reset (one copy per half: they act on the half you press), and the RGB lights on the right hand (both halves change together)."}
     out = ['<div class="keymap" id="keymap-diagram">']
     out.append('<div class="km-tabs" role="tablist">' + "".join(
         f'<button role="tab" data-layer="{i}"{" aria-selected=\"true\"" if i == 0 else ""}>{d}</button>'
@@ -133,8 +142,9 @@ def main():
     out.append('<p class="km-legend"><span class="k-sw held"></span> the layer key you are holding '
                '<span class="k-sw trans"></span> transparent (falls through to Base) '
                '<span class="k-sw none"></span> does nothing '
-               '<span class="k-sw danger"></span> boot / reset (this half) '
-               '<span class="k-sw sys"></span> Bluetooth / output</p>')
+               '<span class="k-sw danger"></span> boot / reset (this half), VCC power '
+               '<span class="k-sw sys"></span> Bluetooth / output '
+               '<span class="k-sw rgb"></span> RGB lights</p>')
     out.append("</div>")
     frag = "\n".join(out)
 

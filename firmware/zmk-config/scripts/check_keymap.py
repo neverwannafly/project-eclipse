@@ -31,11 +31,15 @@ PARAMS = {
     "&kp": 1, "&mo": 1, "&to": 1, "&tog": 1, "&sl": 1, "&sk": 1, "&lt": 2, "&mt": 2,
     "&trans": 0, "&none": 0, "&bootloader": 0, "&sys_reset": 0, "&studio_unlock": 0,
     "&caps_word": 0, "&key_repeat": 0, "&gresc": 0, "&soft_off": 0,
-    "&out": 1, "&ext_power": 1, "&kt": 1,
+    "&out": 1, "&ext_power": 1, "&kt": 1, "&rgb_ug": 1,
 }
 # &bt commands: how many extra numbers follow the command name
 BT_ARGS = {"BT_SEL": 1, "BT_DISC": 1, "BT_CLR": 0, "BT_CLR_ALL": 0, "BT_NXT": 0, "BT_PRV": 0}
 OUT_ARGS = {"OUT_TOG", "OUT_USB", "OUT_BLE"}
+# &rgb_ug commands (dt-bindings/zmk/rgb.h); RGB_COLOR_HSB(h,s,b) is one token
+RGB_ARGS = {"RGB_TOG", "RGB_ON", "RGB_OFF", "RGB_HUI", "RGB_HUD", "RGB_SAI", "RGB_SAD",
+            "RGB_BRI", "RGB_BRD", "RGB_SPI", "RGB_SPD", "RGB_EFF", "RGB_EFR"}
+EP_ARGS = {"EP_ON", "EP_OFF", "EP_TOG"}
 
 
 def strip_comments(text):
@@ -126,6 +130,10 @@ def parse_bindings(tokens, defines):
             problems.append(f"'{t}' needs {n} parameter(s), got {args}")
         if t == "&out" and args and args[0] not in OUT_ARGS:
             problems.append(f"unknown &out command '{args[0]}'")
+        if t == "&rgb_ug" and args and args[0] not in RGB_ARGS and not args[0].startswith("RGB_COLOR_HSB("):
+            problems.append(f"unknown &rgb_ug command '{args[0]}'")
+        if t == "&ext_power" and args and args[0] not in EP_ARGS:
+            problems.append(f"unknown &ext_power command '{args[0]}'")
         out.append(tokens[i:i + 1 + n])
         i += 1 + n
     return out, problems

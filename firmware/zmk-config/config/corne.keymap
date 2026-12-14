@@ -6,7 +6,7 @@
  *   1 LOWER  numbers + symbols      (hold the left-middle thumb key)
  *   2 RAISE  arrows, nav, F-keys,   (hold the right-middle thumb key)
  *            media
- *   3 ADJ    Bluetooth / USB / reset (hold LOWER and RAISE together)
+ *   3 ADJ    Bluetooth / USB / reset / RGB lights (hold LOWER and RAISE together)
  *
  * macOS names:  GUI = Command (cmd),  ALT = Option (opt),  CTRL = Control.
  *
@@ -21,6 +21,8 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/rgb.h>
+#include <dt-bindings/zmk/ext_power.h>
 
 #define BASE  0
 #define LOWER 1
@@ -103,19 +105,32 @@
 //  BOOT = bootloader (USB drive appears for flashing), RESET = restart.
 //  Both act on the half you press them on - that is why each side has its own.
 //  STUDIO = unlock ZMK Studio (web keymap editor) - left half over USB only.
+//  RGB lights (both halves change together):
+//   RGB = lights on/off   EFF+/EFF- = next/previous effect   SPD-/SPD+ = speed
+//   HUE+/HUE- = colour    SAT+/SAT- = colour strength         BRI+/BRI- = brightness
+//  VCC OFF / VCC ON = cut / restore the 3.3 V pin that feeds the LEDs AND the OLED.
+//   VCC OFF is the battery saver (and the test that your clone can switch VCC).
+//   After VCC ON, press RESET on each half to wake the OLED. The choice is saved.
 // ,-----------------------------------------.                ,-----------------------------------------.
-// | BOOT |  BT0 |  BT1 |  BT2 |  BT3 |  BT4 |                |  USB |  BLE |  OUT |      |      | BOOT |
-// | RESET| BTCLR|      |      |      |      |                |      |      |      |      |      | RESET|
-// |      | BTALL|      |      |      |STUDIO|                |      |      |      |      |      |      |
+// | BOOT |  BT0 |  BT1 |  BT2 |  BT3 |  BT4 |                |  USB |  BLE |  OUT | SPD- | SPD+ | BOOT |
+// | RESET| BTCLR|      |      |VCCOFF|VCC ON|                |  RGB | EFF+ | HUE+ | SAT+ | BRI+ | RESET|
+// |      | BTALL|      |      |      |STUDIO|                |      | EFF- | HUE- | SAT- | BRI- |      |
 // `------+------+------+------+------+------|                |------+------+------+------+------+------'
 //                      |      |(held)|      |                |      |(held)|      |
 //                      `--------------------'                `--------------------'
             bindings = <
-    &bootloader  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &out OUT_USB  &out OUT_BLE  &out OUT_TOG  &none   &none   &bootloader
-    &sys_reset   &bt BT_CLR    &none         &none         &none         &none             &none         &none         &none         &none   &none   &sys_reset
-    &none        &bt BT_CLR_ALL &none        &none         &none         &studio_unlock    &none         &none         &none         &none   &none   &none
-                                             &trans        &trans        &trans            &trans        &trans        &trans
+    &bootloader  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3     &bt BT_SEL 4      &out OUT_USB     &out OUT_BLE     &out OUT_TOG     &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &bootloader
+    &sys_reset   &bt BT_CLR    &none         &none         &ext_power EP_OFF &ext_power EP_ON  &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &sys_reset
+    &none        &bt BT_CLR_ALL &none        &none         &none            &studio_unlock    &none            &rgb_ug RGB_EFR  &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &none
+                                             &trans        &trans           &trans            &trans           &trans           &trans
             >;
         };
     };
+};
+
+/* RGB chain length: the Corne Cherry v3 has 27 LEDs per half
+ * (6 WS2812B underglow + 21 SK6812MINI-E per-key). ZMK's corne default is 10.
+ * This node comes from ZMK's corne nice_nano_v2 overlay (data on P0.06). */
+&led_strip {
+    chain-length = <27>;
 };

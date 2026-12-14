@@ -249,3 +249,5 @@ ADJ notes:
 8. **Peripheral battery on the left OLED**: the left shows only its own battery %. The right shows its own.
 9. **Docker Desktop side effect.** To compile, I launched Docker Desktop on this Mac. On start it auto-restarted some of the user's own containers that have restart policies (I saw insforge, postgrest, localstack, kafka, mysql, cassandra and others). I did not touch them. The Docker volume `eclipse-zmk-ws` (~2.4 GB) holds the ZMK workspace. Remove it with `docker volume rm eclipse-zmk-ws` if it is not wanted.
 10. **`vendor/` (~140 MB of reference clones) and `.venv/` should not be committed** to the user's zmk-config repo. They live outside `zmk-config/`, so pushing only `zmk-config/` is safe.
+
+> **Superseded (2026-12-14):** RGB was added. The ADJ layer cheat sheet above is out of date: see `docs/handoff/rgb.md` and `firmware/zmk-config/config/corne.keymap` for the current bindings.

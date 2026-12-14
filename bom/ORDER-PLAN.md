@@ -10,6 +10,8 @@ Prices and stock change every week, so check the listing before you pay.
 
 Rule: **don't buy a stage until the stage before it works**, except that Stages 4 and 5 are ordered the day JLCPCB ships the PCBs, so they arrive together. Stage 1 parts cost about ₹2,800 and prove the whole toolchain. End to end, plan on about 5–8 weeks.
 
+*Rev B.2: RGB lights are now part of the main build (Stage 3 LED rows, budget updated).*
+
 *Rev B.1 (after review): flux, solder and tweezers moved to Stage 1; calipers, reset buttons, hex key and Kapton added; batteries are now 4 mm cells; case files live in `cad/out/standard-headers/` (default) or `cad/out/lowprofile/`. Budget recomputed from the rows. Guide: `guide/index.html`, Chapter 5.*
 
 ---
@@ -58,6 +60,15 @@ Print the paper template. A friend prints the test coupon. Buy nothing yet.
 
 Genuine Kailh sockets are **discontinued on LCSC** (C2803348 is out of stock). Buy them from Meckeys.
 
+**RGB lights (part of the main build).** The Corne Cherry v3 PCB has **27 LED footprints per half**: 6 underglow (WS2812B 5050, on the bottom, shining down) and 21 per-key (SK6812MINI-E, reverse-mounted in a cut-out under each switch, shining up). They are one data chain per half, and **the underglow LEDs come first**, so all 6 must be fitted or the per-key LEDs stay dark. They are soldered when the PCBs arrive, so they belong in this stage.
+
+| Qty | Item | Search | Check | ₹ |
+|---|---|---|---|---|
+| 50 | SK6812MINI-E reverse-mount RGB LEDs (42 + 8 spares) | `SK6812 MINI-E` (Meckeys, Robu, Amazon.in; or LCSC C5149201 if you place an LCSC order) | It must say **MINI-E** (4 bent legs at the sides). Not plain SK6812MINI, not 5050. Bare parts, not on a strip. | 500–1,000 E (LCSC ≈ $0.05–0.09 each, search snippet only) |
+| 20 | WS2812B 5050 SMD LEDs (12 + 8 spares) | `WS2812B 5050 SMD LED chip` (Robu, Robocraze, Amazon.in) | **Bare 5 × 5 mm 4-pad chip.** Not the round breakout module and not a strip piece. | 160–300 E |
+
+Stage 3 with LEDs: ≈ ₹3,510–6,300.
+
 ## Stage 4: the day JLCPCB ships the PCBs (≈ ₹1,650–3,000)
 
 | Qty | Item | Search | Check | ₹ |
@@ -71,6 +82,7 @@ Genuine Kailh sockets are **discontinued on LCSC** (C2803348 is out of stock). B
 | 12 | 10 mm rubber feet | `3M bumpon 10mm` | 10 are used | ≈ 100 E |
 | 4 | Reset button, 2-pin tactile | `6x3.5 2 pin tactile switch` | Legs 6.5 mm apart (RSW1). Strongly recommended | 20–50 E |
 | 1 | 1.5 mm hex key (or #1 Phillips) | `1.5 mm allen key` | For the M2 socket-head (or pan-head) screws | 50–100 E |
+| 0–14 | Optional accent DSA caps (grey outer columns, orange thumbs) | `blank DSA keycaps grey` | Looks only; not in the total | E |
 | 40 + 2 | Blank DSA PBT keycaps, black: 40 × 1u + 2 × 1.5u | `YMDK DSA blank PBT black ergo` (Amazon.in); Meckeys 1u sets | Check that the set lists 1.5u caps. The Meckeys 1.5u is out of stock. | 760 O + 80–200 E |
 
 **Before the case is printed, measure (CAD Rev B.1).**
@@ -172,11 +184,11 @@ Diagram 06 shows this step by step.
 |---|---|---|
 | 1 (incl. solder, flux, tweezers) | 2,800 | 3,500 (3rd controller) |
 | 2 (incl. tools, calipers) | 5,400 | 5,900 |
-| 3 (incl. customs) | 2,850 | 5,000 |
+| 3 (incl. customs and the 70 LEDs) | 3,510 | 6,300 |
 | 4 | 1,650 | 3,000 |
 | 5 | 950 | 1,750 |
 | Shop shipping, about 4 shops | 300 | 600 |
-| **Total (Rev B.1, sum of rows)** | **≈ 13,950** | **≈ 19,750** |
+| **Total (Rev B.2 with RGB, sum of rows)** | **≈ 14,610** | **≈ 21,050** |
 
 **The total can exceed the ₹15,000 target.** To stay under it:
 - Borrow the iron and multimeter (saves about ₹2,700).
@@ -185,7 +197,8 @@ Diagram 06 shows this step by step.
 - Keep the printed plate instead of a laser-cut one (saves ₹300–800).
 - Noel 90 W iron instead of the T12 (saves ₹345); borrow calipers (₹300–400).
 - Diode legs instead of round male pins (₹60–120).
-- With the first two levers, the range is about ₹10,500–16,000.
+- With the first two levers, the range is about ₹11,200–17,300 (RGB included).
+- RGB adds about ₹660–1,300. Leaving the LEDs out saves that, but the guide treats them as part of the build.
 
 ---
 

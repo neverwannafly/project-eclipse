@@ -55,7 +55,7 @@ Battery is measured through VDDH (`zmk,battery-nrf-vddh`), not a pin.
 |---|---|---|
 | Breadboard macropad (05) | rows 4, 5 (P0.22, P0.24) · cols 21, 20, 19 (P0.31, P0.29, P0.02) · `col2row` · OLED SDA 2 / SCL 3 / VCC / GND | firmware `eclipse_bb` overlay (docs/handoff/firmware.md) |
 | Corne v3 (both halves) | rows 4 5 6 7 · left cols 21 20 19 18 15 14 · right cols 14 15 18 19 20 21 · `col2row` · OLED SDA 2 / SCL 3 | [verified S9] |
-| Corne v3 PCB nets | pin 1/TX → `LED` (RGB data, unused here) · pin 0/RX → `data` (TRRS) · VCC → OLED VCC + TRRS · RST → reset button · **RAW → nothing** | [verified S11] |
+| Corne v3 PCB nets | pin 1/TX → `LED` (RGB data: 6 underglow + 21 per-key per half, see guide 8.5 / 9.7) · pin 0/RX → `data` (TRRS) · VCC → OLED VCC + TRRS · RST → reset button · **RAW → nothing** | [verified S11] |
 
 ## Power: B+/B−, RAW, VCC
 

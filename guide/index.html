@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eclipse 42 Rev B: build guide</title>
-<meta name="description" content="A beginner's build guide for a wireless Corne split keyboard with animated OLEDs.">
+<meta name="description" content="A beginner's build guide for a wireless Corne split keyboard with RGB lights and animated OLEDs.">
 <style>
 :root{
   --paper:#f7f3ea; --paper-2:#efe8da; --card:#fffdf8; --ink:#22252a; --ink-2:#4a4f57; --ink-3:#7b7f86;
@@ -203,10 +203,11 @@ dl.glossary dt:target,dl.glossary dt:target+dd{background:var(--accent-2)}
 .km-board .k.none{background:#232427; box-shadow:inset 0 0 0 1px #313236}
 .km-board .k.danger{background:linear-gradient(#7d2a22,#64211b); color:#ffd2cb}
 .km-board .k.sys{background:linear-gradient(#2c4566,#233853); color:#d6e6ff}
+.km-board .k.rgb{background:linear-gradient(#3b2d63,#2b2150); color:#e6dcff; box-shadow:0 0 10px -2px rgba(120,170,255,.55),inset 0 -3px 0 rgba(0,0,0,.3)}
 .km-board .k.held.trans,.km-board .k.held{background:linear-gradient(#e0763a,#c4561d); color:#fff; box-shadow:0 0 0 2px #ffb98c,inset 0 -3px 0 rgba(0,0,0,.25)}
 .km-legend{font-size:.8rem; color:var(--ink-2); display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:center}
 .k-sw{display:inline-block; width:.9rem; height:.9rem; border-radius:3px; vertical-align:-2px; margin-right:.15rem}
-.k-sw.held{background:#c4561d}.k-sw.trans{background:#26272a; border:1px solid #555}.k-sw.none{background:#232427; border:1px solid #444}.k-sw.danger{background:#7d2a22}.k-sw.sys{background:#2c4566}
+.k-sw.held{background:#c4561d}.k-sw.trans{background:#26272a; border:1px solid #555}.k-sw.none{background:#232427; border:1px solid #444}.k-sw.danger{background:#7d2a22}.k-sw.sys{background:#2c4566}.k-sw.rgb{background:#3b2d63}
 
 /* ---------- misc ---------- */
 .two{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; max-width:64rem}
@@ -311,15 +312,16 @@ figcaption .tap{display:none}
 <section class="cover" id="cover" data-title="Cover" data-num="0">
   <p class="eyebrow">Project Eclipse 42 · Rev B · Build guide</p>
   <h1>A wireless Corne,<br><span>built by you.</span></h1>
-  <p class="tagline">Forty-two keys, two halves, no cable between them. A rocket on the left screen, a planet on the right. From your first breadboard button to a finished, gasket-mounted keyboard.</p>
+  <p class="tagline">Forty-two keys, two halves, no cable between them. Coloured light glowing between blank black keys. A rocket on the left screen, a planet on the right. From your first breadboard button to a finished, gasket-mounted keyboard.</p>
   <div class="hero">
     <img id="hero-img" src="assets/render/hero.png" alt="Both halves of the Eclipse 42 keyboard on a felt desk mat: black case following the Corne outline, black blank DSA keycaps, a small glowing OLED window over each controller.">
-    <span class="badge">Illustration rendered from the CAD. This case has not been printed yet.</span>
+    <span class="badge">Illustration rendered from the CAD. This case has not been printed yet, and the renders don't show the RGB lights.</span>
   </div>
   <div class="pitch">
     <div>
       <p>You will build a <a class="term" href="#g-split">split keyboard</a> called a <a class="term" href="#g-corne">Corne</a>. You start with things you already own: an Arduino Uno, a breadboard and a few buttons. You learn how a keyboard works one key at a time. Then you flash real keyboard <a class="term" href="#g-firmware">firmware</a> onto one wireless board and type on your Mac over Bluetooth, all <em>before</em> you spend money on circuit boards.</p>
       <p>After that, the steps follow the real build: a paper test, ordering the open-source Corne v3 circuit boards, a 3D-printed case your friend prints, soldering, firmware, and tuning the sound toward your AULA F75. Each step is one action. After most steps there is a <b>What you should see</b> check, and a <b>If it doesn't work</b> box when things go wrong.</p>
+      <p><b>The look.</b> Black blank caps, and soft colour leaking out around and between them, like the ready-made RGB Cornes sold in India (for example the "Corne MX" from Parix; this project has no link to them). The lights are part of the main build: you solder them in Chapter 8, switch them on in Chapter 9, and Chapter 9.7 is honest about what they cost in battery life.</p>
       <p class="muted"><small>Honesty note: the CAD, wiring diagrams and firmware were all made and checked on a computer. The firmware compiles. Nothing has been built, flashed or printed on real hardware yet. You are the first. Chapter 13 lists exactly what was checked and what was not.</small></p>
     </div>
     <ul class="specs">
@@ -329,10 +331,11 @@ figcaption .tap{display:none}
       <li><span>Connection</span><span>Bluetooth LE + USB-C</span></li>
       <li><span>Firmware</span><span>ZMK v0.3, built on GitHub</span></li>
       <li><span>Screens</span><span>0.91″ 128×32 OLED per half</span></li>
+      <li><span>Lights</span><span>27 RGB LEDs per half: 21 per-key (SK6812MINI-E) + 6 underglow (WS2812B), set from the keyboard</span></li>
       <li><span>Switches</span><span>LEOBOG Reaper linear, hot-swap</span></li>
       <li><span>Case</span><span>Printed tray + frame, gasket mount</span></li>
       <li><span>Size per half</span><span>148.75 × 106.9 mm; 17.9 mm at the rim, 27.9 mm at the OLED tower (23.9 mm with low-profile sockets)</span></li>
-      <li><span>Budget</span><span>≈ ₹13,950–19,750 computed; your target is ₹15,000 (see <a href="#budget">how</a>)</span></li>
+      <li><span>Budget</span><span>≈ ₹14,610–21,050 computed, RGB included; your target is ₹15,000 (see <a href="#budget">how</a>)</span></li>
     </ul>
   </div>
 
@@ -348,10 +351,10 @@ figcaption .tap{display:none}
     <li><a href="#ch-3"><span class="st">Ch 3 · Stage 1B</span><h4>Wireless macropad</h4><p>One nRF52840 running ZMK. Type over USB, then Bluetooth.</p><div class="nums"><span>2 evenings</span><span>rest of Stage 1</span></div></a></li>
     <li><a href="#ch-4"><span class="st">Ch 4 · Stage 0</span><h4>Paper fit + coupon</h4><p>Do this while Stage 1 is in the post. Print the 1:1 template; your friend prints a small test piece.</p><div class="nums"><span>1 evening</span><span>₹0</span></div></a></li>
     <li><a href="#stage-2"><span class="st">Ch 5 · order</span><h4>Stage 2: switches + tools</h4><p>100 Reapers, a temperature-controlled iron, a meter, calipers. Order when Stage 1B works.</p><div class="nums"><span>shopping</span><span>≈ ₹5,400–5,900</span></div></a></li>
-    <li><a href="#ch-6"><span class="st">Ch 6 · Stage 3</span><h4>Order the PCBs</h4><p>JLCPCB, plus sockets and SMD diodes. Then wait.</p><div class="nums"><span>1 h + 1–3 wk wait</span><span>≈ ₹2,850–5,000</span></div></a></li>
+    <li><a href="#ch-6"><span class="st">Ch 6 · Stage 3</span><h4>Order the PCBs</h4><p>JLCPCB, plus sockets, SMD diodes and the 70 RGB LEDs. Then wait.</p><div class="nums"><span>1 h + 1–3 wk wait</span><span>≈ ₹3,510–6,300</span></div></a></li>
     <li><a href="#stage-4"><span class="st">When PCBs ship · order</span><h4>Stages 4 + 5</h4><p>Case hardware, caps, batteries, plate. Order both the day JLCPCB ships, so they arrive with the boards.</p><div class="nums"><span>shopping</span><span>≈ ₹2,600–4,750</span></div></a></li>
     <li><a href="#ch-7"><span class="st">Ch 7 · PCBs here</span><h4>Case</h4><p>Measure the controller and OLED heights, then your friend prints the case.</p><div class="nums"><span>1 weekend</span><span>filament</span></div></a></li>
-    <li><a href="#ch-8"><span class="st">Ch 8 · build</span><h4>Solder both halves</h4><p>Diodes, sockets, controller, OLED, battery, with a test after each group.</p><div class="nums"><span>2–3 evenings/half</span><span>–</span></div></a></li>
+    <li><a href="#ch-8"><span class="st">Ch 8 · build</span><h4>Solder both halves</h4><p>Diodes, controller sockets, the 27 LEDs, hot-swap sockets, OLED, battery, with a test after each group.</p><div class="nums"><span>3–4 evenings/half</span><span>–</span></div></a></li>
     <li><a href="#ch-9"><span class="st">Ch 9–10 · finish</span><h4>Firmware, assembly, sound</h4><p>Flash both halves, pair, close the case, tune it.</p><div class="nums"><span>2 evenings</span><span>–</span></div></a></li>
   </ol>
 
@@ -418,7 +421,15 @@ figcaption .tap{display:none}
     <li>The <b>right half</b> is the <a class="term" href="#g-peripheral">peripheral</a>. It only reports its key presses to the left half, over its own Bluetooth link.</li>
   </ul>
   <p>That's why the right OLED shows <b>LINK</b> when it's connected to the left half, and <b>WAIT</b> when it isn't. It's also why you'll only reflash the left half after you change the keymap.</p>
-  <div class="callout done"><span class="lbl">Done when</span>You can explain to a friend why three held keys can make a fourth appear, and what the diode does about it.</div>
+
+  <h3 id="ch-1-lights">8. The lights: one chain of tiny computers</h3>
+  <p>Each RGB LED on the Corne is an <a class="term" href="#g-rgbled">addressable LED</a>: a red, a green and a blue LED plus a tiny chip, in one package. The LEDs are wired in a <a class="term" href="#g-chain">chain</a>. The controller sends colour data into the first LED on one pin (Pro Micro pin 1). The first LED keeps the first colour for itself and passes the rest on to the next LED, and so on down the line.</p>
+  <ul>
+    <li>Each half has <b>27</b> LEDs in one chain: first <b>6 underglow</b> LEDs (bigger 5 × 5 mm WS2812B parts that shine down), then <b>21 per-key</b> LEDs (tiny SK6812MINI-E parts that sit under each switch and shine up).</li>
+    <li>Because data flows through every LED in turn, <b>one bad LED or one bad joint darkens every LED after it</b>. That makes faults easy to find: look for the first dark one. Chapter 8 uses this.</li>
+    <li>All 27 LEDs take power from the controller's 3.3 V <b>VCC</b> pin, the same pin that powers the OLED. Chapter 9.7 explains why that matters for the battery.</li>
+  </ul>
+  <div class="callout done"><span class="lbl">Done when</span>You can explain to a friend why three held keys can make a fourth appear, and what the diode does about it. Bonus: why one broken LED can turn off the rest of the chain.</div>
 </section>
 
 <!-- ===================================================== CH 2 -->
@@ -616,6 +627,7 @@ loop 2 done (24 frames)</code></pre>
     <li><b>No drive:</b> tap faster (two taps within about half a second). Make sure the wire is in GND and tapping RST, nothing else.</li>
     <li><b>LED colours look "wrong":</b> many clones swap them (red = Bluetooth, blue = charging). That's normal.</li>
   </ul></div></details>
+  <p class="muted"><small>One more check comes later, once the keyboard firmware runs: whether the board can switch its VCC pin off (<a href="#vcc-check">9.7</a>). It matters for the RGB lights' battery drain. Nothing to do now.</small></p>
 
   <h3 id="ch-3-solder">3.2 Solder square headers (your first soldering)</h3>
   <div class="callout safety"><span class="lbl">Safety: soldering</span>The tip is over 300 °C. A basic (non-adjustable) iron is fine for these through-hole header pins: keep each touch to 2–3 seconds. Always put the iron back in its stand. Work near an open window or a small fan, because flux smoke irritates your lungs. Wash your hands after handling leaded solder. Never solder while the board is plugged into USB.</div>
@@ -765,15 +777,15 @@ eclipse_breadboard.uf2</code></pre></div>
   <p class="ch-lede">Six small orders instead of one big one. Each stage proves the next is worth paying for. Prices were checked on 2026-12-14. Stock and prices change weekly, so check each listing before you pay.</p>
   <dl class="meta">
     <div><dt>Goal</dt><dd>Buy the right part the first time.</dd></div>
-    <div><dt>Budget</dt><dd>≈ ₹13,950–19,750 in total, computed from the rows. Your target is ₹15,000: see "Staying under ₹15,000".</dd></div>
+    <div><dt>Budget</dt><dd>≈ ₹14,610–21,050 in total with the RGB LEDs, computed from the rows. Your target is ₹15,000: see "Staying under ₹15,000".</dd></div>
     <div><dt>When</dt><dd>Stage 1 today · Stage 2 when Stage 1B works · Stage 3 after the paper test · Stages 4 + 5 when the PCBs ship</dd></div>
     <div><dt>Shops</dt><dd>Probots, Robu, Robocraze, Computech, Meckeys, Zbotic, JLCPCB, Amazon.in, a local laser shop</dd></div>
     <div class="wide"><dt>How to read the ₹ column</dt><dd><span class="tag o">O</span> observed: someone saw that price on the listing on 2026-12-14. <span class="tag e">E</span> estimate: nobody saw it. <span class="tag s">S</span> search-result snippet only. Indian shops show prices including GST. JLCPCB prices are in USD, without duty.</dd></div>
   </dl>
 
-  <div class="callout safety" id="big-warnings"><span class="lbl">The eight mistakes that cost the most</span>
+  <div class="callout safety" id="big-warnings"><span class="lbl">The nine mistakes that cost the most</span>
   <ol style="margin:.3rem 0 0;padding-left:1.2rem">
-    <li><b>OLED: buy the 4-pin I²C module</b> (GND VCC SCL SDA on a small board). Not the bare 14-pin panel, which Robu sells at a similar price. Its pins are usually in the opposite order to the Corne header, so you will match them by label (8.6).</li>
+    <li><b>OLED: buy the 4-pin I²C module</b> (GND VCC SCL SDA on a small board). Not the bare 14-pin panel, which Robu sells at a similar price. Its pins are usually in the opposite order to the Corne header, so you will match them by label (8.7).</li>
     <li><b>SMD diodes: SOD-123</b> (1N4148<b>W</b>). Not SOD-323 (1N4148<b>WS</b>, too small) and not MiniMELF / SOD-80.</li>
     <li><b>LiPo: protected</b> (a little protection board under the tape), and no bigger than <b>34 × 44 × 4.5 mm</b>, measured with its tape and protection board. Buy a <b>4 mm</b> cell (402030, 403035, 403040). Reject 5 mm cells (502030, 503040) now, as well as 602040, 902030 and every 18650.</li>
     <li><b>Keyboard controllers need round male pins</b> to fit machine-pin sockets. Square pins ruin the sockets. Square pins go only on the breadboard board.</li>
@@ -781,6 +793,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li><b>PCB files: crkbd tag <code>v3-final</code></b> (release <code>corne-cherry-v3.0.1</code>), never <code>main</code>. <code>main</code> is now Corne v4 with an RP2040 chip and no Pro Micro footprint. It's the wrong board.</li>
     <li><b>Customs: India's duty-free threshold is $0.</b> Any import can be charged duty + IGST at delivery. Couriers (DHL/UPS/FedEx) ask for <a class="term" href="#g-kyc"><b>KYC</b></a> (Aadhaar/PAN) by email or WhatsApp. Answer quickly or the parcel waits.</li>
     <li><b>Hot-swap sockets must be MX</b> (Kailh CPG151101S11), not Choc. The colour doesn't matter.</li>
+    <li><b>LEDs: two different parts.</b> Per-key: <b>SK6812MINI-E</b> (the "-E" matters: four bent legs at the sides, made to sit in a hole from below). Not plain SK6812MINI and not a 5050. Underglow: <b>bare 5 × 5 mm WS2812B chips</b>, not LEDs on a round breakout board or cut from a strip.</li>
   </ol></div>
 
   <h3 id="stage-1">Stage 1 · order today · breadboard</h3>
@@ -828,9 +841,12 @@ eclipse_breadboard.uf2</code></pre></div>
       <tr><td>Kailh MX hot-swap sockets CPG151101S11</td><td class="num">50 (5 × 10)</td><td>MX, not Choc. White is fine.</td><td><a href="https://meckeys.com/shop/accessories/keyboard-accessories/key-switches/kailh-hot-swap-socket/" target="_blank" rel="noopener">Meckeys</a> (genuine Kailh is discontinued at LCSC)</td><td class="num">380 <span class="tag o">O</span></td></tr>
       <tr><td>1N4148W SMD diodes</td><td class="num">100</td><td><b>SOD-123</b>. You need 42. SMD parts fly off tweezers, and spares cost almost nothing.</td><td><a href="https://robu.in/?s=1N4148W&amp;post_type=product" target="_blank" rel="noopener">Robu R193213</a> (₹0.96 each) · <a href="https://www.lcsc.com/search?q=1N4148W" target="_blank" rel="noopener">LCSC C81598</a></td><td class="num">≈ 100 <span class="tag o">O</span></td></tr>
     <tr><td>Customs duty, IGST and courier clearance</td><td class="num">–</td><td>India's duty-free threshold is $0. Paid to the courier on delivery.</td><td>courier</td><td class="num">500–1,500 <span class="tag e">E</span></td></tr>
+      <tr><td>SK6812MINI-E RGB LEDs, reverse-mount (per-key)</td><td class="num">50</td><td>You need 42 (21 per half); 8 are spares. Must say <b>MINI-E</b>. Bare parts in a bag or on tape. Tiny (about 3.2 × 2.8 mm) and easy to lose.</td><td>Meckeys · Robu · Amazon.in (search "SK6812 MINI-E") · <a href="https://www.lcsc.com/product-detail/C5149201.html" target="_blank" rel="noopener">LCSC C5149201</a> if you place an LCSC order (≈ $0.05–0.09 each <span class="tag s">S</span>)</td><td class="num">500–1,000 <span class="tag e">E</span></td></tr>
+      <tr><td>WS2812B 5050 SMD RGB LEDs (underglow)</td><td class="num">20</td><td>You need 12 (6 per half); 8 are spares. <b>Bare 5 × 5 mm 4-pad chip.</b> They are first in the chain, so all 6 per half must be fitted.</td><td>Robu · Robocraze · Amazon.in (search "WS2812B 5050 SMD LED chip")</td><td class="num">160–300 <span class="tag e">E</span></td></tr>
     </tbody>
-    <tfoot><tr><td colspan="4">Stage 3 subtotal (sum of the rows)</td><td class="num">≈ 2,850–5,000</td></tr></tfoot>
+    <tfoot><tr><td colspan="4">Stage 3 subtotal (sum of the rows)</td><td class="num">≈ 3,510–6,300</td></tr></tfoot>
   </table></div>
+  <aside class="callout why"><span class="lbl">Why? The LEDs are in Stage 3</span>The Corne v3 PCB already has a footprint for every LED: 27 per half. You solder them right after the controller sockets and before the hot-swap sockets (Chapter 8), so they must be here when the PCBs land. Nobody saw an Indian price for either LED on 2026-12-14, so both rows are estimates. Per-key LEDs are sold in packs of 10–100; buy at least 50.</aside>
 
   <h3 id="stage-4">Stage 4 · order the day JLCPCB ships</h3>
   <p>Everything here is needed the day the boards land, so order it as soon as JLCPCB says your PCBs have shipped. Indian shops usually deliver before the courier does.</p>
@@ -846,28 +862,30 @@ eclipse_breadboard.uf2</code></pre></div>
       <tr><td>Gasket sheet 1.5 mm, self-adhesive</td><td class="num">1 sheet</td><td><a class="term" href="#g-poron">PORON</a>, silicone or EVA foam. Cut 32 strips of about 3 × 12 mm.</td><td>Amazon.in / stationery shop (EVA ≈ ₹30–60 per A4)</td><td class="num">150–300 <span class="tag e">E</span></td></tr>
       <tr><td>Rubber feet 10 mm</td><td class="num">12</td><td>≤ 2 mm tall. You use 10.</td><td>Amazon.in ("3M bumpon 10mm")</td><td class="num">≈ 100 <span class="tag e">E</span></td></tr>
       <tr><td>Blank DSA PBT keycaps, black, 1u</td><td class="num">40</td><td>DSA profile, MX stem</td><td><a href="https://meckeys.com/shop/accessories/keyboard-accessories/keycaps/blank/blank-dsa-keycaps-1u/" target="_blank" rel="noopener">Meckeys</a> (8 sets of 5)</td><td class="num">760 <span class="tag o">O</span></td></tr>
+      <tr><td>Optional: accent DSA caps (any colour)</td><td class="num">0–14</td><td>The look only: grey caps on the 2 outer columns (12) and orange or red on the thumbs. DSA, MX stem. Not in the budget total.</td><td>Meckeys · Amazon.in ("blank DSA keycaps grey")</td><td class="num">not in total</td></tr>
       <tr><td>Blank DSA keycaps, black, 1.5u</td><td class="num">2</td><td>For the two inner thumbs (SPACE, ENTER). Check that the set lists 1.5u.</td><td><a href="https://www.amazon.in/YMDK-Profile-Ergodox-Preonic-Keyboard/dp/B098DVM2DT" target="_blank" rel="noopener">YMDK DSA ergo set</a> (Amazon) · Meckeys (out of stock)</td><td class="num">80–200 <span class="tag e">E</span></td></tr>
     <tr><td>Reset button, 2-pin tactile switch</td><td class="num">4</td><td>2 legs, 6.5 mm apart (Corne RSW1 footprint), sold as "6x3.5 2 pin tactile switch". Strongly recommended: once the case is closed, the paperclip hole is the easy way into the bootloader.</td><td>Robu / Robocraze / Amazon.in</td><td class="num">20–50 <span class="tag e">E</span></td></tr>
       <tr><td>1.5 mm hex key (or #1 Phillips)</td><td class="num">1</td><td>1.5 mm hex for M2 socket-head screws; #1 Phillips for M2 pan-head.</td><td>Amazon.in / hardware shop</td><td class="num">50–100 <span class="tag e">E</span></td></tr>
     </tbody>
     <tfoot><tr><td colspan="4">Stage 4 subtotal (sum of the rows)</td><td class="num">≈ 1,650–3,000</td></tr></tfoot>
   </table></div>
+  <aside class="callout why" id="caps-light"><span class="lbl">Why? Light with blank black caps</span>Blank black caps are solid: they are <b>not</b> shine-through, so no light comes through the top. The per-key LED sits under the switch and lights up its housing (the Reaper's top housing is listed by sellers as PC, usually clear or milky; look at yours). The light then escapes <b>around the edges of each cap and between the keys</b>. That is exactly the glow-between-black-keys look of ready-made RGB Cornes. Accent caps in grey or orange change the look but not the light.</aside>
   <div class="callout warn"><span class="lbl">Measure before your friend prints the case</span>Once the sockets, round pins and OLED header arrive, fit them on a spare PCB and measure two heights: <b>X</b>, PCB top to controller underside (at least 3.4 mm), and <b>Y</b>, PCB top to OLED underside. With the headers listed here, expect X ≈ 8.5 and Y ≈ 11.0, which is the recommended <code>standard-headers</code> case. <a href="#ch-7-measure">Chapter 7</a> has the table.</div>
 
   <h3 id="stage-5">Stage 5 · order the day JLCPCB ships, too</h3>
-  <p>"Last" means last to be used, not last to be ordered. The battery is needed in Chapter 8, group 5, and a laser shop takes 1–3 days.</p>
+  <p>"Last" means last to be used, not last to be ordered. The battery is needed in Chapter 8, group 6, and a laser shop takes 1–3 days.</p>
   <p class="scroll-hint">Swipe the table sideways; the ₹ column stays pinned on the right.</p>
   <div class="tbl order"><table>
     <thead><tr><th>Item</th><th class="num">Qty</th><th>Check on the listing</th><th>Where</th><th class="num">₹</th></tr></thead>
     <tbody>
-      <tr><td>Protected 3.7 V LiPo</td><td class="num">2</td><td><b>Protection PCB</b> under the tape. <b>4 mm class</b>: 402030, 403035 or 403040 (180–500 mAh). Max <b>34 × 44 × 4.5 mm</b>, measured with the tape and protection board: measure it the day it arrives. 5 mm cells (502030, 503040) no longer fit the B.1 case. JST-PH 2.0 plug or bare leads.</td><td><a href="https://www.amazon.in/NOVEL-Rechargeable-402030-Earphones-Wearables/dp/B0H4VQM72F" target="_blank" rel="noopener">NOVEL 402030 200 mAh</a> (Amazon.in, protected, likely bare leads) · <a href="https://www.amazon.in/YTKavq-Lithium-Polymer-Rechargeable-Connector/dp/B08TTTPWJK" target="_blank" rel="noopener">YTKavq 402030 180 mAh</a> (PH 2.0 plug; protection not stated, so check under the tape) · <a href="https://robocraze.com/products/320mah-3-7v-li-po-rechargeable-battery402030" target="_blank" rel="noopener">Robocraze 402030</a> (₹161, was out of stock)</td><td class="num">300–600 <span class="tag e">E</span></td></tr>
+      <tr><td>Protected 3.7 V LiPo</td><td class="num">2</td><td><b>Protection PCB</b> under the tape. <b>4 mm class</b>: 402030, 403035 or 403040 (180–500 mAh). With the lights, pick the <b>biggest that fits</b> (403040, about 400–500 mAh). A 1000 mAh cell would suit the lights better but doesn't fit this case yet (<a href="#ch-9-rgb">9.7</a>). Max <b>34 × 44 × 4.5 mm</b>, measured with the tape and protection board: measure it the day it arrives. 5 mm cells (502030, 503040) no longer fit the B.1 case. JST-PH 2.0 plug or bare leads.</td><td><a href="https://www.amazon.in/NOVEL-Rechargeable-402030-Earphones-Wearables/dp/B0H4VQM72F" target="_blank" rel="noopener">NOVEL 402030 200 mAh</a> (Amazon.in, protected, likely bare leads) · <a href="https://www.amazon.in/YTKavq-Lithium-Polymer-Rechargeable-Connector/dp/B08TTTPWJK" target="_blank" rel="noopener">YTKavq 402030 180 mAh</a> (PH 2.0 plug; protection not stated, so check under the tape) · <a href="https://robocraze.com/products/320mah-3-7v-li-po-rechargeable-battery402030" target="_blank" rel="noopener">Robocraze 402030</a> (₹161, was out of stock)</td><td class="num">300–600 <span class="tag e">E</span></td></tr>
       <tr><td>JST-PH 2.0 pigtails</td><td class="num">5 pairs</td><td><b>PH 2.0 mm</b> pitch, not XH 2.5 and not 1.25 mm. <b>Always needed</b>: the socket side goes to the switch and B−. With a bare-lead battery you also use the plug side on the battery.</td><td>Robocraze ("JST PH 2.0 2 pin connector with wire")</td><td class="num">55 <span class="tag o">O</span></td></tr>
       <tr><td>SPDT slide switch</td><td class="num">4</td><td>Body about 12 × 4 mm, 3 pins at 2.54 mm. Must fit the case pocket (13 × 4.6 × 5.5 mm).</td><td><a href="https://robocraze.com/products/slide-switch-3-pin-2-way-spdt" target="_blank" rel="noopener">Robocraze SPDT</a></td><td class="num">64 <span class="tag o">O</span></td></tr>
       <tr><td>Polycarbonate plate, 1.5 mm, laser cut</td><td class="num">2</td><td>Cut from <code>cad/out/standard-headers/plate-L.dxf</code> and <code>plate-R.dxf</code>. Many CO₂-laser shops refuse polycarbonate (it burns and yellows). If they do, ask for 1.5 mm FR4 or 1.5 mm aluminium from a CNC/PCB vendor, or keep the printed PETG plate: it works. Take the DXF on a pen drive and say "units mm, cut at 1:1, check one 14.0 mm square". Expect 1–3 days.</td><td>Local laser, signage or acrylic shop ("laser cutting near me")</td><td class="num">300–800 <span class="tag e">E</span></td></tr>
       <tr><td>Smoked acrylic OLED window, 1.5 mm</td><td class="num">2</td><td><code>cad/out/standard-headers/oled-cover-L.dxf</code> and <code>-R.dxf</code>, 15 × 42 mm. Same shop, same job.</td><td>Local laser shop</td><td class="num">not estimated</td></tr>
       <tr><td>Silicone wire 26–28 AWG, red + black</td><td class="num">1 m each</td><td>Flexible silicone insulation</td><td>Robocraze / Amazon.in</td><td class="num">≈ 60 <span class="tag e">E</span></td></tr>
       <tr><td>Heat-shrink tube, thin</td><td class="num">1 pack</td><td>For every battery-wire joint</td><td>Robocraze / Amazon.in</td><td class="num">not estimated</td></tr>
-    <tr><td><a class="term" href="#g-kapton">Kapton</a> (polyimide) tape, 10–20 mm</td><td class="num">1 roll</td><td>Insulates the battery from the solder joints above it (Chapter 8, group 5)</td><td>Robu / Robocraze / Amazon.in ("kapton tape")</td><td class="num">≈ 150 <span class="tag e">E</span></td></tr>
+    <tr><td><a class="term" href="#g-kapton">Kapton</a> (polyimide) tape, 10–20 mm</td><td class="num">1 roll</td><td>Insulates the battery from the solder joints above it (Chapter 8, group 6)</td><td>Robu / Robocraze / Amazon.in ("kapton tape")</td><td class="num">≈ 150 <span class="tag e">E</span></td></tr>
     </tbody>
     <tfoot><tr><td colspan="4">Stage 5 subtotal (sum of the rows)</td><td class="num">≈ 950–1,750</td></tr></tfoot>
   </table></div>
@@ -878,12 +896,12 @@ eclipse_breadboard.uf2</code></pre></div>
     <tbody>
       <tr><td>1 · breadboard, solder, flux, tweezers (2 / 3 controllers)</td><td class="num">2,800</td><td class="num">3,500</td></tr>
       <tr><td>2 · switches + tools</td><td class="num">5,400</td><td class="num">5,900</td></tr>
-      <tr><td>3 · PCBs, sockets, diodes, customs</td><td class="num">2,850</td><td class="num">5,000</td></tr>
+      <tr><td>3 · PCBs, sockets, diodes, customs, 70 RGB LEDs</td><td class="num">3,510</td><td class="num">6,300</td></tr>
       <tr><td>4 · case hardware, caps</td><td class="num">1,650</td><td class="num">3,000</td></tr>
       <tr><td>5 · batteries, switches, plate, Kapton</td><td class="num">950</td><td class="num">1,750</td></tr>
       <tr><td>Shop shipping (about 4 shops)</td><td class="num">300</td><td class="num">600</td></tr>
     </tbody>
-    <tfoot><tr><td>Total (sum of the stage rows)</td><td class="num">≈ 13,950</td><td class="num">≈ 19,750</td></tr></tfoot>
+    <tfoot><tr><td>Total (sum of the stage rows)</td><td class="num">≈ 14,610</td><td class="num">≈ 21,050</td></tr></tfoot>
   </table></div>
   <p><b>Be ready for this to go over ₹15,000</b> if you buy every tool new and the PCB quote lands at the high end. Most of the money is tools (iron, meter, calipers: about ₹3,000–3,400) and the switches (₹2,171). These levers bring it well under the ceiling:</p>
   <div class="tbl" style="max-width:40rem"><table>
@@ -897,9 +915,10 @@ eclipse_breadboard.uf2</code></pre></div>
       <tr><td>Borrow calipers</td><td class="num">300–400</td></tr>
       <tr><td>Skip the breadboard and M-M jumpers if your kit has them</td><td class="num">124</td></tr>
       <tr><td>Diode legs instead of round male pins</td><td class="num">60–120</td></tr>
+      <tr><td>Buy the LEDs from LCSC together with other parts, if you place an LCSC order anyway</td><td class="num">≈ 200–600 (E)</td></tr>
     </tbody></table></div>
-  <p>With the first two levers alone, the low end is about ₹10,500 and the high end about ₹16,000. The sourcing check's single recommended cart came to ₹14,051 before shipping and customs, but it priced M2×6 or M2×8 screws (the wrong length; B.1 needs M2×12) and had no calipers, Kapton or reset buttons.</p>
-  <p class="muted"><small>Full line-by-line data: <code>bom/bom.csv</code> (32 lines, with search terms). Listing tables with URLs: <code>bom/sourcing.md</code>. Amazon.in couldn't be checked by the sourcing agent, so open those links and check price, stock and seller rating yourself.</small></p>
+  <p>With the first two levers alone, the low end is about ₹11,200 and the high end about ₹17,300. Leaving the LEDs out would save ₹660–1,300, but this guide treats them as part of the build. The sourcing check's single recommended cart came to ₹14,051 before shipping and customs, but it priced M2×6 or M2×8 screws (the wrong length; B.1 needs M2×12) and had no calipers, Kapton or reset buttons.</p>
+  <p class="muted"><small>Full line-by-line data: <code>bom/bom.csv</code> (40 item lines, with search terms). Listing tables with URLs: <code>bom/sourcing.md</code>. Amazon.in couldn't be checked by the sourcing agent, so open those links and check price, stock and seller rating yourself.</small></p>
   <div class="callout done"><span class="lbl">Done when</span>Each stage's parts have arrived and match the "Check on the listing" column.</div>
 </section>
 
@@ -952,7 +971,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li><b>Parcel stuck at customs:</b> respond to the KYC request. Keep a photo of your PAN card ready, and download the commercial invoice from your JLCPCB order page: couriers usually ask for both. Budget ₹500–1,500 for duty, IGST and clearance fees (estimate).</li>
   </ul></div></details>
   <aside class="callout why"><span class="lbl">Why? It's not "$2"</span>JLCPCB's famous $2 price is for boards up to 100 × 100 mm. Anything bigger costs more: a 135 × 95 mm board was quoted at $10.20. The Corne panel is 275.5 × 105.6 mm (about 0.029 m²), so the estimate is $12–25. These prices were seen on the public quote page; the exact quote for this panel was not taken.</aside>
-  <p>Order the Stage 3 sockets and diodes from Indian shops the same day. They'll arrive first.</p>
+  <p>Order the Stage 3 sockets, diodes and LEDs from Indian shops the same day. They'll arrive first.</p>
   <div class="callout done"><span class="lbl">Done when</span>You have the boards in your hands. Check that each panel has a left and a right half, and that the controller footprint is labelled for a Pro Micro.</div>
 </section>
 
@@ -976,6 +995,13 @@ eclipse_breadboard.uf2</code></pre></div>
   <figure class="wide"><a class="zoom" href="assets/render/exploded.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img src="assets/render/exploded.png" alt="Exploded view, bottom to top: tray and feet, battery and power switch, PCB with hot-swap sockets, controller, OLED, gasket strips, plate, switches, top frame with acrylic window, keycaps."></div></a>
   <figcaption><b>The stack</b>, bottom to top: tray + feet, battery + power switch, PCB + hot-swap sockets, controller, OLED, gasket strips, plate, switches, frame + acrylic window, caps. Parts only move straight up, so some layers overlap in the picture. <span class="fn">Illustration (render).</span></figcaption></figure>
 
+  <div class="callout warn" id="case-todo"><span class="lbl">TODO: case revision pending (battery pocket)</span>
+  <p>The case files (CAD Rev B.1) were drawn <b>before</b> the lights were added. Two things follow:</p>
+  <ul style="margin:.3rem 0;padding-left:1.1rem">
+    <li><b>Battery:</b> the pocket takes a cell up to 34 × 44 × <b>4.5 mm</b> (a 4 mm, 180–500 mAh cell). A 1000 mAh cell (usually 6–8 mm thick, for example 603450 or 803040) <b>does not fit</b>. A deeper or larger pocket is a pending case revision; nothing in <code>cad/out/</code> has changed yet. Until then: the largest 4 mm cell, lights at low brightness, and the habits in <a href="#ch-9-rgb">9.7</a>.</li>
+    <li><b>Light:</b> the per-key light comes up through the switches and out around the caps; the case doesn't change that. The 6 underglow LEDs shine <b>down</b> at the opaque tray floor, so in this case they mostly light the inside. They still must be fitted, because they are the start of the data chain. A translucent tray is a possible later revision too.</li>
+    <li>The renders and the 3D demo show no LEDs.</li>
+  </ul></div>
   <h3 id="ch-7-measure">7.1 Measure two heights and pick the folder</h3>
   <p>The controller sits <b>face-down</b> (chips toward the PCB), so its USB-C socket hangs underneath it. The OLED sits above the controller. Your sockets decide both heights, and both decide where the USB slot and the OLED tower must be. Measure before anything but the coupon is printed.</p>
   <div class="callout warn"><span class="lbl">Order of events</span>Your friend can print the coupon early, but its two checks need a switch (Stage 2) and inserts (Stage 4). <b>Don't print the tray or frame until both coupon checks pass and you've measured X and Y.</b></div>
@@ -1008,7 +1034,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <figure><a class="zoom" href="assets/cad/preview-std-assembly.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-std-assembly.png" alt="Standard-headers assembly"></div></a><figcaption><code>standard-headers</code> (X ≈ 8.5, Y ≈ 11.0): tower 27.9 mm. Recommended.</figcaption></figure>
     <figure><a class="zoom" href="assets/cad/preview-lowprofile-assembly.png" target="_blank"><div class="frame" style="padding:0;overflow:hidden"><img class="shot" src="assets/cad/preview-lowprofile-assembly.png" alt="Low-profile assembly"></div></a><figcaption><code>lowprofile</code> (X ≈ 4.0, Y ≈ 7.0): tower 23.9 mm.</figcaption></figure>
   </div>
-  <aside class="callout why"><span class="lbl">Why? The z-stack</span>Heights from under the tray floor: battery pocket floor 1.0 · floor top 2.4 · socket bottoms 6.5 · PCB 8.3–9.9 · plate 13.4–14.9 (5.0 mm above the PCB, the MX standard) · case rim 17.9. Standard headers: controller underside 18.4, OLED glass top 23.7, tower roof 25.2 (1.5 mm of air), acrylic 26.4–27.9. Between the controller's pin stubs and the OLED there is only <b>0.1 mm</b> to spare, which is why 8.4 and 8.6 tell you to clip every stub flush. Low-profile: tower 23.9, 0.6 mm spare. The USB slot is 14 × 10 mm, so a 12 × 7 mm cable plug has 1.0 mm to spare at the sides and 1.5 mm above and below (slot centre 16.77 mm standard, 12.27 mm low-profile). Use a USB-C cable with a <b>slim</b> plug. The battery pocket is 36 × 46 × 1.4 mm deep: a 4.5 mm cell gets 1.0 mm of air, a 4.0 mm cell 1.5 mm.</aside>
+  <aside class="callout why"><span class="lbl">Why? The z-stack</span>Heights from under the tray floor: battery pocket floor 1.0 · floor top 2.4 · socket bottoms 6.5 · PCB 8.3–9.9 · plate 13.4–14.9 (5.0 mm above the PCB, the MX standard) · case rim 17.9. Standard headers: controller underside 18.4, OLED glass top 23.7, tower roof 25.2 (1.5 mm of air), acrylic 26.4–27.9. Between the controller's pin stubs and the OLED there is only <b>0.1 mm</b> to spare, which is why 8.4 and 8.7 tell you to clip every stub flush. Low-profile: tower 23.9, 0.6 mm spare. The USB slot is 14 × 10 mm, so a 12 × 7 mm cable plug has 1.0 mm to spare at the sides and 1.5 mm above and below (slot centre 16.77 mm standard, 12.27 mm low-profile). Use a USB-C cable with a <b>slim</b> plug. The battery pocket is 36 × 46 × 1.4 mm deep: a 4.5 mm cell gets 1.0 mm of air, a 4.0 mm cell 1.5 mm.</aside>
   <figure class="wide"><a class="zoom" href="assets/cad/sections.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/cad/sections.svg" alt="Cross-sections through the controller column and the battery pocket with the z-stack labelled."></div></a><figcaption><b>Sections</b>, cut from the real meshes at 2:1. Top: through the controller column and USB slot. Bottom: through the battery pocket. <span class="fn">cad/out/drawings/sections.svg (standard-headers)</span></figcaption></figure>
 
   <figure class="wide"><a class="zoom" href="assets/cad/top-L.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/cad/top-L.svg" alt="Dimensioned top view of the left case with screw and feature tables."></div></a><figcaption><b>Top view, dimensioned</b> (A3, 1.5:1), with the screw and feature tables. Bottom view: <a href="assets/cad/bottom-L.svg" target="_blank">bottom-L.svg</a>. Right-half template: <a href="assets/cad/fit-R.svg" target="_blank">fit-R.svg</a>. <span class="fn">cad/out/drawings/</span></figcaption></figure>
@@ -1086,12 +1112,12 @@ eclipse_breadboard.uf2</code></pre></div>
 <section class="chapter" id="ch-8" data-title="Soldering one half" data-num="8">
   <p class="ch-kicker">Chapter 8 · Build</p>
   <h2>Soldering one half</h2>
-  <p class="ch-lede">You'll solder in five groups and test after each one. If something breaks, you'll know it was the last thing you did.</p>
+  <p class="ch-lede">You'll solder in six groups and test after each one. If something breaks, you'll know it was the last thing you did.</p>
   <dl class="meta">
-    <div><dt>Goal</dt><dd>A half that types when you short a socket, shows the OLED, and runs from its own battery.</dd></div>
-    <div><dt>Time</dt><dd>2–3 evenings per half. Do the left half completely first.</dd></div>
+    <div><dt>Goal</dt><dd>A half that types when you short a socket, lights all 27 LEDs, shows the OLED, and runs from its own battery.</dd></div>
+    <div><dt>Time</dt><dd>3–4 evenings per half (the LEDs add about one). Do the left half completely first.</dd></div>
     <div><dt>Cost</dt><dd>Stage 3 + 4 parts; Stage 5 for the battery group</dd></div>
-    <div><dt>You need</dt><dd>Temperature-controlled iron, flux pen, 0.6–0.8 mm solder, tweezers, multimeter, wick, a flashed controller, 21 diodes, 21 hot-swap sockets, 2 round socket strips, round pins, a 4-pin header, a reset switch, Kapton tape</dd></div>
+    <div><dt>You need</dt><dd>Temperature-controlled iron, flux pen, 0.6–0.8 mm solder, tweezers, multimeter, wick, a flashed controller, 21 diodes, 6 WS2812B + 21 SK6812MINI-E LEDs (plus spares), 21 hot-swap sockets, 2 round socket strips, round pins, a 4-pin header, a reset switch, Kapton tape</dd></div>
   </dl>
 
   <h3 id="ch-8-safety">8.1 Tools and safety</h3>
@@ -1100,7 +1126,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>Work with a window open or a small fan blowing the smoke <i>away</i> from you. Don't breathe the flux smoke.</li>
     <li>Leaded solder: don't eat or drink while soldering, and wash your hands afterwards.</li>
     <li>Wear glasses. Clipped legs and flux can flick up.</li>
-    <li>Never solder anything while USB or a battery is connected. (One exception, done with care, is fitting a pigtail to a bare-lead battery in 8.7.)</li>
+    <li>Never solder anything while USB or a battery is connected. (One exception, done with care, is fitting a pigtail to a bare-lead battery in 8.8.)</li>
     <li>Isopropyl alcohol (IPA) is flammable. Turn the iron off and let it cool before you clean flux with IPA.</li>
     <li>FR-4 (the PCB material) dust is glass fibre. Sand the breakaway nubs outdoors or with a damp cloth under the board, and don't blow the dust around.</li>
   </ul></div>
@@ -1118,7 +1144,8 @@ eclipse_breadboard.uf2</code></pre></div>
   <ul>
     <li><b>Bottom side:</b> diodes and <a class="term" href="#g-hotswap">hot-swap sockets</a>.</li>
     <li><b>Top side:</b> the controller (on sockets, <b>face-down</b>, USB toward the top edge), the 4-pin OLED socket, and the reset button.</li>
-    <li><b>Leave empty:</b> the TRRS jack J1 (that's for wired splits; never plug a TRRS cable in with batteries connected) and the 27 small LED footprints on each half (54 on the panel; RGB, not used in this build).</li>
+    <li><b>Bottom side, LEDs:</b> 6 square 5 × 5 mm underglow footprints (<b>LED1–LED6</b> on the left half, LED28–LED33 on the right) and 21 per-key footprints, one just below each switch, each with a small rectangular <b>hole</b> through the board (<b>LED7–LED27</b>, right: LED34–LED54). The labels are printed on the bottom silkscreen.</li>
+    <li><b>Leave empty:</b> the TRRS jack J1 (that's for wired splits; never plug a TRRS cable in with batteries connected).</li>
   </ul>
   <div class="callout warn"><span class="lbl">Fit the reset button</span>The Corne's reset footprint (RSW1) is 2 holes 6.5 mm apart, made for a small 2-leg tactile switch. It's now in the Stage 4 order (4 pieces). <b>Strongly recommended:</b> once the controller is on sockets, the reset pins are hard to reach, and if a bad flash stops ZMK running, the BOOT key on the ADJ layer can't help you. Without a button you'd have to lift the controller off its sockets to reach RST.</div>
 
@@ -1182,7 +1209,77 @@ eclipse_breadboard.uf2</code></pre></div>
     <li><b>One key dead:</b> that key's diode (group 1). Check it in diode mode again.</li>
   </ul></div></details>
 
-  <h3 id="ch-8-hotswap">8.5 Group 3: the 21 hot-swap sockets (bottom)</h3>
+
+  <h3 id="ch-8-leds">8.5 Group 3: the 27 RGB LEDs (bottom)</h3>
+  <p>This is the fiddliest group, so take it slowly: one evening per half. You solder the LEDs <b>after</b> the controller sockets, because the only good test is the real firmware lighting them, and <b>before</b> the hot-swap sockets, because the sockets crowd the LED pads and block the iron. (foostan's Corne guide also fits the LEDs before the sockets.)</p>
+  <div class="callout safety"><span class="lbl">Safety and care: LEDs</span><ul style="margin:.2rem 0;padding-left:1.1rem">
+    <li><b>Unplug USB and take the controller out of its sockets</b> before you solder. Plug it back in only to test.</li>
+    <li>These LEDs contain a chip that dies from too much heat. Set the iron to <b>about 300 °C</b> (320 °C at most; foostan reports ~320 °C is OK). Touch each leg for <b>2–3 seconds at most</b>, then move to a different LED and come back, so the part can cool.</li>
+    <li>Never touch the iron to the clear lens or the plastic body.</li>
+    <li>A backwards LED puts 3.3 V the wrong way through it. It can get hot and die, and it darkens the rest of the chain. That's why you test after every few.</li>
+  </ul></div>
+  <figure class="wide"><div class="frame">
+  <svg viewBox="0 0 880 250" role="img" aria-label="Side view of a reverse-mount SK6812MINI-E LED in its PCB hole, and the chain order of the left half" style="width:100%;height:auto;font-family:inherit">
+    <rect x="0" y="0" width="880" height="250" fill="none"/>
+    <text x="20" y="24" font-size="14" font-weight="700" fill="#222">A · Per-key LED, side view (board bottom-up)</text>
+    <rect x="40" y="110" width="300" height="20" fill="#3a5a3a" stroke="#223" />
+    <text x="250" y="150" font-size="12" fill="#222">PCB, 1.6 mm</text>
+    <rect x="160" y="110" width="60" height="20" fill="#fff" stroke="#999" stroke-dasharray="3 2"/>
+    <text x="50" y="150" font-size="11" fill="#222">hole 3.6 × 3.1 mm</text>
+    <rect x="166" y="96" width="48" height="30" rx="3" fill="#f2f2f2" stroke="#555"/>
+    <rect x="176" y="118" width="28" height="8" fill="#ffe27a" stroke="#b8941e"/>
+    <path d="M150 104 h16 M214 104 h16" stroke="#777" stroke-width="5"/>
+    <rect x="132" y="104" width="22" height="6" fill="#d9a441"/><rect x="226" y="104" width="22" height="6" fill="#d9a441"/>
+    <text x="60" y="88" font-size="11" fill="#222">bottom side: legs soldered to pads here</text>
+    <path d="M190 140 v40" stroke="#4aa3ff" stroke-width="3" marker-end="url(#arr)"/>
+    <text x="200" y="195" font-size="11" fill="#222">light goes down through the hole =</text>
+    <text x="200" y="209" font-size="11" fill="#222">up into the switch when the board is right way up</text>
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4aa3ff"/></marker></defs>
+    <text x="490" y="24" font-size="14" font-weight="700" fill="#222">B · Chain order, left half</text>
+    <text x="490" y="48" font-size="12" fill="#222">Underglow first (square 5050 footprints):</text>
+    <text x="490" y="66" font-size="12" font-weight="700" fill="#222">LED3 → LED2 → LED1 → LED4 → LED5 → LED6</text>
+    <text x="490" y="92" font-size="12" fill="#222">Then per-key, in a snake from the thumb outwards:</text>
+    <text x="490" y="110" font-size="12" font-weight="700" fill="#222">Space · B G T · R F V · Lower GUI</text>
+    <text x="490" y="128" font-size="12" font-weight="700" fill="#222">C D E · W S X · Z A Q · Tab Ctrl Shift</text>
+    <text x="490" y="154" font-size="12" fill="#222">Right half: the mirror image. LED30 → 29 → 28</text>
+    <text x="490" y="172" font-size="12" fill="#222">→ 31 → 32 → 33, then Enter · N H Y · U J M ·</text>
+    <text x="490" y="190" font-size="12" fill="#222">Raise Alt · , K I · O L . · / ; P · Bksp ' Esc</text>
+    <text x="490" y="222" font-size="11" fill="#222" opacity=".75">Read from the v3-final KiCad file (DOUT → DIN nets).</text>
+  </svg></div>
+  <figcaption><b>The per-key LED and the chain.</b> A: the SK6812MINI-E is <a class="term" href="#g-reverse">reverse-mounted</a>: its body drops into the hole from the bottom, its legs lie on the bottom pads, and its lens faces the top side. B: the order data flows through the LEDs. Key names are the Base legends. <span class="fn">Chain traced from cad/vendor/crkbd-v3 (tag v3-final).</span></figcaption></figure>
+  <h4>Orientation</h4>
+  <ul>
+    <li><b>Each LED has a marked corner.</b> The SK6812MINI-E has one cut (notched) corner; the WS2812B has a cut corner or a small mark on top. Each footprint's silkscreen has a matching mark at one corner (an extra short line or a cut corner in the outline). <b>Line the marks up.</b> This is the rule from foostan's build guide (<code>cad/vendor/crkbd-v3/corne-cherry/doc/v3/buildguide_en.md</code>, photos in <code>doc/v3/assets/build_led_*.jpg</code>). Look at those photos before your first LED.</li>
+    <li>Per-key LEDs: the <b>lens faces into the hole</b>, toward the table side as you work on the bottom. Only the four legs touch the pads.</li>
+    <li>Underglow LEDs: lens facing <b>you</b> (away from the PCB). They light the floor of the case.</li>
+  </ul>
+  <h4>Solder in chain order, test every few</h4>
+  <ol class="steps">
+    <li>Set the iron to <b>300 °C</b>. Lay the board <b>bottom side up</b> on a soft cloth. The controller is out of its sockets.</li>
+    <li>Find <b>LED3</b> (left half; <b>LED30</b> on the right). It's the square underglow footprint nearest the controller. Put flux on its 4 pads and tin <b>one</b> pad with a small blob.</li>
+    <li>Place a WS2812B with tweezers, marked corner to the marked corner. Reheat the tinned pad to tack it. Check that it's square on all four pads.</li>
+    <li>Solder the other three pads: 2 seconds each, with a little solder. Then touch up the first pad with fresh flux.</li>
+    <li>Do <b>LED2</b> and <b>LED1</b> the same way.</li>
+    <li><b>Test.</b> Plug the controller into its sockets. Plug USB into the Mac. Look at the three LEDs.</li>
+    <li>Unplug USB, remove the controller, and solder <b>LED4, LED5, LED6</b>. Test again: all 6 underglow LEDs light.</li>
+    <li>Now the per-key LEDs, starting with the one under <b>Space</b> (LED27; right half: Enter, LED54). Put flux on the 4 pads. Drop the LED into the hole, lens down into the hole, marked corner matching.</li>
+    <li>Hold it flat with the tweezers or a toothpick. Solder one leg (2 seconds), check it's still flat and square, then solder the diagonally opposite leg, then the other two.</li>
+    <li>Solder three or four per-key LEDs in the chain order shown above, then test. Repeat until all 21 are in.</li>
+  </ol>
+  <div class="callout see"><span class="lbl">What you should see</span>Every LED you've fitted so far glows the same <b>dim sky blue</b> (the firmware starts at 10 % brightness, solid colour). The newest LEDs light too. The lights turn off after 60 s without a key press: unplug and replug USB to see them again. When all 27 are in, the bottom is a row of blue dots and blue light shows through every switch hole on the top.</div>
+  <details class="fix"><summary>If it doesn't work: finding a dead LED</summary><div><ul>
+    <li><b>Nothing lights at all:</b> check you flashed the RGB firmware (the files from this kit, dated 2026-12-14 or later). Check LED3 (LED30 on the right): it's first, so if it's backwards or one pad is dry, nothing after it works. Reflow its 4 pads.</li>
+    <li><b>The chain stops part-way:</b> find the <b>last lit</b> LED in chain order and the <b>first dark</b> one after it. The fault is in one of those two: the lit one's data-out pad, or the dark one's data-in pad, or the dark LED itself. Reflow all 8 pads with fresh flux. If it still stops there, replace the dark LED (heat two legs at once with a blob of solder, or use wick on each leg, then lift it).</li>
+    <li><b>One LED dark but the ones after it light:</b> that LED's data passes through but its own light doesn't work, or its power pad is dry. Reflow its VCC and GND pads; else replace it.</li>
+    <li><b>Wrong colours, flicker, or random colours after one point:</b> a dry or bridged data joint at the first odd LED. Reflow it, and look for a solder bridge with a magnifier or your phone camera's zoom.</li>
+    <li><b>An LED gets hot or the controller resets when you plug in:</b> unplug at once. A backwards LED or a solder bridge between VCC and GND. Check that LED's orientation.</li>
+    <li><b>Only the first 10 light:</b> the firmware's chain length is wrong. The kit's <code>corne.keymap</code> sets 27 (see 9.7).</li>
+    <li>Using a multimeter: with USB unplugged, there must be <b>no beep</b> between the controller's VCC and GND pins. A beep means a bridge somewhere on an LED.</li>
+  </ul></div></details>
+  <aside class="callout why"><span class="lbl">Why? What the PCB file says</span>Read from the Corne Cherry v3.0.1 KiCad file (tag <code>v3-final</code>): 42 <code>YS-SK6812MINI-E</code> and 12 <code>WS2812B</code> footprints on the panel, all on the bottom layer. Per half that is 21 + 6 = 27, in one chain. The data line is the net <code>LED</code> (<code>LED_r</code> on the right), from Pro Micro pin 1 (TX, P0.06 on the nRF52840). Power is the switched <b>VCC</b> pin. There are no jumpers or solder bridges to set. Each per-key LED sits 4.75 mm toward you from its switch centre, on the opposite side from the switch's two metal legs, so it's under the switch's LED window.</aside>
+
+  <h3 id="ch-8-hotswap">8.6 Group 4: the 21 hot-swap sockets (bottom)</h3>
+  <p>Take care around the LEDs you just fitted: keep the iron on the socket pad and tab, and don't rest it on an LED.</p>
   <ol class="steps">
     <li>Turn the board bottom side up.</li>
     <li>Put a socket on its footprint. Its shape matches the silkscreen outline, and its two plastic pegs drop into the holes.</li>
@@ -1192,7 +1289,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>Repeat for all 21 sockets.</li>
   </ol>
   <div class="callout see"><span class="lbl">What you should see</span>Each socket sits flat, with no gap under it. The solder covers each pad and climbs onto the metal tab.</div>
-  <h4>Test group 3</h4>
+  <h4>Test group 4</h4>
   <ol class="steps">
     <li>Plug USB in. Push one switch straight into a socket from the top (no plate needed for this test). Support the socket from below with a finger.</li>
     <li>Press the switch. Move it to the next socket and repeat for all 21.</li>
@@ -1203,7 +1300,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li><b>Switch won't go in:</b> a switch pin is bent. Straighten it with tweezers.</li>
   </ul></div></details>
 
-  <h3 id="ch-8-oled">8.6 Group 4: the OLED</h3>
+  <h3 id="ch-8-oled">8.7 Group 5: the OLED</h3>
   <div class="callout safety"><span class="lbl">Pin order: match by labels, never by position</span>The Corne OLED header (<b>J2</b> left, <b>J4</b> right) is, left to right as seen from the front: <b>SDA, SCL, VCC, GND</b>. Most cheap 0.91″ modules print <b>GND VCC SCL SDA</b>. Laid face-up over the controller, such a module lands <b>mirrored</b>: its GND sits in the SDA hole and its VCC in the SCL hole. That puts power on a data pin. It probably won't damage anything instantly, but the screen stays blank. Assume yours is mirrored until the meter says otherwise.</div>
   <aside class="callout why"><span class="lbl">Why? Two fixes for a mirrored module</span><b>Option 1: a 4-wire harness.</b> Solder a 4-pin male header into the PCB socket side as usual, and four short (3–4 cm) insulated wires from the module's pads, each to the pin with the <b>same name</b>. The wires cross over behind the module. Keep the module at the same height and position as a direct fit, with a small square of double-sided foam tape on the controller (over Kapton) to hold it. <b>Option 2: a module printed SDA SCL VCC GND.</b> Some sellers list these as "for Corne / Lily58". Check the photo before you buy. Either way, the firmware doesn't care which you use.</aside>
   <ol class="steps">
@@ -1218,7 +1315,7 @@ eclipse_breadboard.uf2</code></pre></div>
   <div class="callout see"><span class="lbl">What you should see</span>
   <div class="anim"><img src="assets/anim/both_halves.gif" width="163" height="266" alt="Both OLED animations side by side: rocket on the left half, ringed planet with orbiting moon on the right half."><div style="flex:1;min-width:14rem">Left half: the rocket, with the battery percentage on top and the layer name (BASE) at the bottom. Right half: the ringed planet with its moon, and <b>LINK</b> or <b>WAIT</b> at the bottom. If the picture is upside down or inverted, that's a one-line config change in Chapter 9.</div></div></div>
 
-  <h3 id="ch-8-battery">8.7 Group 5: battery and slide switch (Stage 5)</h3>
+  <h3 id="ch-8-battery">8.8 Group 6: battery and slide switch (Stage 5)</h3>
   <div class="callout safety"><span class="lbl">Safety: lithium batteries</span><ul style="margin:.2rem 0;padding-left:1.1rem">
     <li>Use only a <b>protected</b> <a class="term" href="#g-lipo">LiPo</a> cell (a small protection board under the tape).</li>
     <li>Never let the red and black wires touch. A shorted LiPo gets hot very fast.</li>
@@ -1228,6 +1325,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>Cover the cell, and the PCB joints above its pocket, with <a class="term" href="#g-kapton">Kapton</a> tape. Pin stubs must never press into the cell.</li>
     <li>Charge current is about 100 mA. Don't use a cell smaller than about 150 mAh, and expect a 600 mAh cell to take 6+ hours to fill.</li>
     <li>Leave the controller's <a class="term" href="#g-boost">BOOST</a> charge jumper open, if your board has one. The default ~100 mA suits a 250–500 mAh cell.</li>
+    <li>The lights can pull far more current than the rest of the keyboard. Keep the brightness cap from the kit's firmware (40 %), and don't charge a half with the lights on at full brightness under a cover.</li>
   </ul></div>
   <figure class="wide"><a class="zoom" href="assets/diagrams/06-battery-switch-nrf52840.svg" target="_blank"><div class="frame"><img class="diagram" src="assets/diagrams/06-battery-switch-nrf52840.svg" alt="Diagram 06: battery to slide switch to controller B+ pad, battery black to B− pad, with polarity and switch checks."></div></a>
   <figcaption><b>Diagram 06.</b> A: the wiring. B: check polarity before soldering. C: find which slider position is ON. D: check after soldering. Option B (land on the RAW hole) only after a continuity check on your clone. <span class="fn">assets/diagrams/06-battery-switch-nrf52840.svg</span></figcaption></figure>
@@ -1261,16 +1359,16 @@ eclipse_breadboard.uf2</code></pre></div>
     <li><b>No charge LED:</b> the switch must be ON to charge. Some clones swap LED colours.</li>
     <li><b>Battery % looks wrong while charging:</b> normal on clones. They can't measure the battery while USB is connected.</li>
   </ul></div></details>
-  <div class="callout done"><span class="lbl">Done when</span>All 21 positions type on this half, the OLED animates, and the half runs on its battery with USB unplugged. Now do the right half the same way.</div>
+  <div class="callout done"><span class="lbl">Done when</span>All 21 positions type on this half, all 27 LEDs light, the OLED animates, and the half runs on its battery with USB unplugged. Now do the right half the same way.</div>
 </section>
 
 <!-- ===================================================== CH 9 -->
 <section class="chapter" id="ch-9" data-title="Firmware + animations" data-num="9">
   <p class="ch-kicker">Chapter 9</p>
   <h2>Firmware for the full keyboard</h2>
-  <p class="ch-lede">The same GitHub repository you used for the macropad already builds both Corne halves. This chapter covers flashing, pairing, the OLED options, and the keymap itself.</p>
+  <p class="ch-lede">The same GitHub repository you used for the macropad already builds both Corne halves. This chapter covers flashing, pairing, the OLED options, the keymap itself, and the RGB lights with their effect on the battery.</p>
   <dl class="meta">
-    <div><dt>Goal</dt><dd>Both halves linked, paired to the Mac as "Corne", and you know every layer.</dd></div>
+    <div><dt>Goal</dt><dd>Both halves linked, paired to the Mac as "Corne", the lights under control, and you know every layer.</dd></div>
     <div><dt>Time</dt><dd>1 evening</dd></div>
     <div><dt>Cost</dt><dd>₹0</dd></div>
     <div><dt>You need</dt><dd>The <code>firmware</code> zip from GitHub Actions, both soldered halves, a USB-C data cable</dd></div>
@@ -1278,12 +1376,12 @@ eclipse_breadboard.uf2</code></pre></div>
   <div class="tbl"><table>
     <thead><tr><th>File</th><th>Built from</th><th>Use it for</th></tr></thead>
     <tbody>
-      <tr><td><code>eclipse_corne_left.uf2</code></td><td><code>corne_left</code> + <code>nice_nano_v2</code>, with ZMK Studio</td><td>Left half (central). Rocket animation.</td></tr>
-      <tr><td><code>eclipse_corne_right.uf2</code></td><td><code>corne_right</code> + <code>nice_nano_v2</code></td><td>Right half (peripheral). Planet animation.</td></tr>
+      <tr><td><code>eclipse_corne_left.uf2</code></td><td><code>corne_left</code> + <code>nice_nano_v2</code>, with ZMK Studio</td><td>Left half (central). Rocket animation. RGB on, 27 LEDs.</td></tr>
+      <tr><td><code>eclipse_corne_right.uf2</code></td><td><code>corne_right</code> + <code>nice_nano_v2</code></td><td>Right half (peripheral). Planet animation. RGB on, 27 LEDs.</td></tr>
       <tr><td><code>settings_reset.uf2</code></td><td><code>settings_reset</code></td><td>Wipes saved Bluetooth pairings. Use on <b>both</b> halves when re-pairing.</td></tr>
       <tr><td><code>eclipse_breadboard.uf2</code></td><td><code>eclipse_bb</code></td><td>The Stage 1 breadboard pad.</td></tr>
     </tbody></table></div>
-  <p class="muted"><small>All four targets were compiled locally against ZMK v0.3 with the same Docker image GitHub uses. None has been flashed onto a real board yet.</small></p>
+  <p class="muted"><small>All four targets were compiled locally against ZMK v0.3 with the same Docker image GitHub uses; the two Corne files were rebuilt with RGB on 2026-12-14. None has been flashed onto a real board yet.</small></p>
 
   <h3 id="ch-9-flash">9.1 Flash both halves (first time)</h3>
   <ol class="steps">
@@ -1487,7 +1585,7 @@ eclipse_breadboard.uf2</code></pre></div>
 <div class="k trans held" style="left:60.88%;top:66.26%;width:5.91%;height:16.65%;transform:rotate(-15deg)" title="&amp;trans"><span>Raise</span></div>
 <div class="k trans" style="left:68.01%;top:63.63%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;trans"><span>⌥ Opt</span></div>
 </div></figure>
-<figure class="km-layer" data-layer="3"><figcaption><span class="km-name">3 · ADJ</span> Hold <b>Lower + Raise</b> together. Bluetooth profiles, USB/BLE output, and Boot/Reset (one copy per half: they act on the half you press).</figcaption>
+<figure class="km-layer" data-layer="3"><figcaption><span class="km-name">3 · ADJ</span> Hold <b>Lower + Raise</b> together. Bluetooth profiles, USB/BLE output, Boot/Reset (one copy per half: they act on the half you press), and the RGB lights on the right hand (both halves change together).</figcaption>
 <div class="km-board" style="aspect-ratio:294.5/104.5">
 <div class="k danger" style="left:3.50%;top:13.04%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;bootloader"><span>Boot</span></div>
 <div class="k sys" style="left:9.95%;top:13.04%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;bt BT_SEL 0"><span>BT0<small>profile 1</small></span></div>
@@ -1498,20 +1596,20 @@ eclipse_breadboard.uf2</code></pre></div>
 <div class="k sys" style="left:58.33%;top:10.77%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;out OUT_USB"><span>USB</span></div>
 <div class="k sys" style="left:64.79%;top:8.49%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;out OUT_BLE"><span>BLE</span></div>
 <div class="k sys" style="left:71.24%;top:6.22%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;out OUT_TOG"><span>Out<small>toggle</small></span></div>
-<div class="k none" style="left:77.69%;top:8.49%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:84.14%;top:13.04%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
+<div class="k rgb" style="left:77.69%;top:8.49%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_SPD"><span>Spd −<small>effect</small></span></div>
+<div class="k rgb" style="left:84.14%;top:13.04%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_SPI"><span>Spd +<small>effect</small></span></div>
 <div class="k danger" style="left:90.59%;top:13.04%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;bootloader"><span>Boot</span></div>
 <div class="k danger" style="left:3.50%;top:31.22%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;sys_reset"><span>Reset</span></div>
 <div class="k sys" style="left:9.95%;top:31.22%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;bt BT_CLR"><span>BT Clr<small>this profile</small></span></div>
 <div class="k none" style="left:16.40%;top:26.68%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
 <div class="k none" style="left:22.85%;top:24.41%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:29.30%;top:26.68%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:35.75%;top:28.95%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:58.34%;top:28.95%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:64.79%;top:26.67%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:71.24%;top:24.40%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:77.69%;top:26.67%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:84.14%;top:31.22%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
+<div class="k danger" style="left:29.30%;top:26.68%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;ext_power EP_OFF"><span>VCC off<small>LEDs + OLED</small></span></div>
+<div class="k danger" style="left:35.75%;top:28.95%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;ext_power EP_ON"><span>VCC on<small>then Reset</small></span></div>
+<div class="k rgb" style="left:58.34%;top:28.95%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_TOG"><span>RGB<small>on / off</small></span></div>
+<div class="k rgb" style="left:64.79%;top:26.67%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_EFF"><span>Eff +<small>next effect</small></span></div>
+<div class="k rgb" style="left:71.24%;top:24.40%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_HUI"><span>Hue +</span></div>
+<div class="k rgb" style="left:77.69%;top:26.67%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_SAI"><span>Sat +</span></div>
+<div class="k rgb" style="left:84.14%;top:31.22%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_BRI"><span>Bri +<small>lights</small></span></div>
 <div class="k danger" style="left:90.59%;top:31.22%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;sys_reset"><span>Reset</span></div>
 <div class="k none" style="left:3.50%;top:49.40%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
 <div class="k sys" style="left:9.95%;top:49.40%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;bt BT_CLR_ALL"><span>BT Clr<small>all</small></span></div>
@@ -1520,10 +1618,10 @@ eclipse_breadboard.uf2</code></pre></div>
 <div class="k none" style="left:29.30%;top:44.86%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
 <div class="k sys" style="left:35.75%;top:47.13%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;studio_unlock"><span>Studio</span></div>
 <div class="k none" style="left:58.34%;top:47.13%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:64.79%;top:44.85%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:71.24%;top:42.58%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:77.69%;top:44.85%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
-<div class="k none" style="left:84.14%;top:49.40%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
+<div class="k rgb" style="left:64.79%;top:44.85%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_EFR"><span>Eff −<small>prev effect</small></span></div>
+<div class="k rgb" style="left:71.24%;top:42.58%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_HUD"><span>Hue −</span></div>
+<div class="k rgb" style="left:77.69%;top:44.85%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_SAD"><span>Sat −</span></div>
+<div class="k rgb" style="left:84.14%;top:49.40%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;rgb_ug RGB_BRD"><span>Bri −<small>lights</small></span></div>
 <div class="k none" style="left:90.59%;top:49.40%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;none"><span></span></div>
 <div class="k trans" style="left:26.08%;top:63.64%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;trans"><span>⌘ Cmd</span></div>
 <div class="k trans held" style="left:33.21%;top:66.27%;width:5.91%;height:16.65%;transform:rotate(15deg)" title="&amp;trans"><span>Lower</span></div>
@@ -1532,13 +1630,13 @@ eclipse_breadboard.uf2</code></pre></div>
 <div class="k trans held" style="left:60.88%;top:66.26%;width:5.91%;height:16.65%;transform:rotate(-15deg)" title="&amp;trans"><span>Raise</span></div>
 <div class="k trans" style="left:68.01%;top:63.63%;width:5.91%;height:16.65%;transform:rotate(-0deg)" title="&amp;trans"><span>⌥ Opt</span></div>
 </div></figure>
-<p class="km-legend"><span class="k-sw held"></span> the layer key you are holding <span class="k-sw trans"></span> transparent (falls through to Base) <span class="k-sw none"></span> does nothing <span class="k-sw danger"></span> boot / reset (this half) <span class="k-sw sys"></span> Bluetooth / output</p>
+<p class="km-legend"><span class="k-sw held"></span> the layer key you are holding <span class="k-sw trans"></span> transparent (falls through to Base) <span class="k-sw none"></span> does nothing <span class="k-sw danger"></span> boot / reset (this half), VCC power <span class="k-sw sys"></span> Bluetooth / output <span class="k-sw rgb"></span> RGB lights</p>
 </div>
 <!--KEYMAP:END-->
   <ul>
     <li><b>Lower:</b> numbers on top, each shifted symbol directly under its number. <b>{ }</b> on <b>N / M</b>, <b>[ ]</b> on <b>, / .</b>, <b>( )</b> on <b>L / ;</b>, <b>\</b> on <b>/</b>, and <b>|</b> on <b>'</b>.</li>
     <li><b>Raise:</b> arrows on H J K L (vim style), with Home / PgDn / PgUp / End below them. <b>Scrn</b> = ⌘⇧4 (screenshot an area). <b>Lock</b> = ⌃⌘Q (lock screen).</li>
-    <li><b>ADJ</b> (Lower + Raise): BT0–BT4 select Bluetooth profiles 1–5, one per device. <b>BT Clr</b> forgets the current profile; <b>BT Clr all</b> forgets all five. <b>Studio</b> unlocks ZMK Studio.</li>
+    <li><b>ADJ</b> (Lower + Raise): BT0–BT4 select Bluetooth profiles 1–5, one per device. <b>BT Clr</b> forgets the current profile; <b>BT Clr all</b> forgets all five. <b>Studio</b> unlocks ZMK Studio. The right hand holds the <b>lights</b>: RGB on/off on H, effect / hue / saturation / brightness up on J K L ; and down on M , . /, speed on O P. <b>VCC off / on</b> sit on F and G. All of it is explained in <a href="#ch-9-rgb">9.7</a>.</li>
   </ul>
 
   <h3 id="ch-9-exercise">9.5 Programmer's exercise</h3>
@@ -1573,6 +1671,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>Where is Delete? <i>Lower + the Esc key (bottom right)</i></li>
     <li>How do you lock the Mac? <i>Raise + B (Lock = ⌃⌘Q)</i></li>
     <li>How do you put the right half into bootloader mode without a paperclip? <i>Hold Lower + Raise, press the right half's top-right key (Boot)</i></li>
+    <li>How do you turn the lights off on both halves? <i>Hold Lower + Raise, press H (RGB)</i></li>
   </ul></details>
 
   <h3 id="ch-9-studio">9.6 Optional: ZMK Studio</h3>
@@ -1584,7 +1683,73 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>Connect and remap.</li>
   </ol>
   <p class="muted"><small>Studio compiled into the left firmware, but it was never tested with the web app. Studio changes are saved on the keyboard, not in your GitHub repo. To drop Studio, remove the <code>snippet</code> and <code>cmake-args</code> lines from <code>build.yaml</code>.</small></p>
-  <div class="callout done"><span class="lbl">Done when</span>Both halves type over Bluetooth, the OLEDs are the right way up, and you can find <code>{</code> without looking.</div>
+
+  <h3 id="ch-9-rgb">9.7 RGB lights: keys, settings and battery life</h3>
+  <p>The kit's firmware switches the lights on at start-up: solid sky blue at 10 % brightness. Everything is controlled from the ADJ layer, and every change applies to <b>both halves</b> at once. ZMK saves your choice about a minute after the last change, so it survives a restart.</p>
+  <div class="tbl" style="max-width:46rem"><table>
+    <thead><tr><th>Hold Lower + Raise, then press</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>H</kbd></td><td><b>RGB</b>: lights on / off</td></tr>
+      <tr><td><kbd>J</kbd> / <kbd>M</kbd></td><td>Next / previous effect: solid colour, breathe, spectrum (slow colour cycle), swirl (rainbow)</td></tr>
+      <tr><td><kbd>K</kbd> / <kbd>,</kbd></td><td>Hue + / − (moves round the colour wheel, 10° a press)</td></tr>
+      <tr><td><kbd>L</kbd> / <kbd>.</kbd></td><td>Saturation + / − (strong colour → white)</td></tr>
+      <tr><td><kbd>;</kbd> / <kbd>/</kbd></td><td>Brightness + / − (10 % of the cap a press)</td></tr>
+      <tr><td><kbd>P</kbd> / <kbd>O</kbd></td><td>Effect speed + / −</td></tr>
+      <tr><td><kbd>F</kbd></td><td><b>VCC off</b>: cuts the 3.3 V pin. LEDs <b>and</b> OLED go dark; typing still works. The battery saver.</td></tr>
+      <tr><td><kbd>G</kbd></td><td><b>VCC on</b>. Then press <b>Reset</b> on each half (ADJ + the Ctrl position on the left, ADJ + the <kbd>'</kbd> position on the right) to wake the OLED.</td></tr>
+    </tbody></table></div>
+  <div class="callout see"><span class="lbl">What you should see</span>ADJ + <kbd>H</kbd> turns both halves dark and back on. ADJ + <kbd>J</kbd> four times steps through the four effects. ADJ + <kbd>;</kbd> makes both halves brighter, up to the cap. After 60 s without typing the lights go dark with the OLED; the next key press brings them back.</div>
+
+  <h4>The settings in <code>config/corne.conf</code></h4>
+  <div class="tbl"><table>
+    <thead><tr><th>Line</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><code>CONFIG_ZMK_RGB_UNDERGLOW=y</code>, <code>CONFIG_WS2812_STRIP=y</code></td><td>Turns on ZMK's LED-strip system. ZMK calls it "underglow", but it drives all 27 LEDs, per-key ones too.</td></tr>
+      <tr><td><code>&amp;led_strip { chain-length = &lt;27&gt;; };</code> (bottom of <code>corne.keymap</code>)</td><td>ZMK's Corne default is 10 LEDs per half. The data pin (Pro Micro pin 1 = P0.06) comes from ZMK's own Corne overlay.</td></tr>
+      <tr><td><code>…_BRT_MAX=40</code></td><td><b>Brightness cap.</b> "100 %" on the keys is 40 % of what the LEDs can do. It saves battery and keeps the current well inside what the controller's 3.3 V regulator and the battery can give.</td></tr>
+      <tr><td><code>…_BRT_START=25</code>, <code>…_HUE_START=200</code>, <code>…_EFF_START=0</code></td><td>Start at 25 % of the cap (10 % real), sky blue, solid colour. Only used until you change them with the keys.</td></tr>
+      <tr><td><code>…_AUTO_OFF_IDLE=y</code></td><td>Lights off after 60 s idle, with the OLED. Each half counts its own idle time, so one side may go dark first (from the ZMK source; not observed).</td></tr>
+      <tr><td><code>…_EXT_POWER=n</code></td><td>See the box below.</td></tr>
+      <tr><td><code># …_AUTO_OFF_USB=y</code> (commented out)</td><td>"Lights only when this half has USB power". Off by default because the right half is usually on battery, so it would stay dark.</td></tr>
+    </tbody></table></div>
+  <aside class="callout why"><span class="lbl">Why? EXT_POWER is off on purpose</span>On the Corne the LEDs and the OLED share the controller's <a class="term" href="#g-vcc">VCC</a> pin, which the nRF52840 can switch off (pin P0.13). ZMK's default is to cut VCC whenever the lights are turned off. That saves the LEDs' standby current, but it also cuts the OLED, and ZMK's own documentation says a display stays blank after its power is cut and restored (ZMK issue #674). With auto-off on idle, your animation would die after the first minute. So in this kit, "lights off" only makes the LEDs dark, and VCC off is a separate key you choose to press. The price: while VCC is on, the 27 LEDs draw a small standby current even when dark.</aside>
+
+  <h4 id="runtime">How long the battery lasts</h4>
+  <p>These are <b>estimates</b> for one half, not measurements. Nobody has measured this keyboard. They assume: each LED draws about <b>0.5–1 mA even when dark</b> (a typical datasheet-class figure for this LED family); lit in one colour at 10 % real brightness, about 1–2 mA more per LED; and the rest of the half (Bluetooth, matrix, OLED) about 2–5 mA while awake. Battery life scales with capacity, so 400 mAh lasts twice as long as 200 mAh.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Situation (one half, awake)</th><th class="num">Current (E)</th><th class="num">200 mAh (402030)</th><th class="num">400 mAh (403040)</th><th class="num">1000 mAh (doesn't fit yet)</th></tr></thead>
+    <tbody>
+      <tr><td>Lights on, solid colour, 10 % real (the start setting)</td><td class="num">35–75 mA</td><td class="num">3–6 h</td><td class="num">5–11 h</td><td class="num">13–29 h</td></tr>
+      <tr><td>Lights on at the 40 % cap (BRI+ all the way)</td><td class="num">120–400 mA</td><td class="num">0.5–1.7 h</td><td class="num">1–3 h</td><td class="num">2.5–8 h</td></tr>
+      <tr><td>Lights off (RGB key or idle), VCC still on, OLED animating</td><td class="num">17–32 mA</td><td class="num">6–12 h</td><td class="num">12–24 h</td><td class="num">31–59 h</td></tr>
+      <tr><td><b>VCC off</b> (ADJ + F): no LED or OLED current</td><td class="num">0.5–2 mA</td><td class="num">4–17 days</td><td class="num">8–33 days</td><td class="num">3–12 weeks</td></tr>
+      <tr><td>Deep sleep (30 min idle on battery): ZMK cuts VCC by itself</td><td class="num">tiny</td><td class="num" colspan="3">weeks to months (depends on the clone's sleep leak)</td></tr>
+      <tr><td>Slide switch OFF</td><td class="num">0</td><td class="num" colspan="3">only the cell's own self-discharge</td></tr>
+    </tbody></table></div>
+  <p>In plain words: <b>with the 4 mm cells this case takes, the lights are a desk feature, not an all-day battery feature.</b> A 400 mAh cell with the lights at 10 % gives one long evening. A 1000 mAh cell would give about two to three working days at 10 %, which is why a bigger battery pocket is a pending case revision (<a href="#case-todo">Chapter 7</a>).</p>
+  <h4>How to live with it</h4>
+  <ol class="steps">
+    <li><b>At the desk, for the full look:</b> plug both halves into USB (the left into the Mac, the right into any phone charger). They charge while the lights run.</li>
+    <li><b>Keep the brightness low.</b> 10 % real (the start value) already glows nicely in a dim room. Each step up costs a lot.</li>
+    <li><b>On battery for a whole day:</b> press ADJ + <kbd>F</kbd> (VCC off). You lose the lights and the OLED but keep weeks of battery. ADJ + <kbd>G</kbd> and Reset bring them back.</li>
+    <li><b>When you put it away:</b> slide both power switches OFF. That cuts everything, whatever the firmware or the clone does.</li>
+    <li>For lights only on USB, uncomment <code>CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_USB=y</code> in <code>corne.conf</code>, push, and reflash both halves.</li>
+  </ol>
+  <h4 id="vcc-check">Check that your clone can switch VCC off (2 minutes)</h4>
+  <p>The VCC off key and deep sleep only help if the controller really has the small switch on its VCC pin, as the genuine nice!nano v2 does (controlled by P0.13). Most clones copy it, but not all. Check each half once:</p>
+  <ol class="steps">
+    <li>With the half running on USB, lights on, press ADJ + <kbd>F</kbd>.</li>
+    <li>Watch the LEDs and the OLED. If you have a multimeter, measure DC volts from the controller's <b>VCC</b> pin to <b>GND</b> before and after.</li>
+    <li>Press ADJ + <kbd>G</kbd>, then Reset on that half.</li>
+  </ol>
+  <div class="callout see"><span class="lbl">What you should see</span>After VCC off, the LEDs <b>and</b> the OLED go dark, and VCC reads about <b>0 V</b> (it was about 3.3 V). After VCC on and Reset, both come back.</div>
+  <details class="fix"><summary>If it doesn't work</summary><div><ul>
+    <li><b>LEDs and OLED stay lit after VCC off, and VCC still reads 3.3 V:</b> your clone has no VCC switch. The LEDs then draw their standby current all the time the slide switch is ON, even in deep sleep: roughly 17–32 mA, so a 400 mAh cell is flat in about a day. Always slide the switch OFF after use, or use a different controller (keep the spare from Stage 1 in mind).</li>
+    <li><b>Everything dark after a restart:</b> VCC off is saved. Press ADJ + <kbd>G</kbd>, then Reset on each half.</li>
+    <li><b>OLED stays blank after VCC on:</b> expected (ZMK issue #674). Press Reset on that half.</li>
+  </ul></div></details>
+  <div class="callout safety"><span class="lbl">Safety: current</span>At full brightness with the cap removed, 27 LEDs on white could try to pull around 1 A from a small cell and the controller's regulator. Don't raise <code>BRT_MAX</code> above 40 on battery. If a half or its battery gets warm with the lights on, turn the lights off and unplug the JST.</div>
+  <div class="callout done"><span class="lbl">Done when</span>Both halves type over Bluetooth, the OLEDs are the right way up, the VCC check passed on both halves, the lights change on both halves together, and you can find <code>{</code> without looking.</div>
 </section>
 
 <!-- ===================================================== CH 10 -->
@@ -1604,9 +1769,10 @@ eclipse_breadboard.uf2</code></pre></div>
   <ol class="steps">
     <li>Cut 16 strips of about <b>3 × 12 mm</b> from the 1.5 mm gasket sheet.</li>
     <li>Stick one strip on the top and one on the bottom of each of the plate's <b>8 tabs</b>.</li>
-    <li>Check the Kapton from 8.7 is on the cell and on the PCB underside above the pocket. Then press the battery into the tray's pocket (under columns 2–4). A small piece of double-sided tape stops it rattling. Its JST lead goes toward the controller end.</li>
+    <li>Check the Kapton from 8.8 is on the cell and on the PCB underside above the pocket. Then press the battery into the tray's pocket (under columns 2–4). A small piece of double-sided tape stops it rattling. Its JST lead goes toward the controller end.</li>
     <li>Press the slide switch into the pocket in the rear wall, with its lever through the 7 × 3 mm slot. Check you can still slide it ON and OFF.</li>
     <li>Lay the battery and switch wires flat in the two floor grooves that run from the pocket and the switch to the point under the unused M2 hole near the controller.</li>
+    <li>Plug the PCB's controller back in and USB for a moment: all 27 LEDs on this half still light. (Soldering the sockets next to them can disturb a joint, and it's easy to fix now, impossible once the switches are in.) Unplug again.</li>
     <li>Clip 4 switches into the plate's corner holes. Line their pins up with the PCB's sockets and press them in, supporting each socket from below.</li>
     <li>Clip in the other 17 switches, one at a time, the same way. Check each pin goes straight into its socket.</li>
     <li>Lower the plate + PCB into the tray. The plate tabs rest on the tray rim, and the USB-C lines up with the slot in the rear wall. Make sure no wire is trapped between the PCB and a screw boss, and that the JST plug sits beside the cell, not on top of it.</li>
@@ -1614,10 +1780,10 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>Set the acrylic OLED window into the tower recess in the frame (a tiny piece of clear double-sided tape at each end holds it).</li>
     <li>Lower the frame onto the tray. The tabs are now sandwiched between the gasket strips.</li>
     <li>Turn the half over. Drive the 10 <b>M2 × 12</b> screws (1.5 mm hex key or #1 Phillips) through the tray into the inserts. Tighten them in a criss-cross order: snug, not hard.</li>
-    <li>Fit the keycaps. The two <b>1.5u</b> caps go on the inner thumb keys (Space on the left, Enter on the right). DSA caps are all the same shape, so any 1u cap fits any 1u position.</li>
+    <li>Fit the keycaps. The two <b>1.5u</b> caps go on the inner thumb keys (Space on the left, Enter on the right). DSA caps are all the same shape, so any 1u cap fits any 1u position. If you bought accent caps, the usual look is the two outer columns (Tab/Ctrl/Shift and Bksp/'/Esc) in grey and the thumbs in orange or red.</li>
     <li>Stick 5 rubber feet into the 5 round recesses underneath.</li>
   </ol>
-  <div class="callout see"><span class="lbl">What you should see</span>Every key moves freely and no cap rubs the frame. The USB-C cable plugs in all the way. The slide switch moves. A straightened paperclip reaches the reset button through the small 2.2 mm hole in the tower. Pressing hard on the keys gives a slight, even flex.</div>
+  <div class="callout see"><span class="lbl">What you should see</span>Every key moves freely and no cap rubs the frame. With USB in, coloured light glows around every cap and between the keys (the caps themselves stay black: see <a href="#caps-light">why</a>). The USB-C cable plugs in all the way. The slide switch moves. A straightened paperclip reaches the reset button through the small 2.2 mm hole in the tower. Pressing hard on the keys gives a slight, even flex.</div>
   <details class="fix"><summary>If it doesn't work</summary><div><ul>
     <li><b>A key doesn't type after assembly:</b> a switch pin bent as it went in. Pull that switch, straighten the pin, refit it.</li>
     <li><b>The plate rattles:</b> the gaskets are too thin, or the screws are loose. Add a second strip, or tighten a little.</li>
@@ -1637,7 +1803,7 @@ eclipse_breadboard.uf2</code></pre></div>
     <thead><tr><th>#</th><th>Experiment</th><th>Cost</th><th>What it should change (expectation, not measured)</th></tr></thead>
     <tbody>
       <tr><td>0</td><td>Baseline: printed PETG plate, your gasket strips, no foam</td><td>–</td><td>Your reference. Probably a little hollow.</td></tr>
-      <tr><td>1</td><td><b>Bottom foam</b>: 3 mm foam cut to the case outline, with the battery pocket cut out, and a 9.5 mm hole for each of the 10 screw bosses (trace them from <code>bottom-L.svg</code>). The PCB-to-floor gap is 5.9 mm.</td><td>≈ ₹50</td><td>Removes the hollow "ping" from the empty tray. Usually the biggest single change.</td></tr>
+      <tr><td>1</td><td><b>Bottom foam</b>: 3 mm foam cut to the case outline, with the battery pocket cut out, and a 9.5 mm hole for each of the 10 screw bosses (trace them from <code>bottom-L.svg</code>). The PCB-to-floor gap is 5.9 mm. The foam hides the 6 underglow LEDs, which shine down at the floor; cut small holes over them if you like, but in this opaque tray they mostly light the inside anyway.</td><td>≈ ₹50</td><td>Removes the hollow "ping" from the empty tray. Usually the biggest single change.</td></tr>
       <tr><td>2</td><td><b>Laser-cut plate</b>: polycarbonate, or FR4 / aluminium if no shop cuts PC</td><td>₹300–800</td><td>More even flex; a softer, rounder bottom-out.</td></tr>
       <tr><td>3</td><td><b>Gasket material</b>: EVA → silicone → PORON</td><td>₹150–300</td><td>Softer strips give more flex and a more muted sound. Harder strips sound crisper.</td></tr>
       <tr><td>4</td><td><b>Screw tension</b>: back each screw off a quarter turn</td><td>₹0</td><td>Less gasket squeeze, more flex. Stop if anything rattles.</td></tr>
@@ -1677,7 +1843,12 @@ eclipse_breadboard.uf2</code></pre></div>
       <tr><td>No battery power</td><td>Switch ON? 3.7–4.2 V at switch COM, then on B+?</td><td>Fix polarity; COM must go to the battery, pin 1 to B+. 0 V at COM: the cell's protection tripped or it is flat; plug in USB with the switch ON to wake it.</td></tr>
       <tr><td>Battery doesn't charge</td><td>Switch ON while USB is plugged in?</td><td>It only charges with the switch ON. That's by design.</td></tr>
       <tr><td>Battery % odd while charging</td><td>–</td><td>Normal on clones: they can't measure while USB is connected.</td></tr>
-      <tr><td>Short battery life</td><td>Clone batch? OLED on all the time?</td><td>Some clone batches leak current in sleep. Nothing to fix in firmware; consider a larger cell (within the pocket limits in Chapter 5).</td></tr>
+      <tr><td>Short battery life</td><td>Lights on? Did the <a href="#vcc-check">VCC check</a> pass? Clone batch?</td><td>The LEDs are by far the biggest drain (<a href="#runtime">9.7</a>): lower the brightness, use ADJ + F (VCC off) on battery, and slide the switch OFF after use. Some clone batches also leak current in sleep. A larger cell needs the pending case revision.</td></tr>
+      <tr><td>No LEDs light</td><td>RGB firmware flashed? ADJ + H pressed? VCC off saved from earlier?</td><td>Flash the kit's current files. ADJ + H. ADJ + G, then Reset. Then check the first underglow LED (LED3 left, LED30 right): it feeds all the others.</td></tr>
+      <tr><td>LEDs stop part-way along the chain</td><td>Last lit and first dark LED in chain order (8.5)</td><td>Reflow both LEDs' 8 pads with flux; replace the first dark LED.</td></tr>
+      <tr><td>Only 10 LEDs per half light</td><td><code>chain-length</code> in <code>corne.keymap</code></td><td>It must say 27. Push, reflash both halves.</td></tr>
+      <tr><td>One half has different colours</td><td>Was that half asleep or unlinked when you pressed the RGB keys?</td><td>RGB keys go to both halves only while they're linked. Press the key again with the right OLED showing LINK.</td></tr>
+      <tr><td>OLED blank after VCC on</td><td>–</td><td>Press Reset on that half (ZMK issue #674).</td></tr>
       <tr><td>GitHub build red ✗</td><td>First <code>error:</code> line in <i>West Build</i></td><td>Run <code>scripts/check_keymap.py</code>; fix the typo; push again.</td></tr>
       <tr><td>Battery feels warm</td><td>Unplug the JST at once</td><td>Check for a short between B+ and B− joints, a stub touching the cell, or a crushed cell. Don't reuse a cell that got hot or puffy.</td></tr>
       <tr><td>USB plug won't seat</td><td>Plug body size</td><td>Use a slim-plug USB-C cable.</td></tr>
@@ -1699,6 +1870,8 @@ eclipse_breadboard.uf2</code></pre></div>
     <li>The reset button works through the tower hole on each half.</li>
     <li>Both OLEDs animate, the right way up. After 60 s idle they switch off; a key press wakes them.</li>
     <li>ADJ + Boot opens the NICENANO drive on each half.</li>
+    <li>All 27 LEDs light on each half. ADJ + H turns both halves' lights off and on together. ADJ + J steps through 4 effects.</li>
+    <li>ADJ + F (VCC off) darkens the LEDs and the OLED on both halves. ADJ + G and Reset on each half bring them back.</li>
     <li>Shake each half: nothing rattles.</li>
   </ol>
   <div class="callout done"><span class="lbl">Done when</span>Every box above is ticked. Congratulations: you built a wireless split keyboard.</div>
@@ -1746,24 +1919,24 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
       <tr><td>docs/SPEC.md</td><td>The master spec all the agents worked from.</td></tr>
       <tr><td>docs/handoff/*.md</td><td>Each agent's notes: what was made, the numbers, what's verified and what isn't.</td></tr>
       <tr><td>bom/ORDER-PLAN.md</td><td>Staged order plan, JLCPCB how-to, tools, budget.</td></tr>
-      <tr><td>bom/bom.csv</td><td>32 lines: stage, qty, spec to check, search terms, shop, ₹, O/E.</td></tr>
+      <tr><td>bom/bom.csv</td><td>40 item lines (including the two LED rows and optional accent caps): stage, qty, spec to check, search terms, shop, ₹, O/E.</td></tr>
       <tr><td>bom/sourcing.md</td><td>Listing tables with URLs and stock (2026-12-14), the recommended cart, and an Amazon.in addendum.</td></tr>
       <tr><td>breadboard/PINOUT.md</td><td>nRF52840 pin table, power (B+/RAW/VCC), clone caveats, first-day checks, the battery mod, the OLED header order.</td></tr>
       <tr><td>breadboard/diagrams/</td><td>Diagrams 01–10 as SVG, with PNG renders in <code>png/</code>.</td></tr>
       <tr><td>breadboard/src/</td><td>Python scripts that draw the diagrams (standard library only).</td></tr>
       <tr><td>firmware/arduino/01…05/</td><td>The five Uno sketches, each with a README.</td></tr>
-      <tr><td>firmware/zmk-config/</td><td><b>The repo you push to GitHub.</b> Keymap, settings, the breadboard shield, the OLED status-screen module.</td></tr>
+      <tr><td>firmware/zmk-config/</td><td><b>The repo you push to GitHub.</b> Keymap (with the RGB keys and the 27-LED chain length), settings (including RGB), the breadboard shield, the OLED status-screen module.</td></tr>
       <tr><td>firmware/animations/</td><td>Frame generator, PNG→C converter, the 24+24 frames, preview GIFs.</td></tr>
       <tr><td>firmware/prebuilt/</td><td>Locally built UF2s and <code>SHA256SUMS</code> (not flashed on hardware).</td></tr>
       <tr><td>firmware/tests/, firmware/scripts/</td><td>Host tests for the OLED compositor; the local Docker build script.</td></tr>
-      <tr><td>firmware/vendor/, firmware/.venv/</td><td>Reference clones and a Python environment. Never push these.</td></tr>
+      <tr><td>firmware/vendor/, firmware/.venv/</td><td>Reference clones (ZMK v0.3, ZMK main, two community OLED modules) and a Python environment. <b>Not in the kit's git repo</b> (git-ignored): you only need them to read ZMK's source. Fetch ZMK v0.3 with <code>git clone --depth 1 --branch v0.3 https://github.com/zmkfirmware/zmk firmware/vendor/zmk-v0.3</code> (<code>scripts/check_keymap.py</code> uses it, if present, to check key names). Never push these.</td></tr>
       <tr><td>cad/README.md</td><td>What each case part is, and how to regenerate it.</td></tr>
       <tr><td>cad/out/</td><td><code>PRINT-CARD.md</code>, fit templates <code>fit-L/R.svg</code>, <code>drawings/</code>, and copies of the standard-headers <code>geometry.json</code>, <code>assembly.glb/json</code> and <code>verify-report.json</code>. No print files at the top level.</td></tr>
       <tr><td>cad/out/standard-headers/</td><td><b>Recommended.</b> Every print file (tray, frame, plate, OLED cover, coupon, tent foot as STL + STEP), plate and cover DXFs, previews, drawings, its own print card and verify report (62/62 model checks).</td></tr>
       <tr><td>cad/out/lowprofile/</td><td>The same set for Mill-Max 315 low-profile sockets (tower 23.9 mm).</td></tr>
       <tr><td>cad/run_all.sh</td><td>Rebuilds both variants (or a custom one with <code>ECLIPSE_CTRL_SOCKET_H</code> / <code>ECLIPSE_OLED_H</code>). Needs <code>brew install uv</code>.</td></tr>
       <tr><td>cad/src/</td><td>The Python CAD source. All dimensions live in <code>params.py</code>.</td></tr>
-      <tr><td>cad/vendor/crkbd-v3/</td><td>The Corne source at tag <code>v3-final</code> (KiCad files, build guide).</td></tr>
+      <tr><td>cad/vendor/crkbd-v3/</td><td>The Corne source at tag <code>v3-final</code> (KiCad files, build guide with LED photos). <b>Not in the kit's git repo</b> (git-ignored). <code>sh cad/run_all.sh</code> fetches it on its first run, or get it by hand with <code>git clone --depth 1 --branch v3-final https://github.com/foostan/crkbd cad/vendor/crkbd-v3</code>.</td></tr>
       <tr><td>render/</td><td>Static renders (<code>render/out/</code>) and the interactive 3D demo (<code>render/demo/index.html</code>, one self-contained file that opens from disk; <code>serve.sh</code> is the fallback).</td></tr>
     </tbody></table></div>
 
@@ -1771,10 +1944,12 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
   <dl class="glossary" id="glossaryList">
     <dt id="g-1u">1u, 1.5u</dt><dd>Key size units. 1u is one standard key (about 19 mm pitch). The Corne's inner thumb keys are 1.5u.</dd>
     <dt id="g-bplus">B+ / B− / RAW</dt><dd>The controller's battery pads. B+ is battery positive and B− is battery negative (ground). RAW is the 5 V input pin next to them; on the Corne v3 PCB, RAW isn't connected to anything.</dd>
+    <dt id="g-rgbled">Addressable RGB LED</dt><dd>A red, a green and a blue LED with a tiny control chip in one package (WS2812B, SK6812). The controller sends each one its own colour down a single data wire. ZMK drives them with its "RGB underglow" feature, even when they are per-key.</dd>
     <dt id="g-ble">BLE</dt><dd>Bluetooth Low Energy: the low-power Bluetooth that wireless keyboards use.</dd>
     <dt id="g-boost">BOOST jumper</dt><dd>A solder jumper on some nice!nano clones that raises the charge current. Leave it open (unsoldered) for a small cell.</dd>
     <dt id="g-bootloader">Bootloader / double-tap reset</dt><dd>A tiny program that stays on the controller. Pressing reset twice quickly starts it, and the board appears as a USB drive (NICENANO) you can drag firmware onto.</dd>
     <dt id="g-central">Central</dt><dd>In a ZMK split, the half that connects to the computer and runs the keymap. Here: the left half.</dd>
+    <dt id="g-chain">Chain (LED)</dt><dd>LEDs wired one after another: data goes in at DIN and comes out at DOUT to the next LED. One bad LED or joint darkens all LEDs after it. The Corne v3 has one 27-LED chain per half.</dd>
     <dt id="g-col2row">col2row</dt><dd>ZMK's name for the diode direction used here: current flows from column to row, so the diode stripe faces the row.</dd>
     <dt id="g-continuity">Continuity</dt><dd>A multimeter mode that beeps when two points are electrically connected.</dd>
     <dt id="g-corne">Corne (crkbd)</dt><dd>A popular open-source 42-key split keyboard by foostan. This build uses the Corne Cherry v3.0.1 PCB.</dd>
@@ -1812,6 +1987,7 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
     <dt id="g-poron">PORON</dt><dd>A brand of dense, springy polyurethane foam used for keyboard gaskets and case foam.</dd>
     <dt id="g-pcm">Protection circuit</dt><dd>The small board inside a protected LiPo that cuts power on short circuit, over-charge or over-discharge.</dd>
     <dt id="g-pullup">Pull-up</dt><dd>A weak resistor (often inside the chip) that holds an input HIGH until a button pulls it LOW.</dd>
+    <dt id="g-reverse">Reverse-mount LED</dt><dd>An LED soldered on the back of the PCB with its body sitting in a hole, so its light shines out of the front. The SK6812MINI-E is made for this.</dd>
     <dt id="g-reflow">Reflow</dt><dd>Melting an existing solder joint again (usually with a little fresh flux) so it flows into a clean shape.</dd>
     <dt id="g-repo">Repository (repo)</dt><dd>A folder tracked by git and stored on GitHub. Your <code>zmk-config</code> is one.</dd>
     <dt id="g-scan">Scanning</dt><dd>Checking a matrix one column at a time, very fast, to see which keys are closed.</dd>
@@ -1821,6 +1997,7 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
     <dt id="g-split">Split keyboard</dt><dd>A keyboard in two separate halves, one per hand.</dd>
     <dt id="g-tinning">Tinning</dt><dd>Coating the iron tip, or a pad, with a thin layer of fresh solder. A tinned tip passes heat well.</dd>
     <dt id="g-uf2">UF2</dt><dd>A firmware file format you install by copying it onto the bootloader's USB drive.</dd>
+    <dt id="g-vcc">VCC / EXT_POWER</dt><dd>The controller's switched 3.3 V output pin. On the Corne it powers the OLED and all 27 LEDs. The nRF52840 can cut it with pin P0.13; ZMK calls that "external power" (EXT_POWER). Some clones have no switch.</dd>
     <dt id="g-zmk">ZMK</dt><dd>Open-source keyboard firmware built for wireless and split keyboards. This kit pins version v0.3.</dd>
     <dt id="g-studio">ZMK Studio</dt><dd>A browser app (zmk.studio) that remaps a ZMK keyboard over USB without rebuilding.</dd>
   </dl>
@@ -1832,7 +2009,8 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
   <ul>
     <li><a href="https://github.com/foostan/crkbd/tree/v3-final" target="_blank" rel="noopener">foostan/crkbd at tag v3-final</a> (commit fbb146fe37)</li>
     <li><a href="https://github.com/foostan/crkbd/releases/tag/corne-cherry-v3.0.1" target="_blank" rel="noopener">Release corne-cherry-v3.0.1</a> · <a href="https://github.com/foostan/crkbd/releases/download/corne-cherry-v3.0.1/corne-cherry-gerber.zip">corne-cherry-gerber.zip</a></li>
-    <li><a href="https://github.com/foostan/crkbd/blob/v3-final/corne-cherry/doc/v3/buildguide_en.md" target="_blank" rel="noopener">Corne Cherry v3 build guide</a> (also in <code>cad/vendor/crkbd-v3/</code>)</li>
+    <li><a href="https://github.com/foostan/crkbd/blob/v3-final/corne-cherry/doc/v3/buildguide_en.md" target="_blank" rel="noopener">Corne Cherry v3 build guide</a>, including the "LED (optional)" section with the SK6812MINI-E and WS2812B photos (also in <code>cad/vendor/crkbd-v3/</code> once fetched)</li>
+    <li><a href="https://www.lcsc.com/product-detail/C5149201.html" target="_blank" rel="noopener">LCSC C5149201: SK6812MINI-E</a> (datasheet linked there)</li>
     <li><a href="https://jlcpcb.com" target="_blank" rel="noopener">JLCPCB</a> · <a href="https://cart.jlcpcb.com/quote" target="_blank" rel="noopener">quote page</a> · <a href="https://jlcpcb.com/capabilities/pcb-capabilities" target="_blank" rel="noopener">capabilities</a></li>
     <li><a href="https://jlcpcb.com/help/article/customs,-duties-and-taxes" target="_blank" rel="noopener">JLCPCB: customs, duties and taxes</a> · <a href="https://jlcpcb.com/help/article/do-you-ship-boards-to-my-country" target="_blank" rel="noopener">shipping countries</a></li>
     <li><a href="https://www.kicad.org/download/macos/" target="_blank" rel="noopener">KiCad for macOS</a></li>
@@ -1844,6 +2022,7 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
     <li><a href="https://docs.zephyrproject.org/latest/boards/others/promicro_nrf52840/doc/index.html" target="_blank" rel="noopener">Zephyr: promicro_nrf52840</a></li>
     <li><a href="https://zmk.dev" target="_blank" rel="noopener">ZMK documentation</a> · <a href="https://zmk.dev/blog" target="_blank" rel="noopener">ZMK blog</a> (version pinning, Zephyr 4.1 / board renaming) · <a href="https://github.com/zmkfirmware/zmk" target="_blank" rel="noopener">ZMK source</a></li>
     <li><a href="https://zmk.studio" target="_blank" rel="noopener">ZMK Studio</a></li>
+    <li><a href="https://zmk.dev/docs/features/lighting" target="_blank" rel="noopener">ZMK: lighting</a> · <a href="https://zmk.dev/docs/config/lighting" target="_blank" rel="noopener">lighting config</a> · <a href="https://zmk.dev/docs/keymaps/behaviors/underglow" target="_blank" rel="noopener">&amp;rgb_ug behavior</a> · <a href="https://zmk.dev/docs/keymaps/behaviors/power" target="_blank" rel="noopener">&amp;ext_power behavior</a> · <a href="https://github.com/zmkfirmware/zmk/issues/674" target="_blank" rel="noopener">issue #674 (display blank after power cut)</a></li>
     <li><a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">Arduino IDE</a> · Adafruit SSD1306 + GFX libraries (Library Manager)</li>
   </ul>
   </div>
@@ -1872,12 +2051,14 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
   <h4 style="margin-top:0">Checked on a computer</h4>
   <ul>
     <li><b>Firmware compiles.</b> All four ZMK targets built against ZMK v0.3 in the same Docker image GitHub Actions uses. Two clean builds gave identical SHA-256 hashes.</li>
-    <li><b>Keymap:</b> 42/42/42/42 bindings, every key name exists in ZMK v0.3. The diagram in Chapter 9 is generated from that file.</li>
+    <li><b>Keymap:</b> 42/42/42/42 bindings, every key name exists in ZMK v0.3, every RGB and VCC command is a real one. The diagram in Chapter 9 is generated from that file.</li>
+    <li><b>RGB firmware:</b> both Corne halves rebuilt with RGB on; the build's devicetree has <code>chain-length = 27</code>, and <code>.config</code> shows the WS2812 SPI driver, the 40 % cap and EXT_POWER control off.</li>
+    <li><b>LED facts</b> from the v3-final KiCad file: 21 SK6812MINI-E + 6 WS2812B per half, one chain, underglow first, data from Pro Micro pin 1, power from VCC, no jumpers; chain order traced net by net.</li>
     <li><b>OLED rendering:</b> the C compositor's output is bit-identical to the Python reference, so the GIFs show exactly what the firmware draws.</li>
     <li><b>Arduino sketches:</b> pass a strict C++ syntax and type check against stub headers. Not compiled with avr-gcc.</li>
     <li><b>Corne geometry and nets</b> were read from the real v3-final KiCad file: key positions, diode orientation, OLED header order, RAW unconnected.</li>
     <li><b>Gerber zip</b> downloaded (HTTP 200) and measured: 275.5 × 105.6 mm panel; SHA-256 recorded.</li>
-    <li><b>Case CAD:</b> 53/53 automatic checks pass (watertight, no collisions with placeholder parts, USB path clear, keycaps clear).</li>
+    <li><b>Case CAD:</b> 62/62 automatic checks pass per variant (watertight, no collisions with placeholder parts, USB path clear, keycaps clear).</li>
     <li><b>Wiring diagrams 01–05</b> were checked wire by wire against the sketches and the firmware pin map.</li>
     <li><b>Prices</b> marked O were seen on the listing on 2026-12-14.</li>
   </ul></div>
@@ -1893,6 +2074,8 @@ $KC sch export netlist -o mine.net     path/to/my-corne.kicad_sch</code></pre></
     <li>All Amazon.in prices, and everything marked E or S.</li>
     <li>The OLED pin order on the module you receive.</li>
     <li>The sound-tuning effects in Chapter 10 are expectations, not measurements.</li>
+    <li><b>Everything about the lights on real hardware:</b> LED prices in India, the battery-life table (estimates), whether WS2812B colours look right at 3.3 V, the Reaper housing's light transmission, and whether your clone switches VCC (check it in 9.7).</li>
+    <li>The case was not changed for the lights: no bigger battery pocket yet, and the renders show no LEDs.</li>
   </ul></div></div></div>
   <p class="footer">Project Eclipse 42 · Rev B build guide · prepared 2026-12-14. Corne by foostan (crkbd). ZMK by the ZMK contributors. Prices and stock change: always check before you pay.</p>
 </section>

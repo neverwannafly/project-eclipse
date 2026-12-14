@@ -18,8 +18,8 @@ Pinned version: **ZMK v0.3** (`config/west.yml`) with board **`nice_nano_v2`**
 |---|---|
 | `build.yaml` | list of firmware files to build (left, right, settings_reset, breadboard pad) |
 | `config/west.yml` | which ZMK version to use (v0.3) |
-| `config/corne.keymap` | the 4-layer keymap (base / lower / raise / adjust) |
-| `config/corne.conf` | settings for both halves (OLED, sleep, Bluetooth power, debounce) |
+| `config/corne.keymap` | the 4-layer keymap (base / lower / raise / adjust) + the RGB chain length (27 per half) |
+| `config/corne.conf` | settings for both halves (OLED, RGB lights, sleep, Bluetooth power, debounce) |
 | `config/corne_left.conf`, `corne_right.conf` | per-half options (flip / invert the OLED picture) |
 | `config/eclipse_bb.*` | keymap + settings for the Stage-1 breadboard pad |
 | `boards/shields/eclipse_bb/` | the breadboard pad "shield" (pin map in `eclipse_bb.overlay`) |
@@ -144,15 +144,37 @@ SCRN = ⌘⇧4 (screenshot an area), LOCK = ⌃⌘Q (lock screen).
 
 **ADJ** (LOWER + RAISE)
 ```
- BOOT  BT0  BT1  BT2  BT3  BT4      USB  BLE  OUT  ---  ---  BOOT
- RESET BTCLR ---  ---  ---  ---     ---  ---  ---  ---  ---  RESET
-  ---  BTALL ---  --- --- STUDIO    ---  ---  ---  ---  ---  ---
+ BOOT  BT0  BT1  BT2  BT3    BT4      USB  BLE  OUT  SPD- SPD+ BOOT
+ RESET BTCLR ---  --- VCCOFF VCCON     RGB  EFF+ HUE+ SAT+ BRI+ RESET
+  ---  BTALL ---  ---  ---  STUDIO     ---  EFF- HUE- SAT- BRI-  ---
 ```
 - **BT0–BT4**: Bluetooth profile 1–5 (one per device). **BTCLR**: forget the
   current profile's pairing. **BTALL**: forget all of them.
 - **BOOT** / **RESET** work on the half you press them on (hence one per side).
 - **STUDIO**: unlock [ZMK Studio](https://zmk.studio) to remap keys in the browser
   (left half connected by USB; Chrome/Edge).
+- **RGB** turns the lights on/off. **EFF+/EFF-** cycle effects (solid, breathe,
+  spectrum, swirl), **SPD-/SPD+** set the animation speed, **HUE+/-** the colour,
+  **SAT+/-** how strong the colour is, **BRI+/-** brightness. Both halves change
+  together. Changes are saved about a minute later.
+- **VCC OFF / VCC ON** cut / restore the 3.3 V pin. That pin feeds the LEDs **and**
+  the OLED, so VCC OFF darkens both and stops the LEDs' standby drain (battery
+  saver). After VCC ON, press **RESET** on each half to wake the OLED. The setting
+  is saved, so a dark keyboard after a restart usually means VCC is still OFF.
+
+## RGB lights
+
+- `config/corne.conf`: `CONFIG_ZMK_RGB_UNDERGLOW=y`, brightness capped at 40 %
+  (`BRT_MAX=40`), start at 10 % real (`BRT_START=25` of the cap), sky blue
+  (`HUE_START=200`), solid effect, lights off after 60 s idle (`AUTO_OFF_IDLE`).
+- `CONFIG_ZMK_RGB_UNDERGLOW_EXT_POWER=n` on purpose: with ZMK's default (`y`),
+  turning the lights off also cuts VCC, and the OLED stays blank until a reset
+  (ZMK issue #674). Trade-off: while VCC is on, the 27 LEDs draw standby current
+  even when dark (roughly 0.5–1 mA each, datasheet-class figure, not measured).
+- The chain length is set at the bottom of `config/corne.keymap`
+  (`&led_strip { chain-length = <27>; };`). The data pin (Pro Micro pin 1 / P0.06)
+  comes from ZMK's own `corne` + `nice_nano_v2` overlay.
+- If only the first 10 LEDs light, the chain-length stanza is missing.
 
 ## The OLED animation
 
