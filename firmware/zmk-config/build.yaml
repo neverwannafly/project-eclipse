@@ -1,0 +1,43 @@
+# Which firmware files GitHub Actions builds. Each entry = one .uf2 file.
+#
+# Board name: `nice_nano_v2` is correct for the pinned ZMK v0.3 (config/west.yml).
+# Your "Pro Micro nRF52840 / nice!nano v2 compatible" clone uses this target.
+#
+# ---- If you ever move to ZMK main / v0.4+ (Zephyr 4.1) ---------------------
+# The board was renamed. Replace every `board: nice_nano_v2` with
+#     board: nice_nano//zmk          # (= nice_nano@2.0.0//zmk)
+# AND change `revision: v0.3` in config/west.yml and `@v0.3` in
+# .github/workflows/build.yml to the same new version. The custom OLED module
+# in src/ has LVGL 9 shims but has only been compiled against v0.3.
+# -----------------------------------------------------------------------------
+---
+include:
+  # LEFT half (central). Includes ZMK Studio over USB (https://zmk.studio).
+  - board: nice_nano_v2
+    shield: corne_left
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    artifact-name: eclipse_corne_left
+  # RIGHT half (peripheral).
+  - board: nice_nano_v2
+    shield: corne_right
+    artifact-name: eclipse_corne_right
+  # Flash this to a half to wipe its saved Bluetooth pairings, then flash the
+  # normal firmware again. Use it on BOTH halves when re-pairing.
+  - board: nice_nano_v2
+    shield: settings_reset
+    artifact-name: settings_reset
+  # Stage-1 breadboard test pad (one board, 6 buttons, optional OLED).
+  - board: nice_nano_v2
+    shield: eclipse_bb
+    artifact-name: eclipse_breadboard
+
+  # ZMK main / v0.4 naming (see note above) - keep commented while on v0.3:
+  # - board: nice_nano//zmk
+  #   shield: corne_left
+  #   snippet: studio-rpc-usb-uart
+  #   cmake-args: -DCONFIG_ZMK_STUDIO=y
+  # - board: nice_nano//zmk
+  #   shield: corne_right
+  # - board: nice_nano//zmk
+  #   shield: settings_reset

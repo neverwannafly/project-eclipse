@@ -1,0 +1,39 @@
+/*
+ * Project Eclipse - breadboard test pad keymap (6 keys, 2 layers).
+ *
+ *   key numbers as you look at the breadboard:   [1] [2] [3]     <- row 0 (D4)
+ *                                                [4] [5] [6]     <- row 1 (D5)
+ *                                                 |   |   |
+ *                                               D21 D20 D19  (columns)
+ *
+ * Layer TEST (normal):  1 = a   2 = b   3 = c   4 = Enter   5 = hold for FN   6 = Backspace
+ * Layer FN (hold 5):    1 = Bluetooth profile 1   2 = forget that pairing   3 = USB<->BLE toggle
+ *                       4 = BOOTLOADER (flash)    5 = (held)                6 = restart
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        test_layer {
+            display-name = "TEST";
+            bindings = <
+                &kp A    &kp B  &kp C
+                &kp RET  &mo 1  &kp BSPC
+            >;
+        };
+
+        fn_layer {
+            display-name = "FN";
+            bindings = <
+                &bt BT_SEL 0  &bt BT_CLR  &out OUT_TOG
+                &bootloader   &trans      &sys_reset
+            >;
+        };
+    };
+};

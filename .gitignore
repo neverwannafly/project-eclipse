@@ -1,0 +1,11 @@
+# Python environments and caches (rebuilt by the run scripts)
+.venv/
+__pycache__/
+*.pyc
+
+# Reference clones (re-clone with the commands in the READMEs)
+firmware/vendor/
+cad/vendor/
+
+# macOS
+.DS_Store

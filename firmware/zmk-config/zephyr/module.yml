@@ -1,0 +1,10 @@
+# Makes this zmk-config repo ALSO a Zephyr module, so ZMK picks up:
+#   - the custom animated status screen (CMakeLists.txt + Kconfig + src/)
+#   - the breadboard shield in boards/shields/eclipse_bb
+# ZMK's GitHub workflow detects this file and passes -DZMK_EXTRA_MODULES=<this repo>.
+name: eclipse_oled
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    board_root: .

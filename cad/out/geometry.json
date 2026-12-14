@@ -1,0 +1,1694 @@
+{
+ "source": "crkbd v3 kicad",
+ "source_detail": {
+  "repo": "https://github.com/foostan/crkbd",
+  "tag": "v3-final",
+  "commit": "fbb146fe372ce8b2b1543ced67367bf19e910945",
+  "file": "corne-cherry/pcb/corne-cherry.kicad_pcb",
+  "pcb_rev": "3.0.1 (2020-09-28)",
+  "kicad_origin_offset": [
+   11.1886,
+   19.7683
+  ],
+  "note": "Panel file contains both halves + breakaway frame; left board outline rebuilt from its long Edge.Cuts segments (0.5 mm corner fillets ignored)."
+ },
+ "units": "mm",
+ "axes": "origin = left-half PCB top-left (bbox), x right, y down toward user, angles clockwise-positive; z up, z=0 = underside of tray floor",
+ "pcb_outline_left": [
+  [
+   0.002,
+   7.002
+  ],
+  [
+   38.001,
+   7.0
+  ],
+  [
+   38.001,
+   2.252
+  ],
+  [
+   56.999,
+   2.252
+  ],
+  [
+   57.003,
+   0.0
+  ],
+  [
+   75.001,
+   0.0
+  ],
+  [
+   75.001,
+   2.252
+  ],
+  [
+   94.0,
+   2.252
+  ],
+  [
+   94.0,
+   4.75
+  ],
+  [
+   112.999,
+   4.75
+  ],
+  [
+   113.003,
+   7.002
+  ],
+  [
+   133.751,
+   7.0
+  ],
+  [
+   133.751,
+   67.459
+  ],
+  [
+   119.653,
+   91.904
+  ],
+  [
+   103.978,
+   82.844
+  ],
+  [
+   66.479,
+   77.966
+  ],
+  [
+   55.748,
+   63.252
+  ],
+  [
+   0.0,
+   63.261
+  ]
+ ],
+ "pcb_size_left": [
+  133.75,
+  91.9
+ ],
+ "case_outline_left": [
+  [
+   -7.458,
+   6.267
+  ],
+  [
+   -7.46,
+   63.995
+  ],
+  [
+   -7.174,
+   65.437
+  ],
+  [
+   -6.926,
+   66.13
+  ],
+  [
+   -6.233,
+   67.426
+  ],
+  [
+   -5.795,
+   68.017
+  ],
+  [
+   -4.755,
+   69.056
+  ],
+  [
+   -3.533,
+   69.872
+  ],
+  [
+   -2.868,
+   70.187
+  ],
+  [
+   -1.461,
+   70.613
+  ],
+  [
+   0.075,
+   70.761
+  ],
+  [
+   50.41,
+   70.753
+  ],
+  [
+   50.971,
+   70.805
+  ],
+  [
+   51.513,
+   70.962
+  ],
+  [
+   52.015,
+   71.218
+  ],
+  [
+   52.658,
+   71.765
+  ],
+  [
+   60.901,
+   82.974
+  ],
+  [
+   62.024,
+   83.995
+  ],
+  [
+   63.33,
+   84.769
+  ],
+  [
+   64.765,
+   85.264
+  ],
+  [
+   65.587,
+   85.413
+  ],
+  [
+   101.22,
+   90.064
+  ],
+  [
+   102.043,
+   90.388
+  ],
+  [
+   116.557,
+   98.731
+  ],
+  [
+   117.949,
+   99.204
+  ],
+  [
+   119.407,
+   99.396
+  ],
+  [
+   120.874,
+   99.3
+  ],
+  [
+   121.593,
+   99.145
+  ],
+  [
+   122.969,
+   98.627
+  ],
+  [
+   124.218,
+   97.85
+  ],
+  [
+   124.779,
+   97.374
+  ],
+  [
+   125.748,
+   96.268
+  ],
+  [
+   140.6,
+   70.505
+  ],
+  [
+   141.084,
+   69.016
+  ],
+  [
+   141.251,
+   67.381
+  ],
+  [
+   141.211,
+   6.265
+  ],
+  [
+   140.925,
+   4.824
+  ],
+  [
+   140.677,
+   4.131
+  ],
+  [
+   140.362,
+   3.466
+  ],
+  [
+   139.546,
+   2.244
+  ],
+  [
+   139.052,
+   1.699
+  ],
+  [
+   137.916,
+   0.767
+  ],
+  [
+   136.619,
+   0.074
+  ],
+  [
+   135.213,
+   -0.352
+  ],
+  [
+   133.677,
+   -0.5
+  ],
+  [
+   119.165,
+   -0.515
+  ],
+  [
+   118.246,
+   -0.765
+  ],
+  [
+   116.529,
+   -1.863
+  ],
+  [
+   115.864,
+   -2.177
+  ],
+  [
+   114.459,
+   -2.603
+  ],
+  [
+   113.732,
+   -2.711
+  ],
+  [
+   100.512,
+   -2.763
+  ],
+  [
+   99.97,
+   -2.864
+  ],
+  [
+   99.455,
+   -3.062
+  ],
+  [
+   98.165,
+   -3.981
+  ],
+  [
+   96.869,
+   -4.674
+  ],
+  [
+   95.463,
+   -5.1
+  ],
+  [
+   93.927,
+   -5.248
+  ],
+  [
+   81.212,
+   -5.26
+  ],
+  [
+   80.164,
+   -5.554
+  ],
+  [
+   78.535,
+   -6.611
+  ],
+  [
+   77.87,
+   -6.926
+  ],
+  [
+   76.464,
+   -7.352
+  ],
+  [
+   75.736,
+   -7.46
+  ],
+  [
+   57.076,
+   -7.5
+  ],
+  [
+   55.541,
+   -7.353
+  ],
+  [
+   54.136,
+   -6.927
+  ],
+  [
+   53.472,
+   -6.613
+  ],
+  [
+   51.755,
+   -5.515
+  ],
+  [
+   50.836,
+   -5.265
+  ],
+  [
+   38.075,
+   -5.248
+  ],
+  [
+   37.266,
+   -5.208
+  ],
+  [
+   35.825,
+   -4.922
+  ],
+  [
+   34.467,
+   -4.359
+  ],
+  [
+   33.245,
+   -3.543
+  ],
+  [
+   32.7,
+   -3.049
+  ],
+  [
+   31.424,
+   -1.463
+  ],
+  [
+   30.961,
+   -1.055
+  ],
+  [
+   30.424,
+   -0.751
+  ],
+  [
+   29.53,
+   -0.515
+  ],
+  [
+   0.075,
+   -0.498
+  ],
+  [
+   -1.461,
+   -0.35
+  ],
+  [
+   -2.867,
+   0.076
+  ],
+  [
+   -4.163,
+   0.769
+  ],
+  [
+   -5.299,
+   1.701
+  ],
+  [
+   -5.793,
+   2.246
+  ],
+  [
+   -6.609,
+   3.468
+  ],
+  [
+   -7.172,
+   4.826
+  ]
+ ],
+ "case_size_left": [
+  148.75,
+  106.9,
+  27.9
+ ],
+ "case_bbox_left": [
+  -7.5,
+  -7.5,
+  141.251,
+  99.396
+ ],
+ "plate_outline_left": [
+  [
+   72.002,
+   -4.0
+  ],
+  [
+   60.002,
+   -4.0
+  ],
+  [
+   60.002,
+   -0.5
+  ],
+  [
+   56.503,
+   -0.5
+  ],
+  [
+   56.5,
+   1.752
+  ],
+  [
+   37.501,
+   1.752
+  ],
+  [
+   37.501,
+   6.5
+  ],
+  [
+   25.001,
+   6.501
+  ],
+  [
+   25.001,
+   3.001
+  ],
+  [
+   13.001,
+   3.001
+  ],
+  [
+   13.001,
+   6.501
+  ],
+  [
+   -0.498,
+   6.502
+  ],
+  [
+   -0.499,
+   29.131
+  ],
+  [
+   -3.999,
+   29.131
+  ],
+  [
+   -3.999,
+   41.131
+  ],
+  [
+   -0.499,
+   41.131
+  ],
+  [
+   -0.5,
+   63.761
+  ],
+  [
+   30.237,
+   63.756
+  ],
+  [
+   30.237,
+   67.256
+  ],
+  [
+   42.237,
+   67.254
+  ],
+  [
+   42.237,
+   63.754
+  ],
+  [
+   55.494,
+   63.752
+  ],
+  [
+   66.202,
+   78.434
+  ],
+  [
+   79.214,
+   80.127
+  ],
+  [
+   78.763,
+   83.598
+  ],
+  [
+   90.662,
+   85.146
+  ],
+  [
+   91.114,
+   81.675
+  ],
+  [
+   103.814,
+   83.327
+  ],
+  [
+   107.154,
+   85.258
+  ],
+  [
+   105.403,
+   88.288
+  ],
+  [
+   115.792,
+   94.293
+  ],
+  [
+   117.544,
+   91.262
+  ],
+  [
+   119.836,
+   92.587
+  ],
+  [
+   124.843,
+   83.906
+  ],
+  [
+   127.874,
+   85.655
+  ],
+  [
+   133.87,
+   75.26
+  ],
+  [
+   130.838,
+   73.511
+  ],
+  [
+   134.251,
+   67.593
+  ],
+  [
+   134.251,
+   57.97
+  ],
+  [
+   113.419,
+   57.97
+  ],
+  [
+   113.419,
+   4.25
+  ],
+  [
+   108.549,
+   4.25
+  ],
+  [
+   108.549,
+   0.75
+  ],
+  [
+   96.549,
+   0.75
+  ],
+  [
+   96.549,
+   4.25
+  ],
+  [
+   94.5,
+   4.25
+  ],
+  [
+   94.5,
+   1.752
+  ],
+  [
+   75.501,
+   1.752
+  ],
+  [
+   75.501,
+   -0.5
+  ],
+  [
+   72.002,
+   -0.5
+  ]
+ ],
+ "keys_left": [
+  {
+   "id": "L_R0C0",
+   "row": 0,
+   "col": 0,
+   "x": 8.9189,
+   "y": 16.0117,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "TAB",
+   "kicad_ref": "SW1"
+  },
+  {
+   "id": "L_R0C1",
+   "row": 0,
+   "col": 1,
+   "x": 27.9189,
+   "y": 16.0117,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Q",
+   "kicad_ref": "SW2"
+  },
+  {
+   "id": "L_R0C2",
+   "row": 0,
+   "col": 2,
+   "x": 46.9189,
+   "y": 11.2617,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "W",
+   "kicad_ref": "SW3"
+  },
+  {
+   "id": "L_R0C3",
+   "row": 0,
+   "col": 3,
+   "x": 65.9189,
+   "y": 8.8867,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "E",
+   "kicad_ref": "SW4"
+  },
+  {
+   "id": "L_R0C4",
+   "row": 0,
+   "col": 4,
+   "x": 84.9189,
+   "y": 11.2617,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "R",
+   "kicad_ref": "SW5"
+  },
+  {
+   "id": "L_R0C5",
+   "row": 0,
+   "col": 5,
+   "x": 103.9189,
+   "y": 13.6367,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "T",
+   "kicad_ref": "SW6"
+  },
+  {
+   "id": "L_R1C0",
+   "row": 1,
+   "col": 0,
+   "x": 8.9189,
+   "y": 35.0117,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "CTRL",
+   "kicad_ref": "SW7"
+  },
+  {
+   "id": "L_R1C1",
+   "row": 1,
+   "col": 1,
+   "x": 27.9189,
+   "y": 35.0117,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "A",
+   "kicad_ref": "SW8"
+  },
+  {
+   "id": "L_R1C2",
+   "row": 1,
+   "col": 2,
+   "x": 46.9189,
+   "y": 30.2617,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "S",
+   "kicad_ref": "SW9"
+  },
+  {
+   "id": "L_R1C3",
+   "row": 1,
+   "col": 3,
+   "x": 65.9189,
+   "y": 27.8867,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "D",
+   "kicad_ref": "SW10"
+  },
+  {
+   "id": "L_R1C4",
+   "row": 1,
+   "col": 4,
+   "x": 84.9189,
+   "y": 30.2617,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F",
+   "kicad_ref": "SW11"
+  },
+  {
+   "id": "L_R1C5",
+   "row": 1,
+   "col": 5,
+   "x": 103.9189,
+   "y": 32.6367,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G",
+   "kicad_ref": "SW12"
+  },
+  {
+   "id": "L_R2C0",
+   "row": 2,
+   "col": 0,
+   "x": 8.9189,
+   "y": 54.0117,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "SHIFT",
+   "kicad_ref": "SW13"
+  },
+  {
+   "id": "L_R2C1",
+   "row": 2,
+   "col": 1,
+   "x": 27.9189,
+   "y": 54.0117,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Z",
+   "kicad_ref": "SW14"
+  },
+  {
+   "id": "L_R2C2",
+   "row": 2,
+   "col": 2,
+   "x": 46.9189,
+   "y": 49.2617,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "X",
+   "kicad_ref": "SW15"
+  },
+  {
+   "id": "L_R2C3",
+   "row": 2,
+   "col": 3,
+   "x": 65.9189,
+   "y": 46.8867,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "C",
+   "kicad_ref": "SW16"
+  },
+  {
+   "id": "L_R2C4",
+   "row": 2,
+   "col": 4,
+   "x": 84.9189,
+   "y": 49.2617,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "V",
+   "kicad_ref": "SW17"
+  },
+  {
+   "id": "L_R2C5",
+   "row": 2,
+   "col": 5,
+   "x": 103.9189,
+   "y": 51.6367,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "B",
+   "kicad_ref": "SW18"
+  },
+  {
+   "id": "L_R3C3",
+   "row": 3,
+   "col": 3,
+   "x": 75.4189,
+   "y": 68.8867,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "GUI",
+   "kicad_ref": "SW19"
+  },
+  {
+   "id": "L_R3C4",
+   "row": 3,
+   "col": 4,
+   "x": 96.4189,
+   "y": 71.6367,
+   "rot": 15.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "LOWER",
+   "kicad_ref": "SW20"
+  },
+  {
+   "id": "L_R3C5",
+   "row": 3,
+   "col": 5,
+   "x": 118.6689,
+   "y": 75.3867,
+   "rot": -60.0,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "SPACE",
+   "kicad_ref": "SW21"
+  }
+ ],
+ "keys_right": [
+  {
+   "id": "R_R0C6",
+   "row": 0,
+   "col": 6,
+   "x": 170.4189,
+   "y": 13.6367,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Y",
+   "kicad_ref": "SW27"
+  },
+  {
+   "id": "R_R0C7",
+   "row": 0,
+   "col": 7,
+   "x": 189.4259,
+   "y": 11.2567,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "U",
+   "kicad_ref": "SW26"
+  },
+  {
+   "id": "R_R0C8",
+   "row": 0,
+   "col": 8,
+   "x": 208.4259,
+   "y": 8.8817,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "I",
+   "kicad_ref": "SW25"
+  },
+  {
+   "id": "R_R0C9",
+   "row": 0,
+   "col": 9,
+   "x": 227.4259,
+   "y": 11.2567,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "O",
+   "kicad_ref": "SW24"
+  },
+  {
+   "id": "R_R0C10",
+   "row": 0,
+   "col": 10,
+   "x": 246.4259,
+   "y": 16.0067,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "P",
+   "kicad_ref": "SW23"
+  },
+  {
+   "id": "R_R0C11",
+   "row": 0,
+   "col": 11,
+   "x": 265.4259,
+   "y": 16.0067,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "BSPC",
+   "kicad_ref": "SW22"
+  },
+  {
+   "id": "R_R1C6",
+   "row": 1,
+   "col": 6,
+   "x": 170.4259,
+   "y": 32.6317,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "H",
+   "kicad_ref": "SW33"
+  },
+  {
+   "id": "R_R1C7",
+   "row": 1,
+   "col": 7,
+   "x": 189.4259,
+   "y": 30.2567,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "J",
+   "kicad_ref": "SW32"
+  },
+  {
+   "id": "R_R1C8",
+   "row": 1,
+   "col": 8,
+   "x": 208.4259,
+   "y": 27.8817,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "K",
+   "kicad_ref": "SW31"
+  },
+  {
+   "id": "R_R1C9",
+   "row": 1,
+   "col": 9,
+   "x": 227.4259,
+   "y": 30.2567,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "L",
+   "kicad_ref": "SW30"
+  },
+  {
+   "id": "R_R1C10",
+   "row": 1,
+   "col": 10,
+   "x": 246.4259,
+   "y": 35.0067,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ";",
+   "kicad_ref": "SW29"
+  },
+  {
+   "id": "R_R1C11",
+   "row": 1,
+   "col": 11,
+   "x": 265.4259,
+   "y": 35.0067,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "'",
+   "kicad_ref": "SW28"
+  },
+  {
+   "id": "R_R2C6",
+   "row": 2,
+   "col": 6,
+   "x": 170.4259,
+   "y": 51.6317,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "N",
+   "kicad_ref": "SW39"
+  },
+  {
+   "id": "R_R2C7",
+   "row": 2,
+   "col": 7,
+   "x": 189.4259,
+   "y": 49.2567,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "M",
+   "kicad_ref": "SW38"
+  },
+  {
+   "id": "R_R2C8",
+   "row": 2,
+   "col": 8,
+   "x": 208.4259,
+   "y": 46.8817,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ",",
+   "kicad_ref": "SW37"
+  },
+  {
+   "id": "R_R2C9",
+   "row": 2,
+   "col": 9,
+   "x": 227.4259,
+   "y": 49.2567,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "kicad_ref": "SW36"
+  },
+  {
+   "id": "R_R2C10",
+   "row": 2,
+   "col": 10,
+   "x": 246.4259,
+   "y": 54.0067,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "kicad_ref": "SW35"
+  },
+  {
+   "id": "R_R2C11",
+   "row": 2,
+   "col": 11,
+   "x": 265.4259,
+   "y": 54.0067,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "ESC",
+   "kicad_ref": "SW34"
+  },
+  {
+   "id": "R_R3C6",
+   "row": 3,
+   "col": 6,
+   "x": 155.6759,
+   "y": 75.3817,
+   "rot": 60.0,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "ENTER",
+   "kicad_ref": "SW42"
+  },
+  {
+   "id": "R_R3C7",
+   "row": 3,
+   "col": 7,
+   "x": 177.9259,
+   "y": 71.6317,
+   "rot": -15.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "RAISE",
+   "kicad_ref": "SW41"
+  },
+  {
+   "id": "R_R3C8",
+   "row": 3,
+   "col": 8,
+   "x": 198.9259,
+   "y": 68.8817,
+   "rot": -0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "ALT",
+   "kicad_ref": "SW40"
+  }
+ ],
+ "key_notes": "x,y = switch centre. w = width in units (1u = 19.05 mm) along the key's own x axis BEFORE rotation; the two 1.5u thumbs are 1.5u footprints rotated so they stand ~upright (left rot=-60, right rot=+60). Keycaps 18 x 18 mm (1u), 27.5 x 18 (1.5u, nominal 1.5*19.05-1.075). Labels = stock Corne QWERTY, firmware may differ. keys_right are in the same left-half origin frame (absolute positions of the right PCB if both halves were placed as on the KiCad panel). ZMK col numbering 0..11.",
+ "controller_left": {
+  "x": 123.6239,
+  "y": 24.8767,
+  "rot": 0,
+  "w": 17.8,
+  "h": 33.05,
+  "usb_edge": "top",
+  "usb_x": 123.6239,
+  "usb_y_tip": 7.0517,
+  "footprint_origin": [
+   123.6239,
+   26.6517
+  ],
+  "mount": "top side of PCB, components facing the PCB",
+  "kicad_ref": "U1"
+ },
+ "oled_left": {
+  "x": 123.5699,
+  "y": 29.5597,
+  "w": 12.0,
+  "h": 38.0,
+  "active_w": 5.6,
+  "active_h": 22.4,
+  "rot": 90,
+  "active_center_y": 31.5597,
+  "header_pins": [
+   [
+    119.7599,
+    47.2597
+   ],
+   [
+    122.2999,
+    47.2597
+   ],
+   [
+    124.8399,
+    47.2597
+   ],
+   [
+    127.3799,
+    47.2597
+   ]
+  ],
+  "note": "w/h are along board x/y (module long axis is along y, header at the bottom/user end). Module size 38x12 and active-area offset are typical, not measured."
+ },
+ "reset_left": {
+  "x": 131.2359,
+  "y": 46.7627,
+  "kicad_ref": "RSW1",
+  "note": "6x3.5 mm tact switch on top side; reach it through a 2.2 mm pin hole in the OLED tower"
+ },
+ "trrs_left": {
+  "x": 126.9459,
+  "y": 54.5237,
+  "w": 11.75,
+  "h": 5.8,
+  "kicad_ref": "J1",
+  "used": false,
+  "note": "TRRS jack footprint; not fitted on the wireless build, wall is closed there"
+ },
+ "pcb_mount_holes_left": [
+  [
+   94.3869,
+   21.9972
+  ],
+  [
+   61.5759,
+   61.7522
+  ],
+  [
+   108.1419,
+   69.3667
+  ],
+  [
+   116.6809,
+   54.4857
+  ],
+  [
+   131.1129,
+   63.0067
+  ],
+  [
+   16.3309,
+   34.3712
+  ],
+  [
+   18.4189,
+   25.5117
+  ]
+ ],
+ "pcb_mount_holes_note": "Corne M2 holes (4.3 mm pads). NOT used by this gasket case (the PCB floats on the plate). Case screws go through the tray wall instead (screws_left).",
+ "battery_pocket_left": {
+  "x": 62.0,
+  "y": 36.5,
+  "w": 36.0,
+  "h": 46.0,
+  "depth": 1.4,
+  "floor_z": 1.0,
+  "max_battery_mm": [
+   34.0,
+   44.0,
+   4.5
+  ],
+  "recommended_cell": "4.0 mm thick, 402030 / 403035 / 403040 class (gets 1.5 mm air)",
+  "note": "x,y = centre. Max MEASURED cell thickness 4.5 mm incl. protection board and tape keeps 1.0 mm air: pocket floor z=1.0, hot-swap socket bottoms z=6.5. 5 mm cells (502030/503040) are not recommended. Put one layer of Kapton tape on the cell's top face and over the solder joints above the pocket."
+ },
+ "wire_route_left": {
+  "pcb_hole": [
+   116.681,
+   54.486
+  ],
+  "pcb_hole_d": 4.3,
+  "groove_w": 3.0,
+  "groove_depth": 1.0,
+  "groove_paths": [
+   [
+    [
+     116.68,
+     54.49
+    ],
+    [
+     79.0,
+     50.49
+    ]
+   ],
+   [
+    [
+     116.68,
+     54.49
+    ],
+    [
+     101.98,
+     4.25
+    ]
+   ]
+  ],
+  "note": "B+ (switch COM) and B- leave the controller, drop through this unused Corne M2 hole (open area under the OLED tower) and run in 3 x 1 mm floor grooves to the battery pocket and the power-switch pocket. 26-28 AWG silicone wire; B+ to switch ~6 cm, battery leads ~10 cm."
+ },
+ "power_switch_left": {
+  "x": 101.979,
+  "y": 0.5,
+  "z": 5.15,
+  "wall": "rear (top) wall, above the T key",
+  "type": "mini SPDT slide switch (Robocraze 12 x 4 mm body or SS12D00 8.6 x 3.6), lever pointing out the back",
+  "lever_slot": [
+   7.0,
+   3.0
+  ],
+  "pocket": [
+   13.0,
+   4.6,
+   5.5
+  ]
+ },
+ "usb_slot_left": {
+  "x": 123.624,
+  "y": 3.252,
+  "z_center": 16.77,
+  "w": 14.0,
+  "h": 10.0,
+  "plug_envelope": [
+   12.0,
+   7.0
+  ]
+ },
+ "variant": "standard-headers",
+ "header_stack": {
+  "ctrl_underside_above_pcb_top": 8.5,
+  "oled_underside_above_pcb_top": 11.0,
+  "variants": {
+   "standard-headers": {
+    "ctrl": 8.5,
+    "oled": 11.0
+   },
+   "lowprofile": {
+    "ctrl": 4.0,
+    "oled": 7.0
+   }
+  },
+  "recommended": "standard-headers"
+ },
+ "z_stack": {
+  "floor": 0.0,
+  "floor_top": 2.4,
+  "battery_pocket_floor": 1.0,
+  "socket_bottom": 6.5,
+  "pcb_bottom": 8.3,
+  "pcb_top": 9.9,
+  "plate_bottom": 13.4,
+  "plate_top": 14.9,
+  "tray_top_split": 12.4,
+  "case_top": 17.9,
+  "controller_bottom_EST": 18.4,
+  "controller_top_EST": 20.0,
+  "usb_center_EST": 16.77,
+  "oled_bottom_EST": 20.9,
+  "oled_top_EST": 23.7,
+  "tower_roof_under": 25.2,
+  "oled_cover_bottom": 26.4,
+  "tower_top": 27.9
+ },
+ "right_half": "mirror of left across x = 137.180 (x_right = 274.359 - x_left). Measured from paired footprints (spread 0.043 mm). Non-mirrored parts: none of the mechanical features differ; the controller is mounted the same way on both halves (components facing the PCB) so its USB-C sits at the same height. Do NOT mirror any text/logo; the case carries only an engraved L / R on the underside, generated unmirrored.",
+ "demo_layout": {
+  "mirror_x": 161.251,
+  "note": "for renders: right half = mirror of left across this x (40 mm gap between cases); out/assembly.json uses the same value"
+ },
+ "screws_left": [
+  {
+   "x": -4.25,
+   "y": 53.134
+  },
+  {
+   "x": -4.248,
+   "y": 14.878
+  },
+  {
+   "x": 5.701,
+   "y": 2.752
+  },
+  {
+   "x": 47.5,
+   "y": -1.998
+  },
+  {
+   "x": 84.501,
+   "y": -1.998
+  },
+  {
+   "x": 138.001,
+   "y": 14.255
+  },
+  {
+   "x": 138.001,
+   "y": 40.253
+  },
+  {
+   "x": 125.449,
+   "y": 90.36
+  },
+  {
+   "x": 97.805,
+   "y": 86.327
+  },
+  {
+   "x": 11.15,
+   "y": 67.509
+  }
+ ],
+ "screw_spec": "M2 x 12 socket/pan head (NOT countersunk) from below, into M2 heat-set inserts (OD 3.2-3.6, L 3-4) in the top frame",
+ "gasket_tabs_left": [
+  {
+   "x": -1.999,
+   "y": 35.131,
+   "angle": -90.0,
+   "w": 12.0,
+   "out": 3.5
+  },
+  {
+   "x": 19.001,
+   "y": 5.001,
+   "angle": -0.0,
+   "w": 12.0,
+   "out": 3.5
+  },
+  {
+   "x": 66.002,
+   "y": -2.0,
+   "angle": 0.0,
+   "w": 12.0,
+   "out": 3.5
+  },
+  {
+   "x": 102.549,
+   "y": 2.75,
+   "angle": 0.0,
+   "w": 12.0,
+   "out": 3.5
+  },
+  {
+   "x": 36.237,
+   "y": 65.255,
+   "angle": 179.99,
+   "w": 12.0,
+   "out": 3.5
+  },
+  {
+   "x": 84.97,
+   "y": 82.389,
+   "angle": -172.59,
+   "w": 12.0,
+   "out": 3.5
+  },
+  {
+   "x": 111.598,
+   "y": 89.559,
+   "angle": -149.97,
+   "w": 12.0,
+   "out": 3.5
+  },
+  {
+   "x": 129.14,
+   "y": 79.458,
+   "angle": 119.97,
+   "w": 12.0,
+   "out": 3.5
+  }
+ ],
+ "feet_left": [
+  {
+   "x": 9.0,
+   "y": 12.0,
+   "d": 10.5
+  },
+  {
+   "x": 9.0,
+   "y": 55.0,
+   "d": 10.5
+  },
+  {
+   "x": 126.0,
+   "y": 6.0,
+   "d": 10.5
+  },
+  {
+   "x": 113.0,
+   "y": 86.0,
+   "d": 10.5
+  },
+  {
+   "x": 66.0,
+   "y": 70.0,
+   "d": 10.5
+  }
+ ],
+ "oled_tower_left": {
+  "x_min": 113.919,
+  "y_max": 57.47,
+  "cover_outline": [
+   [
+    131.07,
+    10.06
+   ],
+   [
+    130.88,
+    9.103
+   ],
+   [
+    130.338,
+    8.292
+   ],
+   [
+    129.527,
+    7.75
+   ],
+   [
+    128.57,
+    7.56
+   ],
+   [
+    118.244,
+    7.581
+   ],
+   [
+    117.613,
+    7.75
+   ],
+   [
+    117.048,
+    8.076
+   ],
+   [
+    116.587,
+    8.538
+   ],
+   [
+    116.155,
+    9.413
+   ],
+   [
+    116.07,
+    10.06
+   ],
+   [
+    116.07,
+    47.06
+   ],
+   [
+    116.155,
+    47.707
+   ],
+   [
+    116.587,
+    48.582
+   ],
+   [
+    117.048,
+    49.043
+   ],
+   [
+    117.923,
+    49.475
+   ],
+   [
+    118.57,
+    49.56
+   ],
+   [
+    128.896,
+    49.538
+   ],
+   [
+    129.527,
+    49.369
+   ],
+   [
+    130.338,
+    48.827
+   ],
+   [
+    130.735,
+    48.31
+   ],
+   [
+    130.985,
+    47.707
+   ],
+   [
+    131.07,
+    47.06
+   ]
+  ],
+  "window_outline": [
+   [
+    127.82,
+    20.06
+   ],
+   [
+    127.706,
+    19.486
+   ],
+   [
+    127.381,
+    18.999
+   ],
+   [
+    126.894,
+    18.674
+   ],
+   [
+    126.32,
+    18.56
+   ],
+   [
+    120.624,
+    18.573
+   ],
+   [
+    120.246,
+    18.674
+   ],
+   [
+    119.907,
+    18.87
+   ],
+   [
+    119.63,
+    19.147
+   ],
+   [
+    119.371,
+    19.671
+   ],
+   [
+    119.32,
+    20.06
+   ],
+   [
+    119.32,
+    43.06
+   ],
+   [
+    119.434,
+    43.634
+   ],
+   [
+    119.63,
+    43.973
+   ],
+   [
+    120.07,
+    44.359
+   ],
+   [
+    120.432,
+    44.509
+   ],
+   [
+    126.516,
+    44.547
+   ],
+   [
+    126.894,
+    44.446
+   ],
+   [
+    127.233,
+    44.25
+   ],
+   [
+    127.51,
+    43.973
+   ],
+   [
+    127.769,
+    43.448
+   ],
+   [
+    127.82,
+    43.06
+   ]
+  ]
+ },
+ "verified": "Footprint positions parsed from the KiCad file. All z values are design values; items marked _EST depend on sockets/OLED you buy. Nothing physically test-fitted."
+}

@@ -1,0 +1,43 @@
+# Project Eclipse 42 - animated OLED status screen (ZMK module)
+
+config ECLIPSE_OLED
+    bool "Project Eclipse animated status screen (rocket / planet)"
+    default y
+    depends on ZMK_DISPLAY && ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    select LV_USE_IMG
+    help
+      Plays the rocket animation on the central (left) half and the planet
+      animation on the peripheral (right) half, with a tiny battery / layer HUD.
+      Enable with CONFIG_ZMK_DISPLAY=y and CONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y.
+
+if ECLIPSE_OLED
+
+choice ECLIPSE_OLED_ART
+    prompt "Animation shown on this half"
+    default ECLIPSE_OLED_ART_ROCKET if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    default ECLIPSE_OLED_ART_PLANET
+
+config ECLIPSE_OLED_ART_ROCKET
+    bool "Rocket flying through stars"
+
+config ECLIPSE_OLED_ART_PLANET
+    bool "Ringed planet with orbiting moon"
+
+endchoice
+
+config ECLIPSE_OLED_FPS
+    int "Animation frames per second"
+    range 1 20
+    default 8
+
+config ECLIPSE_OLED_HUD
+    bool "Draw battery % (top) and layer name / link state (bottom)"
+    default y
+
+config ECLIPSE_OLED_FLIP
+    bool "Rotate the picture 180 degrees (use if it is upside down on your half)"
+
+config ECLIPSE_OLED_INVERT
+    bool "Swap lit/dark pixels (use if the picture looks like a photo negative)"
+
+endif

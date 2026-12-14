@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060">
+<title>08 How a diode key matrix works</title>
+<rect width="1600" height="1060" fill="#fbfaf6"/>
+<rect x="0.0" y="0.0" width="1600.0" height="64.0" rx="0" fill="#14213d" stroke="none" stroke-width="1" />
+<text x="28.0" y="41.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#ffffff" >08  How a key matrix with diodes works (schematic)</text>
+<text x="1572.0" y="40.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="end" fill="#c9d3ea" >Project Eclipse 42 · Rev B</text>
+<rect x="30.0" y="90.0" width="470.0" height="300.0" rx="12" fill="#ffffff" stroke="#d5d9e0" stroke-width="1.5" />
+<text x="50.0" y="122.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#1f2328" >A diode is a one-way valve</text>
+<line x1="80.0" y1="190.0" x2="170.0" y2="190.0" stroke="#222" stroke-width="3" stroke-linecap="round" />
+<line x1="210.0" y1="190.0" x2="300.0" y2="190.0" stroke="#222" stroke-width="3" stroke-linecap="round" />
+<path d="M 170.0 170.0 L 170.0 210.0 L 210.0 190.0 Z" fill="#222" stroke="#222" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="210.0" y1="170.0" x2="210.0" y2="210.0" stroke="#222" stroke-width="3.8" stroke-linecap="round" />
+<text x="80.0" y="230.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >anode (+)</text>
+<text x="300.0" y="230.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#1f2328" >cathode (−)</text>
+<line x1="110.0" y1="160.0" x2="270.0" y2="160.0" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" />
+<path d="M 270.0 160.0 L 261.0 164.3 L 261.0 155.7 Z" fill="#2e7d32" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="190.0" y="150.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#2e7d32" >current flows this way</text>
+<line x1="330.0" y1="190.0" x2="470.0" y2="190.0" stroke="#999" stroke-width="3" stroke-linecap="round" />
+<rect x="370.0" y="178.0" width="62.0" height="24.0" rx="10" fill="#e8732c" stroke="#8a3c0c" stroke-width="1.5" />
+<rect x="420.0" y="178.0" width="8.0" height="24.0" rx="0" fill="#111" stroke="none" stroke-width="1" />
+<text x="400.0" y="228.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2328" >1N4148: band = cathode</text>
+<text x="50.0" y="270.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >The line in the symbol = the band on the part</text>
+<text x="50.0" y="288.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >= the bar on the Corne silkscreen (|◁).</text>
+<text x="50.0" y="307.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2328" >Rule for this whole project:</text>
+<text x="50.0" y="326.7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2328" >the band always points to the ROW.</text>
+<text x="590.0" y="130.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#1f2328" >3×3 matrix (Uno lab pins, names as printed by sketches 02/03) — one diode per key</text>
+<line x1="660.0" y1="160.0" x2="660.0" y2="510.0" stroke="#1e88e5" stroke-width="3" stroke-linecap="round" />
+<text x="660.0" y="152.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e88e5" >C1 (D5)</text>
+<line x1="830.0" y1="160.0" x2="830.0" y2="510.0" stroke="#c9a400" stroke-width="3" stroke-linecap="round" />
+<text x="830.0" y="152.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#c9a400" >C2 (D6)</text>
+<line x1="1000.0" y1="160.0" x2="1000.0" y2="510.0" stroke="#00acc1" stroke-width="3" stroke-linecap="round" />
+<text x="1000.0" y="152.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#00acc1" >C3 (D7)</text>
+<line x1="610.0" y1="230.0" x2="1120.0" y2="230.0" stroke="#fb8c00" stroke-width="3" stroke-linecap="round" />
+<text x="604.0" y="235.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#fb8c00" >R1 (D2)</text>
+<text x="1126.0" y="235.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#777" >high-Z</text>
+<circle cx="660.0" cy="190.0" r="4.0" fill="#1e88e5" stroke="none" stroke-width="1" />
+<line x1="660.0" y1="190.0" x2="690.0" y2="190.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="690.0" cy="190.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="722.0" cy="190.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="690.0" y1="190.0" x2="722.0" y2="190.0" stroke="#c62828" stroke-width="3" stroke-linecap="round" />
+<rect x="678.0" y="164.0" width="56.0" height="56.0" rx="6" fill="none" stroke="#ef5350" stroke-width="2.5" stroke-dasharray="5 3"/>
+<text x="706.0" y="214.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R1C1</text>
+<line x1="722.0" y1="190.0" x2="750.0" y2="190.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="750.0" y1="190.0" x2="750.0" y2="202.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="750.0" y1="218.0" x2="750.0" y2="230.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 742.0 202.0 L 758.0 202.0 L 750.0 218.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="742.0" y1="218.0" x2="758.0" y2="218.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="750.0" cy="230.0" r="4.0" fill="#fb8c00" stroke="none" stroke-width="1" />
+<circle cx="830.0" cy="190.0" r="4.0" fill="#c9a400" stroke="none" stroke-width="1" />
+<line x1="830.0" y1="190.0" x2="860.0" y2="190.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="860.0" cy="190.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="892.0" cy="190.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="860.0" y1="190.0" x2="892.0" y2="190.0" stroke="#c62828" stroke-width="3" stroke-linecap="round" />
+<rect x="848.0" y="164.0" width="56.0" height="56.0" rx="6" fill="none" stroke="#ef5350" stroke-width="2.5" stroke-dasharray="5 3"/>
+<text x="876.0" y="214.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R1C2</text>
+<line x1="892.0" y1="190.0" x2="920.0" y2="190.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="920.0" y1="190.0" x2="920.0" y2="202.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="920.0" y1="218.0" x2="920.0" y2="230.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 912.0 202.0 L 928.0 202.0 L 920.0 218.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="912.0" y1="218.0" x2="928.0" y2="218.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="920.0" cy="230.0" r="4.0" fill="#fb8c00" stroke="none" stroke-width="1" />
+<circle cx="1000.0" cy="190.0" r="4.0" fill="#00acc1" stroke="none" stroke-width="1" />
+<line x1="1000.0" y1="190.0" x2="1030.0" y2="190.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="1030.0" cy="190.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="1062.0" cy="190.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="1030.0" y1="190.0" x2="1058.0" y2="176.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<text x="1046.0" y="214.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R1C3</text>
+<line x1="1062.0" y1="190.0" x2="1090.0" y2="190.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="1090.0" y1="190.0" x2="1090.0" y2="202.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="1090.0" y1="218.0" x2="1090.0" y2="230.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 1082.0 202.0 L 1098.0 202.0 L 1090.0 218.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="1082.0" y1="218.0" x2="1098.0" y2="218.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="1090.0" cy="230.0" r="4.0" fill="#fb8c00" stroke="none" stroke-width="1" />
+<line x1="610.0" y1="350.0" x2="1120.0" y2="350.0" stroke="#43a047" stroke-width="3" stroke-linecap="round" />
+<text x="604.0" y="355.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#43a047" >R2 (D3)</text>
+<text x="1126.0" y="355.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#c62828" >LOW (scanning)</text>
+<circle cx="660.0" cy="310.0" r="4.0" fill="#1e88e5" stroke="none" stroke-width="1" />
+<line x1="660.0" y1="310.0" x2="690.0" y2="310.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="690.0" cy="310.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="722.0" cy="310.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="690.0" y1="310.0" x2="722.0" y2="310.0" stroke="#c62828" stroke-width="3" stroke-linecap="round" />
+<rect x="678.0" y="284.0" width="56.0" height="56.0" rx="6" fill="none" stroke="#ef5350" stroke-width="2.5" stroke-dasharray="5 3"/>
+<text x="706.0" y="334.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R2C1</text>
+<line x1="722.0" y1="310.0" x2="750.0" y2="310.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="750.0" y1="310.0" x2="750.0" y2="322.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="750.0" y1="338.0" x2="750.0" y2="350.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 742.0 322.0 L 758.0 322.0 L 750.0 338.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="742.0" y1="338.0" x2="758.0" y2="338.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="750.0" cy="350.0" r="4.0" fill="#43a047" stroke="none" stroke-width="1" />
+<circle cx="830.0" cy="310.0" r="4.0" fill="#c9a400" stroke="none" stroke-width="1" />
+<line x1="830.0" y1="310.0" x2="860.0" y2="310.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="860.0" cy="310.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="892.0" cy="310.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="860.0" y1="310.0" x2="888.0" y2="296.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<text x="876.0" y="334.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R2C2</text>
+<line x1="892.0" y1="310.0" x2="920.0" y2="310.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="920.0" y1="310.0" x2="920.0" y2="322.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="920.0" y1="338.0" x2="920.0" y2="350.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 912.0 322.0 L 928.0 322.0 L 920.0 338.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="912.0" y1="338.0" x2="928.0" y2="338.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="920.0" cy="350.0" r="4.0" fill="#43a047" stroke="none" stroke-width="1" />
+<circle cx="1000.0" cy="310.0" r="4.0" fill="#00acc1" stroke="none" stroke-width="1" />
+<line x1="1000.0" y1="310.0" x2="1030.0" y2="310.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="1030.0" cy="310.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="1062.0" cy="310.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="1030.0" y1="310.0" x2="1058.0" y2="296.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<text x="1046.0" y="334.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R2C3</text>
+<line x1="1062.0" y1="310.0" x2="1090.0" y2="310.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="1090.0" y1="310.0" x2="1090.0" y2="322.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="1090.0" y1="338.0" x2="1090.0" y2="350.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 1082.0 322.0 L 1098.0 322.0 L 1090.0 338.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="1082.0" y1="338.0" x2="1098.0" y2="338.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="1090.0" cy="350.0" r="4.0" fill="#43a047" stroke="none" stroke-width="1" />
+<line x1="610.0" y1="470.0" x2="1120.0" y2="470.0" stroke="#8e24aa" stroke-width="3" stroke-linecap="round" />
+<text x="604.0" y="475.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#8e24aa" >R3 (D4)</text>
+<text x="1126.0" y="475.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#777" >high-Z</text>
+<circle cx="660.0" cy="430.0" r="4.0" fill="#1e88e5" stroke="none" stroke-width="1" />
+<line x1="660.0" y1="430.0" x2="690.0" y2="430.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="690.0" cy="430.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="722.0" cy="430.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="690.0" y1="430.0" x2="718.0" y2="416.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<text x="706.0" y="454.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R3C1</text>
+<line x1="722.0" y1="430.0" x2="750.0" y2="430.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="750.0" y1="430.0" x2="750.0" y2="442.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="750.0" y1="458.0" x2="750.0" y2="470.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 742.0 442.0 L 758.0 442.0 L 750.0 458.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="742.0" y1="458.0" x2="758.0" y2="458.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="750.0" cy="470.0" r="4.0" fill="#8e24aa" stroke="none" stroke-width="1" />
+<circle cx="830.0" cy="430.0" r="4.0" fill="#c9a400" stroke="none" stroke-width="1" />
+<line x1="830.0" y1="430.0" x2="860.0" y2="430.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="860.0" cy="430.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="892.0" cy="430.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="860.0" y1="430.0" x2="888.0" y2="416.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<text x="876.0" y="454.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R3C2</text>
+<line x1="892.0" y1="430.0" x2="920.0" y2="430.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="920.0" y1="430.0" x2="920.0" y2="442.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="920.0" y1="458.0" x2="920.0" y2="470.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 912.0 442.0 L 928.0 442.0 L 920.0 458.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="912.0" y1="458.0" x2="928.0" y2="458.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="920.0" cy="470.0" r="4.0" fill="#8e24aa" stroke="none" stroke-width="1" />
+<circle cx="1000.0" cy="430.0" r="4.0" fill="#00acc1" stroke="none" stroke-width="1" />
+<line x1="1000.0" y1="430.0" x2="1030.0" y2="430.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<circle cx="1030.0" cy="430.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<circle cx="1062.0" cy="430.0" r="3.0" fill="#fff" stroke="#333" stroke-width="1.5" />
+<line x1="1030.0" y1="430.0" x2="1058.0" y2="416.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<text x="1046.0" y="454.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#333" >R3C3</text>
+<line x1="1062.0" y1="430.0" x2="1090.0" y2="430.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="1090.0" y1="430.0" x2="1090.0" y2="442.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<line x1="1090.0" y1="458.0" x2="1090.0" y2="470.0" stroke="#333" stroke-width="2" stroke-linecap="round" />
+<path d="M 1082.0 442.0 L 1098.0 442.0 L 1090.0 458.0 Z" fill="#333" stroke="#333" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="1082.0" y1="458.0" x2="1098.0" y2="458.0" stroke="#333" stroke-width="2.8" stroke-linecap="round" />
+<circle cx="1090.0" cy="470.0" r="4.0" fill="#8e24aa" stroke="none" stroke-width="1" />
+<text x="590.0" y="560.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >Scanning: firmware pulls ONE row LOW (here R2), leaves the others high-Z, and reads the</text>
+<text x="590.0" y="578.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >columns (INPUT_PULLUP). A pressed key in that row connects its column to the LOW row</text>
+<text x="590.0" y="597.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >through the diode → that column reads LOW. Then the next row. ~1000 times a second.</text>
+<rect x="30.0" y="410.0" width="470.0" height="600.0" rx="12" fill="#ffffff" stroke="#d5d9e0" stroke-width="1.5" />
+<text x="50.0" y="442.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#1f2328" >Without diodes: the ghost</text>
+<line x1="160.0" y1="500.0" x2="160.0" y2="800.0" stroke="#1e88e5" stroke-width="3" stroke-linecap="round" />
+<text x="160.0" y="492.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e88e5" >C1</text>
+<line x1="340.0" y1="500.0" x2="340.0" y2="800.0" stroke="#c9a400" stroke-width="3" stroke-linecap="round" />
+<text x="340.0" y="492.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#c9a400" >C2</text>
+<line x1="80.0" y1="560.0" x2="460.0" y2="560.0" stroke="#fb8c00" stroke-width="3" stroke-linecap="round" />
+<text x="74.0" y="565.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="end" fill="#fb8c00" >R1</text>
+<line x1="80.0" y1="720.0" x2="460.0" y2="720.0" stroke="#43a047" stroke-width="3" stroke-linecap="round" />
+<text x="74.0" y="725.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="end" fill="#43a047" >R2</text>
+<rect x="168.0" y="526.0" width="70.0" height="30.0" rx="6" fill="#fff" stroke="#ef5350" stroke-width="2.5" />
+<text x="203.0" y="546.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#ef5350" >R1C1</text>
+<rect x="348.0" y="526.0" width="70.0" height="30.0" rx="6" fill="#fff" stroke="#ef5350" stroke-width="2.5" />
+<text x="383.0" y="546.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#ef5350" >R1C2</text>
+<rect x="168.0" y="686.0" width="70.0" height="30.0" rx="6" fill="#fff" stroke="#ef5350" stroke-width="2.5" />
+<text x="203.0" y="706.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#ef5350" >R2C1</text>
+<rect x="348.0" y="686.0" width="70.0" height="30.0" rx="6" fill="#fff" stroke="#ab47bc" stroke-width="2.5" stroke-dasharray="5 3"/>
+<text x="383.0" y="706.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#ab47bc" >R2C2</text>
+<path d="M 340 650 L 340 560 L 160 560 L 160 720" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 6" opacity="0.8"/>
+<line x1="160.0" y1="620.0" x2="160.0" y2="714.0" stroke="#c62828" stroke-width="4" stroke-linecap="round" />
+<path d="M 160.0 714.0 L 155.7 705.0 L 164.3 705.0 Z" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="50.0" y="840.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >Scanning R2 (LOW). R2C2 is NOT pressed, but C2 still</text>
+<text x="50.0" y="858.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >reads LOW: C2 → R1C2 → R1 → R1C1 → C1 → R2C1 → R2.</text>
+<text x="50.0" y="877.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2328" >With a diode in R1C1 the step R1 → C1 is backwards,</text>
+<text x="50.0" y="896.7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2328" >so the sneak path is blocked = no ghost.</text>
+<text x="50.0" y="915.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >Try it for real: diagram 03.</text>
+<rect x="590.0" y="700.0" width="980.0" height="116.0" rx="8" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5" />
+<text x="602.0" y="726.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#1b5e20" >One orientation rule for every stage</text>
+<text x="602.0" y="745.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >Uno lab: rows D2 D3 D4 driven LOW one at a time, columns D5 D6 D7 INPUT_PULLUP → current flows column → row.</text>
+<text x="602.0" y="765.2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >ZMK &#x27;col2row&#x27; (Corne + nRF52840 macropad): columns are driven HIGH, rows are read with pull-downs → also column → row.</text>
+<text x="602.0" y="784.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >Same direction in both = SAME diode orientation everywhere: anode on the column/switch side, band (cathode) to the row.</text>
+<text x="602.0" y="804.4" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >Corne v3 KiCad check: every diode pad 1 (cathode) is on net row0..row3; the other pad goes to the switch.</text>
+<rect x="590.0" y="860.0" width="980.0" height="96.4" rx="8" fill="#e3f2fd" stroke="#42a5f5" stroke-width="1.5" />
+<text x="602.0" y="886.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0d47a1" >Why bother?</text>
+<text x="602.0" y="905.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >A matrix uses rows + columns pins instead of one pin per key: 3×3 = 9 keys on 6 pins;</text>
+<text x="602.0" y="925.2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >a Corne half = 4 rows × 6 columns = 21 keys on 10 pins (ZMK corne shield: rows 4 5 6 7, cols 21 20 19 18 15 14).</text>
+<text x="602.0" y="944.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1f2328" >ZMK/firmware count from 0 (row 0, col 0); the Uno sketches print from 1 (R1C1). Same key, different label.</text>
+<text x="28.0" y="1044.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#6b7280" >Generated by breadboard/src/make_diagrams.py — sources and caveats in breadboard/PINOUT.md.</text>
+</svg>

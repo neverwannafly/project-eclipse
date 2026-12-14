@@ -1,0 +1,121 @@
+/*
+ * Project Eclipse 42 - Corne (3x6 + 3 thumbs = 42 keys) keymap for ZMK v0.3
+ *
+ * Four layers:
+ *   0 BASE   QWERTY
+ *   1 LOWER  numbers + symbols      (hold the left-middle thumb key)
+ *   2 RAISE  arrows, nav, F-keys,   (hold the right-middle thumb key)
+ *            media
+ *   3 ADJ    Bluetooth / USB / reset (hold LOWER and RAISE together)
+ *
+ * macOS names:  GUI = Command (cmd),  ALT = Option (opt),  CTRL = Control.
+ *
+ * Each layer below is written as 3 rows of 12 keys + 6 thumb keys = 42 bindings.
+ * Run `python3 scripts/check_keymap.py` after editing - it counts them for you.
+ *
+ * Note for split keyboards: &bootloader and &sys_reset act on the HALF THEY ARE
+ * PRESSED ON, so the ADJ layer has one copy on each half.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+
+#define BASE  0
+#define LOWER 1
+#define RAISE 2
+#define ADJ   3
+
+/ {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        adjust_layer {
+            if-layers = <LOWER RAISE>;
+            then-layer = <ADJ>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        base_layer {
+            display-name = "BASE";
+// ,-----------------------------------------.                ,-----------------------------------------.
+// |  TAB |   Q  |   W  |   E  |   R  |   T  |                |   Y  |   U  |   I  |   O  |   P  | BSPC |
+// | CTRL |   A  |   S  |   D  |   F  |   G  |                |   H  |   J  |   K  |   L  |   ;  |   '  |
+// | SHIFT|   Z  |   X  |   C  |   V  |   B  |                |   N  |   M  |   ,  |   .  |   /  |  ESC |
+// `------+------+------+------+------+------|                |------+------+------+------+------+------'
+//                      |  GUI | LOWER| SPACE|                | ENTER| RAISE|  ALT |
+//                      `--------------------'                `--------------------'
+            bindings = <
+    &kp TAB    &kp Q  &kp W  &kp E     &kp R      &kp T          &kp Y    &kp U      &kp I      &kp O    &kp P     &kp BSPC
+    &kp LCTRL  &kp A  &kp S  &kp D     &kp F      &kp G          &kp H    &kp J      &kp K      &kp L    &kp SEMI  &kp SQT
+    &kp LSHFT  &kp Z  &kp X  &kp C     &kp V      &kp B          &kp N    &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp ESC
+                             &kp LGUI  &mo LOWER  &kp SPACE      &kp RET  &mo RAISE  &kp LALT
+            >;
+        };
+
+        lower_layer {
+            display-name = "LOWER";
+// Shifted symbols sit directly under their number. Brackets live on the right
+// bottom row:  N = {   M = }   , = [   . = ]      and  ( ) are on L and ;
+// ,-----------------------------------------.                ,-----------------------------------------.
+// |   `  |   1  |   2  |   3  |   4  |   5  |                |   6  |   7  |   8  |   9  |   0  | BSPC |
+// | CTRL |   !  |   @  |   #  |   $  |   %  |                |   ^  |   &  |   *  |   (  |   )  |   |  |
+// | SHIFT|   ~  |   _  |   +  |   -  |   =  |                |   {  |   }  |   [  |   ]  |   \  |  DEL |
+// `------+------+------+------+------+------|                |------+------+------+------+------+------'
+//                      |  GUI | (held)| SPACE|               | ENTER| RAISE|  ALT |
+//                      `--------------------'                `--------------------'
+            bindings = <
+    &kp GRAVE  &kp N1    &kp N2     &kp N3    &kp N4     &kp N5         &kp N6     &kp N7    &kp N8     &kp N9    &kp N0    &kp BSPC
+    &kp LCTRL  &kp EXCL  &kp AT     &kp HASH  &kp DLLR   &kp PRCNT      &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR  &kp PIPE
+    &kp LSHFT  &kp TILDE &kp UNDER  &kp PLUS  &kp MINUS  &kp EQUAL      &kp LBRC   &kp RBRC  &kp LBKT   &kp RBKT  &kp BSLH  &kp DEL
+                                    &trans    &trans     &trans         &trans     &trans    &trans
+            >;
+        };
+
+        raise_layer {
+            display-name = "RAISE";
+// Arrows on H J K L (vim style). The row below mirrors them: HOME PGDN PGUP END.
+// SCRN = cmd+shift+4 (macOS screenshot of an area), LOCK = ctrl+cmd+Q (lock screen).
+// ,-----------------------------------------.                ,-----------------------------------------.
+// |  TAB |  F1  |  F2  |  F3  |  F4  |  F5  |                | PREV | VOL- | VOL+ | NEXT | PLAY | BSPC |
+// | CTRL |  F6  |  F7  |  F8  |  F9  |  F10 |                | LEFT | DOWN |  UP  | RIGHT| BRI- | BRI+ |
+// | SHIFT|  F11 |  F12 |      | SCRN | LOCK |                | HOME | PGDN | PGUP |  END | MUTE |  ESC |
+// `------+------+------+------+------+------|                |------+------+------+------+------+------'
+//                      |  GUI | LOWER| SPACE|                | ENTER|(held)|  ALT |
+//                      `--------------------'                `--------------------'
+            bindings = <
+    &kp TAB    &kp F1   &kp F2   &kp F3   &kp F4          &kp F5           &kp C_PREV  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT  &kp C_PP      &kp BSPC
+    &kp LCTRL  &kp F6   &kp F7   &kp F8   &kp F9          &kp F10          &kp LEFT    &kp DOWN      &kp UP        &kp RIGHT   &kp C_BRI_DN  &kp C_BRI_UP
+    &kp LSHFT  &kp F11  &kp F12  &none    &kp LG(LS(N4))  &kp LC(LG(Q))    &kp HOME    &kp PG_DN     &kp PG_UP     &kp END     &kp C_MUTE    &kp ESC
+                                 &trans   &trans          &trans           &trans      &trans        &trans
+            >;
+        };
+
+        adjust_layer {
+            display-name = "ADJ";
+// Reached by holding LOWER + RAISE together.
+//  BT0..BT4 pick Bluetooth profile 1..5 (one per computer/phone).
+//  BTCLR forgets the CURRENT profile's pairing; BTALL forgets ALL of them.
+//  USB / BLE force where keystrokes go when both are available; OUT toggles.
+//  BOOT = bootloader (USB drive appears for flashing), RESET = restart.
+//  Both act on the half you press them on - that is why each side has its own.
+//  STUDIO = unlock ZMK Studio (web keymap editor) - left half over USB only.
+// ,-----------------------------------------.                ,-----------------------------------------.
+// | BOOT |  BT0 |  BT1 |  BT2 |  BT3 |  BT4 |                |  USB |  BLE |  OUT |      |      | BOOT |
+// | RESET| BTCLR|      |      |      |      |                |      |      |      |      |      | RESET|
+// |      | BTALL|      |      |      |STUDIO|                |      |      |      |      |      |      |
+// `------+------+------+------+------+------|                |------+------+------+------+------+------'
+//                      |      |(held)|      |                |      |(held)|      |
+//                      `--------------------'                `--------------------'
+            bindings = <
+    &bootloader  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &out OUT_USB  &out OUT_BLE  &out OUT_TOG  &none   &none   &bootloader
+    &sys_reset   &bt BT_CLR    &none         &none         &none         &none             &none         &none         &none         &none   &none   &sys_reset
+    &none        &bt BT_CLR_ALL &none        &none         &none         &studio_unlock    &none         &none         &none         &none   &none   &none
+                                             &trans        &trans        &trans            &trans        &trans        &trans
+            >;
+        };
+    };
+};

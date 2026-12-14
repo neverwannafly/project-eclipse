@@ -1,0 +1,3 @@
+# Project Eclipse - breadboard test pad (one nRF52840 Pro-Micro-style board, 2x3 keys)
+config SHIELD_ECLIPSE_BB
+    def_bool $(shields_list_contains,eclipse_bb)

@@ -1,0 +1,355 @@
+{
+ "checks": [
+  {
+   "name": "watertight tray-L",
+   "pass": true,
+   "detail": "faces=10856 volume=54.53 cm3"
+  },
+  {
+   "name": "watertight tray-R",
+   "pass": true,
+   "detail": "faces=11470 volume=54.52 cm3"
+  },
+  {
+   "name": "watertight frame-L",
+   "pass": true,
+   "detail": "faces=5582 volume=19.68 cm3"
+  },
+  {
+   "name": "watertight frame-R",
+   "pass": true,
+   "detail": "faces=5582 volume=19.68 cm3"
+  },
+  {
+   "name": "watertight plate-L",
+   "pass": true,
+   "detail": "faces=616 volume=6.85 cm3"
+  },
+  {
+   "name": "watertight plate-R",
+   "pass": true,
+   "detail": "faces=616 volume=6.85 cm3"
+  },
+  {
+   "name": "watertight oled-cover-L",
+   "pass": true,
+   "detail": "faces=204 volume=0.94 cm3"
+  },
+  {
+   "name": "watertight oled-cover-R",
+   "pass": true,
+   "detail": "faces=204 volume=0.94 cm3"
+  },
+  {
+   "name": "watertight coupon",
+   "pass": true,
+   "detail": "faces=14692 volume=3.05 cm3"
+  },
+  {
+   "name": "watertight tent-foot",
+   "pass": true,
+   "detail": "faces=5034 volume=1.60 cm3"
+  },
+  {
+   "name": "STEP valid tray-L",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid tray-R",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid frame-L",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid frame-R",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid plate-L",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid plate-R",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid oled-cover-L",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid oled-cover-R",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid coupon",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "STEP valid tent-foot",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "name": "plate-L.dxf cutouts at switch centres",
+   "pass": true,
+   "detail": "21 cutouts, max centre error 0.0000 mm, cutout side 14.000 mm"
+  },
+  {
+   "name": "plate web from cutout to plate edge >= 1.5 mm",
+   "pass": true,
+   "detail": "min web 2.39 mm"
+  },
+  {
+   "name": "no keycap/keycap overlap (18 mm / 27.5 mm caps)",
+   "pass": true,
+   "detail": "overlaps=[]; closest pair ('L_R3C3', 'L_R3C4') gap 0.98 mm"
+  },
+  {
+   "name": "keycaps inside frame opening with clearance >= 0.85 mm",
+   "pass": true,
+   "detail": "area outside 0.000 mm2, min gap to frame/tower 0.89 mm (at L_R0C3); real DSA caps are 18.0-18.2 mm so expect 0.8-0.9 mm"
+  },
+  {
+   "name": "USB-C 12x7 mm overmould path is free (tray+frame)",
+   "pass": true,
+   "detail": "intersection 0.0000 mm3; slot 14.0x10.0 centred z=16.77; margins: 1.00 mm sides, 1.50 mm top/bottom"
+  },
+  {
+   "name": "USB slot tolerance to controller height error",
+   "pass": true,
+   "detail": "plug still clears for dz in [-1.5, 1.5] mm"
+  },
+  {
+   "name": "USB plug overmould vs PCB edge (informational)",
+   "pass": true,
+   "detail": "overmould bottom z=13.27 is below PCB top z=9.9, but the receptacle face (y=7.05) is -0.05 mm from the PCB edge (y=7.00); a fat overmould can touch the PCB edge -> use a slim plug"
+  },
+  {
+   "name": "battery 30x40x4.5 fits pocket and clears hot-swap sockets",
+   "pass": true,
+   "detail": "tray overlap 0.000 mm3, socket overlap 0.000 mm3, air above battery 1.00 mm"
+  },
+  {
+   "name": "battery pocket fully under the PCB",
+   "pass": true,
+   "detail": "pocket (36.0, 46.0) at (62.0, 36.5)"
+  },
+  {
+   "name": "no collision controller vs frame-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision controller vs tray-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision usb-c vs frame-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision usb-c vs tray-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision oled-pcb vs frame-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision oled-glass vs frame-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision header vs frame-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision header vs plate-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision pcb vs tray-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision pcb vs frame-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision switch-housing vs frame-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision keycap vs frame-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision socket vs tray-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision battery vs tray-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision power-switch vs tray-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision controller vs plate-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision keycap vs plate-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "no collision oled-glass vs oled-cover-L",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "pressed keycaps (-4 mm) clear the frame/tower",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "insert holes clear tab pockets and USB slot",
+   "pass": true,
+   "detail": "min centre->tab pocket 4.79, ->USB slot 11.06 mm"
+  },
+  {
+   "name": "plastic around each 3.0 mm insert hole >= 1.2 mm",
+   "pass": true,
+   "detail": "min wall 1.75 mm (outer 3.25, inner 3.25 from centre)"
+  },
+  {
+   "name": "outer skin around screw counterbores >= 0.5 mm (after bottom chamfer)",
+   "pass": true,
+   "detail": "min skin 0.60 mm"
+  },
+  {
+   "name": "feet recesses clear screw counterbores",
+   "pass": true,
+   "detail": "min distance 9.82 mm"
+  },
+  {
+   "name": "M2x12 engages the insert 2.5-4.4 mm and does not bottom out",
+   "pass": true,
+   "detail": "engagement 3.10 mm (insert hole depth 4.5)"
+  },
+  {
+   "name": "OLED glass top -> tower roof clearance >= 1.0 mm",
+   "pass": true,
+   "detail": "OLED underside z=20.9 (11.0 above PCB top), top z=23.7, roof underside z=25.2, air 1.50 mm"
+  },
+  {
+   "name": "controller top (+0.8 mm pin stubs/joints) below OLED module",
+   "pass": true,
+   "detail": "controller top z=20.0, +stubs 20.80, OLED underside 20.9, spare 0.10 mm"
+  },
+  {
+   "name": "OLED module footprint inside the tower void (>= 0.5 mm)",
+   "pass": true,
+   "detail": "margin 3.65 mm"
+  },
+  {
+   "name": "OLED window covers the active area (>= 1.0 mm all round)",
+   "pass": true,
+   "detail": "window centre (123.57, 31.56) vs active centre (123.57, 31.56); margin 1.45 mm"
+  },
+  {
+   "name": "OLED raised by 1.0 mm still clears the frame",
+   "pass": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "name": "4.0 mm cell has >= 1.0 mm air under sockets",
+   "pass": true,
+   "detail": "air 1.50 mm"
+  },
+  {
+   "name": "4.5 mm cell has >= 1.0 mm air under sockets",
+   "pass": true,
+   "detail": "air 1.00 mm"
+  },
+  {
+   "name": "wire pass-through hole opens into the tower void, not under the plate",
+   "pass": true,
+   "detail": "Corne M2 hole at (116.68, 54.49), d 4.3"
+  },
+  {
+   "name": "wire grooves leave >= 1.0 mm floor and miss screw bosses/feet",
+   "pass": true,
+   "detail": "groove 3.0 x 1.0, floor under groove 1.4 mm"
+  }
+ ],
+ "note": "CAD-model checks only; not a physical test fit.",
+ "screw_engagement": {
+  "head_seat_z": 3.5,
+  "split_z": 12.4,
+  "M2x12_tip_z": 15.5,
+  "insert_hole_top_z": 16.9,
+  "engagement_mm_M2x12": 3.1
+ },
+ "case_size_left_mm": [
+  148.75,
+  106.9,
+  27.9
+ ],
+ "z_stack": {
+  "floor": 0.0,
+  "floor_top": 2.4,
+  "batt_pocket_floor": 1.0,
+  "batt_top_max": 5.5,
+  "socket_bottom": 6.5,
+  "pcb_bottom": 8.3,
+  "pcb_top": 9.9,
+  "plate_top": 14.9,
+  "plate_bottom": 13.4,
+  "split": 12.4,
+  "tab_pocket_top": 15.9,
+  "case_top": 17.9,
+  "ctrl_bottom": 18.4,
+  "ctrl_top": 20.0,
+  "usb_bottom": 15.14,
+  "usb_center": 16.77,
+  "oled_bottom": 20.9,
+  "oled_top": 23.7,
+  "tower_roof_under": 25.2,
+  "cover_bottom": 26.4,
+  "tower_top": 27.9
+ },
+ "variant": "standard-headers",
+ "header_stack": {
+  "ctrl": 8.5,
+  "oled": 11.0
+ }
+}

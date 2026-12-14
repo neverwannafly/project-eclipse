@@ -1,0 +1,15 @@
+# Which ZMK to build against. Pinned to the v0.3 release (Zephyr 3.5, LVGL 8),
+# which uses the board name `nice_nano_v2` (see build.yaml).
+# To upgrade later: change BOTH this `revision` and the `@v0.3` in
+# .github/workflows/build.yml, then read the ZMK release notes.
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: v0.3
+      import: app/west.yml
+  self:
+    path: config

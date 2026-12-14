@@ -1,0 +1,93 @@
+/*
+ * Project Eclipse - breadboard test pad: 2 rows x 3 columns of buttons + optional
+ * 0.91" SSD1306 OLED, on ONE nRF52840 "nice!nano v2 compatible" board.
+ *
+ * It deliberately uses the SAME pins as the left half of the Corne, so the
+ * wiring you learn here is exactly what the Corne PCB does for you later.
+ *
+ *   Pro Micro pin   nRF52840   job                     Corne uses it for
+ *   -------------   --------   ---------------------   -----------------
+ *   D4              P0.22      ROW 0 (input)           row 0
+ *   D5              P0.24      ROW 1 (input)           row 1
+ *   D21 / A3        P0.31      COL 0 (output)          left col 0
+ *   D20 / A2        P0.29      COL 1 (output)          left col 1
+ *   D19 / A1        P0.02      COL 2 (output)          left col 2
+ *   D2  (SDA)       P0.17      OLED SDA                OLED SDA
+ *   D3  (SCL)       P0.20      OLED SCL                OLED SCL
+ *   VCC (3.3 V)     -          OLED VCC                OLED VCC
+ *   GND             -          OLED GND                OLED GND
+ *
+ * Diodes: "col2row" = current flows COLUMN -> switch -> diode -> ROW, so the
+ * diode's black stripe (cathode) points at the ROW wire. One diode per key.
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
+
+/ {
+    chosen {
+        zmk,kscan = &bb_kscan;
+        zmk,physical-layout = &bb_layout;
+        zephyr,display = &oled;
+    };
+
+    bb_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        rows = <2>;
+        columns = <3>;
+        map = <
+            RC(0,0) RC(0,1) RC(0,2)
+            RC(1,0) RC(1,1) RC(1,2)
+        >;
+    };
+
+    bb_layout: physical_layout_0 {
+        compatible = "zmk,physical-layout";
+        display-name = "2x3 breadboard";
+        transform = <&bb_transform>;
+        keys  //                     w   h    x    y  rot rx ry
+            = <&key_physical_attrs 100 100    0    0    0  0  0>
+            , <&key_physical_attrs 100 100  100    0    0  0  0>
+            , <&key_physical_attrs 100 100  200    0    0  0  0>
+            , <&key_physical_attrs 100 100    0  100    0  0  0>
+            , <&key_physical_attrs 100 100  100  100    0  0  0>
+            , <&key_physical_attrs 100 100  200  100    0  0  0>
+            ;
+    };
+
+    bb_kscan: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        wakeup-source;
+        diode-direction = "col2row";
+        row-gpios
+            = <&pro_micro 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&pro_micro 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            ;
+        col-gpios
+            = <&pro_micro 21 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 20 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 19 GPIO_ACTIVE_HIGH>
+            ;
+    };
+};
+
+/* Same SSD1306 settings as ZMK's corne.dtsi, so the animation looks identical. */
+&pro_micro_i2c {
+    status = "okay";
+
+    oled: ssd1306@3c {
+        compatible = "solomon,ssd1306fb";
+        reg = <0x3c>;
+        width = <128>;
+        height = <32>;
+        segment-offset = <0>;
+        page-offset = <0>;
+        display-offset = <0>;
+        multiplex-ratio = <31>;
+        segment-remap;
+        com-invdir;
+        com-sequential;
+        inversion-on;
+        prechargep = <0x22>;
+    };
+};

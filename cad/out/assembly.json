@@ -1,0 +1,1802 @@
+{
+ "units": "mm",
+ "axes_cad": "X right, Y away from user, Z up (STL files are in these axes)",
+ "axes_glb": "glTF Y-up: gx = X, gy = Z, gz = -Y (toward the viewer). Already applied inside assembly.glb",
+ "demo_mirror_x": 161.251,
+ "note": "position = translation to apply to the STL (CAD axes) to place it in the demo. Right-half print STLs are mirrored about x=137.180 (KiCad panel spacing) and need the shift; placeholder STLs in out/assembly/ are already placed. Top-level copy: file paths are relative to cad/out/.",
+ "z_stack": {
+  "floor": 0.0,
+  "floor_top": 2.4,
+  "batt_pocket_floor": 1.0,
+  "batt_top_max": 5.5,
+  "socket_bottom": 6.5,
+  "pcb_bottom": 8.3,
+  "pcb_top": 9.9,
+  "plate_top": 14.9,
+  "plate_bottom": 13.4,
+  "split": 12.4,
+  "tab_pocket_top": 15.9,
+  "case_top": 17.9,
+  "ctrl_bottom": 18.4,
+  "ctrl_top": 20.0,
+  "usb_bottom": 15.14,
+  "usb_center": 16.77,
+  "oled_bottom": 20.9,
+  "oled_top": 23.7,
+  "tower_roof_under": 25.2,
+  "cover_bottom": 26.4,
+  "tower_top": 27.9
+ },
+ "parts": [
+  {
+   "name": "tray-L",
+   "file": "standard-headers/tray-L.stl",
+   "kind": "tray",
+   "half": "L",
+   "group": "case",
+   "color": "#141416",
+   "opacity": 1,
+   "material": "PETG matte black (printed)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "frame-L",
+   "file": "standard-headers/frame-L.stl",
+   "kind": "frame",
+   "half": "L",
+   "group": "case",
+   "color": "#1c1c1e",
+   "opacity": 1,
+   "material": "PETG matte black (printed)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "plate-L",
+   "file": "standard-headers/plate-L.stl",
+   "kind": "plate",
+   "half": "L",
+   "group": "case",
+   "color": "#bfc6cc",
+   "opacity": 0.55,
+   "material": "polycarbonate 1.5 mm (laser cut) or printed PETG",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-cover-L",
+   "file": "standard-headers/oled-cover-L.stl",
+   "kind": "oled-cover",
+   "half": "L",
+   "group": "case",
+   "color": "#0c0c11",
+   "opacity": 0.55,
+   "material": "smoked acrylic 1.5 mm",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "tray-R",
+   "file": "standard-headers/tray-R.stl",
+   "kind": "tray",
+   "half": "R",
+   "group": "case",
+   "color": "#141416",
+   "opacity": 1,
+   "material": "PETG matte black (printed)",
+   "position": [
+    48.143,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "frame-R",
+   "file": "standard-headers/frame-R.stl",
+   "kind": "frame",
+   "half": "R",
+   "group": "case",
+   "color": "#1c1c1e",
+   "opacity": 1,
+   "material": "PETG matte black (printed)",
+   "position": [
+    48.143,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "plate-R",
+   "file": "standard-headers/plate-R.stl",
+   "kind": "plate",
+   "half": "R",
+   "group": "case",
+   "color": "#bfc6cc",
+   "opacity": 0.55,
+   "material": "polycarbonate 1.5 mm (laser cut) or printed PETG",
+   "position": [
+    48.143,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-cover-R",
+   "file": "standard-headers/oled-cover-R.stl",
+   "kind": "oled-cover",
+   "half": "R",
+   "group": "case",
+   "color": "#0c0c11",
+   "opacity": 0.55,
+   "material": "smoked acrylic 1.5 mm",
+   "position": [
+    48.143,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "pcb-L",
+   "file": "standard-headers/assembly/pcb-L.stl",
+   "kind": "pcb",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0f0f11",
+   "opacity": 1,
+   "material": "FR4 PCB, black solder mask",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "pcb-R",
+   "file": "standard-headers/assembly/pcb-R.stl",
+   "kind": "pcb",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0f0f11",
+   "opacity": 1,
+   "material": "FR4 PCB, black solder mask",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "socket-L",
+   "file": "standard-headers/assembly/socket-L.stl",
+   "kind": "socket",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#262626",
+   "opacity": 1,
+   "material": "Kailh hot-swap socket",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "socket-R",
+   "file": "standard-headers/assembly/socket-R.stl",
+   "kind": "socket",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#262626",
+   "opacity": 1,
+   "material": "Kailh hot-swap socket",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "switch-housing-L",
+   "file": "standard-headers/assembly/switch-housing-L.stl",
+   "kind": "switch-housing",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#333338",
+   "opacity": 1,
+   "material": "LEOBOG Reaper housing (approx)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "switch-housing-R",
+   "file": "standard-headers/assembly/switch-housing-R.stl",
+   "kind": "switch-housing",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#333338",
+   "opacity": 1,
+   "material": "LEOBOG Reaper housing (approx)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R0C0",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R0C1",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R0C2",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R0C3",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R0C4",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R0C5",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R1C0",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R1C1",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R1C2",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R1C3",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R1C4",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R1C5",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R2C0",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R2C1",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R2C2",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R2C3",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R2C4",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R2C5",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R3C3",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R3C4",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R3C5",
+   "file": "standard-headers/assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R0C11",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R0C10",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R0C9",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R0C8",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R0C7",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R0C6",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R1C11",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R1C10",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R1C9",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R1C8",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R1C7",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R1C6",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R2C11",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R2C10",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R2C9",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R2C8",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R2C7",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R2C6",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R3C8",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R3C7",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-R_R3C6",
+   "file": "standard-headers/assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R0C0",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R0C1",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R0C2",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R0C3",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R0C4",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R0C5",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R1C0",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R1C1",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R1C2",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R1C3",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R1C4",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R1C5",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R2C0",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R2C1",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R2C2",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R2C3",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R2C4",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R2C5",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R3C3",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R3C4",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-L_R3C5",
+   "file": "standard-headers/assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R0C11",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R0C10",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R0C9",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R0C8",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R0C7",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R0C6",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R1C11",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R1C10",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R1C9",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R1C8",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R1C7",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R1C6",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R2C11",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R2C10",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R2C9",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R2C8",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R2C7",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R2C6",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R3C8",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R3C7",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "keycap-R_R3C6",
+   "file": "standard-headers/assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "controller-L",
+   "file": "standard-headers/assembly/controller-L.stl",
+   "kind": "controller",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0c1433",
+   "opacity": 1,
+   "material": "nRF52840 Pro Micro board",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "controller-R",
+   "file": "standard-headers/assembly/controller-R.stl",
+   "kind": "controller",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0c1433",
+   "opacity": 1,
+   "material": "nRF52840 Pro Micro board",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "usb-c-L",
+   "file": "standard-headers/assembly/usb-c-L.stl",
+   "kind": "usb-c",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#bfbfc6",
+   "opacity": 1,
+   "material": "USB-C receptacle",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "usb-c-R",
+   "file": "standard-headers/assembly/usb-c-R.stl",
+   "kind": "usb-c",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#bfbfc6",
+   "opacity": 1,
+   "material": "USB-C receptacle",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "header-L",
+   "file": "standard-headers/assembly/header-L.stl",
+   "kind": "header",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#050505",
+   "opacity": 1,
+   "material": "machine-pin sockets",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "header-R",
+   "file": "standard-headers/assembly/header-R.stl",
+   "kind": "header",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#050505",
+   "opacity": 1,
+   "material": "machine-pin sockets",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-pcb-L",
+   "file": "standard-headers/assembly/oled-pcb-L.stl",
+   "kind": "oled-pcb",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0c2672",
+   "opacity": 1,
+   "material": "OLED module PCB",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-pcb-R",
+   "file": "standard-headers/assembly/oled-pcb-R.stl",
+   "kind": "oled-pcb",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0c2672",
+   "opacity": 1,
+   "material": "OLED module PCB",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-glass-L",
+   "file": "standard-headers/assembly/oled-glass-L.stl",
+   "kind": "oled-glass",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#020202",
+   "opacity": 1,
+   "material": "OLED glass",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-glass-R",
+   "file": "standard-headers/assembly/oled-glass-R.stl",
+   "kind": "oled-glass",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#020202",
+   "opacity": 1,
+   "material": "OLED glass",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-screen-L",
+   "file": "standard-headers/assembly/oled-screen-L.stl",
+   "kind": "oled-screen",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#59d8ff",
+   "opacity": 1,
+   "material": "OLED active area (emissive in demo)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-screen-R",
+   "file": "standard-headers/assembly/oled-screen-R.stl",
+   "kind": "oled-screen",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#59d8ff",
+   "opacity": 1,
+   "material": "OLED active area (emissive in demo)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "battery-L",
+   "file": "standard-headers/assembly/battery-L.stl",
+   "kind": "battery",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#ccccd1",
+   "opacity": 1,
+   "material": "LiPo pouch 403040 placeholder (4 mm)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "battery-R",
+   "file": "standard-headers/assembly/battery-R.stl",
+   "kind": "battery",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#ccccd1",
+   "opacity": 1,
+   "material": "LiPo pouch 403040 placeholder (4 mm)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "power-switch-L",
+   "file": "standard-headers/assembly/power-switch-L.stl",
+   "kind": "power-switch",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#3f3f47",
+   "opacity": 1,
+   "material": "slide switch",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "power-switch-R",
+   "file": "standard-headers/assembly/power-switch-R.stl",
+   "kind": "power-switch",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#3f3f47",
+   "opacity": 1,
+   "material": "slide switch",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "gasket-L",
+   "file": "standard-headers/assembly/gasket-L.stl",
+   "kind": "gasket",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f28c26",
+   "opacity": 1,
+   "material": "PORON / silicone strip",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "gasket-R",
+   "file": "standard-headers/assembly/gasket-R.stl",
+   "kind": "gasket",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f28c26",
+   "opacity": 1,
+   "material": "PORON / silicone strip",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "foot-L",
+   "file": "standard-headers/assembly/foot-L.stl",
+   "kind": "foot",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#262626",
+   "opacity": 1,
+   "material": "rubber foot",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "foot-R",
+   "file": "standard-headers/assembly/foot-R.stl",
+   "kind": "foot",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#262626",
+   "opacity": 1,
+   "material": "rubber foot",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

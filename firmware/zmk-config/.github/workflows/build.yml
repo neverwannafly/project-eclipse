@@ -1,0 +1,9 @@
+# Builds the firmware on GitHub's computers every time you push.
+# Result: Actions tab -> latest run -> "firmware" zip at the bottom.
+# The @v0.3 must match `revision: v0.3` in config/west.yml.
+name: Build ZMK firmware
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
