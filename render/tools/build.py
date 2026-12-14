@@ -19,7 +19,15 @@ VENDOR = {"three": "vendor/three/three.module.min.js",
           "three/addons/RoomEnvironment.js": "vendor/three/addons/RoomEnvironment.js",
           "three/addons/BufferGeometryUtils.js": "vendor/three/addons/BufferGeometryUtils.js"}
 keys = json.loads((assets / "keys.json").read_text())
-assembly = json.loads((assets / "assembly.json").read_text())
+
+
+def slim(m):  # the demo only needs name / kind / half per node (plus the z stack for reference)
+    return {"demo_mirror_x": m["demo_mirror_x"], "z_stack": m.get("z_stack", {}),
+            "parts": [{"name": p["name"], "kind": p["kind"], "half": p["half"]} for p in m["parts"]]}
+
+
+assembly = {"revc": slim(json.loads((assets / "assembly.json").read_text())),
+            "sandwich": slim(json.loads((assets / "sandwich.json").read_text()))}
 
 
 def b64(p, mime):
@@ -29,11 +37,12 @@ def b64(p, mime):
 def page(inline):
     if inline:
         imap = {k: b64(D / v, "text/javascript") for k, v in VENDOR.items()}
-        a = {"glb": b64(assets / "assembly.glb", "model/gltf-binary"),
+        a = {"glb": {"revc": b64(assets / "assembly.glb", "model/gltf-binary"),
+                     "sandwich": b64(assets / "sandwich.glb", "model/gltf-binary")},
              "oled": {k: b64(assets / "oled" / f, "image/png") for k, f in oled_files.items()}}
     else:
         imap = {k: "./" + v for k, v in VENDOR.items()}
-        a = {"glb": "./assets/assembly.glb", "oled": {k: "./assets/oled/" + f for k, f in oled_files.items()}}
+        a = {"glb": {"revc": "./assets/assembly.glb", "sandwich": "./assets/sandwich.glb"}, "oled": {k: "./assets/oled/" + f for k, f in oled_files.items()}}
     a["keys"] = keys
     a["assembly"] = assembly
     html = tpl.replace("/*IMPORTMAP*/", json.dumps({"imports": imap}, indent=1))

@@ -89,3 +89,90 @@ python3 render/tools/build.py                            # after editing demo/sr
   `tools/shoot.sh` now retries up to 3 times if a screenshot looks blank (file smaller than w*h/8 bytes).
 - The server I started on 127.0.0.1:8653 was stopped. The geometry is still the CAD placeholders; the limitations above
   are unchanged.
+
+## Rev C + RGB (2026-12-14)
+
+Inputs (read only): `cad/out/assembly.glb/json` (Rev C, standard headers), `cad/out/sandwich/assembly.glb/json`,
+`cad/out/geometry.json`, `cad/out/sandwich/geometry-sandwich.json`, `docs/handoff/case-revC.md`, `docs/handoff/rgb.md`,
+`firmware/zmk-config/config/corne.conf`, and ZMK v0.3 `app/src/rgb_underglow.c` + `Kconfig.defaults` (vendored copy in
+`firmware/vendor/zmk-v0.3/`). Nothing in `cad/`, `firmware/` or `docs/SPEC.md` was changed.
+
+### What changed
+- **Two builds in one page.** `prep_assets.py` now also copies `cad/out/sandwich/assembly.glb/json` (as
+  `demo/assets/sandwich.glb/json`) and puts the sandwich bottom-plate outline and its mirror x (153.751) into `keys.json`.
+  `build.py` inlines both GLBs and a slimmed manifest (name / kind / half only). `index.html` is about 3.4 MB (was 2.2 MB);
+  `index-modules.html` about 0.1 MB plus `assets/`. Each build sits in its own group, centred on its own `demo_mirror_x`;
+  the sandwich is lifted 1 mm because its feet reach z = -3 (Rev C: -2).
+- **Lights.** 54 LEDs per keyboard, positioned from the GLB nodes `led-key-<keyid>` (top face) and `led-ug-L1..R6`
+  (bottom face). Slot order = data chain per half (LED3, 2, 1, 4, 5, 6, then Space, B, G, T, R, F, V, Lower, GUI, C, D, E,
+  W, S, X, Z, A, Q, Tab, Ctrl, Shift; right half mirrored, C(c) -> C(11-c)). No three.js lights: one shared uniform array
+  read by an emissive shader chunk on caps (lower skirt only), switch housings, plate, Rev C ring and the clear sandwich
+  parts; an additive desk decal for the underglow; one InstancedMesh for the LED bodies; HDR target + 6-level bloom + ACES
+  composite. Details in `render/README.md` ("How the lights are drawn").
+- **Effects follow the ZMK v0.3 source** (50 ms tick): solid; breathe (|step-1200|/12, step += 10*speed, scaled 0..BRT_MAX,
+  4 s at speed 3); spectrum (hue = step, step += speed, 6 s); swirl (hue = 13*i + step, step += 2*speed, 3 s, i = chain
+  index). Reactive is a demo-only extra (key flashes, decays in 0.7 s) and is labelled as such. Brightness is real % (0-40,
+  default 10 = 25 % of the 40 % cap). HSB -> RGB is ZMK's maths, treated as linear LED output.
+- **Materials:** translucent grey PETG ring; clear acrylic bottom (opacity 0.2, glowing cut edges); black FR4 switch plate;
+  brass standoffs; frosted clear PETG battery stops / switch holder; smoked OLED cover. Optional accent caps: grey C0/C11,
+  orange L_R3C4 / R_R3C7 (12 + 2, matching the BOM's "0-14 accent caps").
+- **New views:** exploded offsets per build (Rev C: tub 0, battery 40, ring 76, PCB + LEDs 102 ... caps 306 mm; sandwich:
+  acrylic 0, battery + stops 22, standoffs 44, PCB 72 ... caps 236). X-ray ghosts the case and turns the battery amber.
+  OLED camera presets now follow the screen of the current build.
+- **Tools:** `render_all.sh` (`ONLY=stills|turntable|effects`), new `make_effects_gif.py` (captions per frame), new
+  `is_blank.py` (detects a frame grabbed while the page still showed "loading"). `shoot.sh` now retries with a longer
+  virtual-time budget when a shot is too small or blank.
+- **Guide:** `guide/assets/demo.html` = new `index.html`; new renders copied to `guide/assets/render/`; `guide/index.html`
+  updated only at render references (cover, turntable, demo box, Ch 5 accent caps, Ch 7 sandwich vs Rev C + sandwich
+  exploded, 7.2 exploded, 9.7 RGB still + effects GIF, Ch 10 internals); PDF re-exported.
+
+### Controls (demo side panel + bottom bar)
+Build (Rev C case / Naked sandwich) · Scene (Daylight / Dark desk) · Keycaps (All black / Grey + orange) · Lights: RGB on,
+Underglow (demo only), effect, hue, brightness (max 40 %), speed · Hero / Top / Side / OLED · Exploded · Internals · X-ray ·
+Key labels (+ BASE / LOWER / RAISE / ADJ) · Sound. Click or type to press keys. URL parameters: see `render/README.md`.
+
+### Outputs (`render/out/`, all made by headless Chrome, SwiftShader)
+Every image was looked at after rendering. 1920x1080 unless noted.
+
+| File | What it shows |
+|---|---|
+| `hero.png` | Rev C, daylight, solid sky blue 10 % (faint glow between caps, ring lit) |
+| `hero-dark.png` | Same angle on the dark desk: blue light between caps, ring and desk halo (guide cover) |
+| `hero-rgb.png` | Close 3/4 view, swirl at 20 %: rainbow between black caps, ring and desk green |
+| `top.png`, `top-labels.png` | Top view, daylight; with legends (BASE layer) |
+| `exploded.png` | Rev C stack exploded with callouts; battery under column 4 visible |
+| `internals.png`, `xray.png` | Caps/switches hidden; x-ray ghosted case with amber battery (dark desk) |
+| `oled-closeup*.png` | OLED close-ups (both, left, right) with animations |
+| `accent-keycaps.png` | Grey outer columns + orange thumb accents, dark desk |
+| `sandwich.png` | Naked sandwich, dark desk, underglow through clear acrylic onto the desk |
+| `sandwich-exploded.png` | Sandwich stack exploded with callouts (standoffs, PETG stops, acrylic) |
+| `revc-dark.png` | Rev C at the sandwich camera, for the Ch 7 side-by-side |
+| `turntable.gif` + `turntable/frame_*.png` | 36-frame turntable, 960x540 |
+| `rgb-effects.gif` + `rgb-effects/frame_*.png` | Solid, breathe, spectrum, swirl, reactive with captions, 576x324 |
+
+Sizes: stills 1.35-1.60 MB each, `turntable.gif` 4.1 MB (36 frames), `rgb-effects.gif` 4.0 MB (68 frames),
+`index.html` 3.5 MB, `index-modules.html` 0.1 MB. `guide/Eclipse-42-RevB.pdf` grew to 25 MB / 93 pages (was 12.8 MB /
+77 pages) because of the new full-resolution PNG figures; downscaled copies in `guide/assets/render/` would shrink it.
+
+### Verified
+- `index.html` runs from `file://` in headless Chrome; `?selftest=1` clicks every effect, X-ray, exploded, labels, accent caps,
+  dark scene, both builds and back, and reports `OK build=sandwich leds=54 caps=42 back=revc leds=54 glError=0`.
+- LED positions and chain order come from the GLB / `case-revC.md` / `rgb.md`; battery positions (Rev C under column 4,
+  sandwich under column 2) are the GLB's placeholder cells, unchanged.
+- Effect timing and the "breathe ignores brightness / spectrum and swirl ignore hue" behaviour were read from the vendored
+  ZMK v0.3 `rgb_underglow.c`; BRT 0-40, start 25 % (= 10 % real), hue 200, effect 0 from `corne.conf`; speed 3 from
+  `Kconfig.defaults`.
+
+### Assumed / not verified
+- **The look of the light is an artistic approximation**, not a light simulation: Gaussian falloffs and strengths were tuned
+  by eye so 10 % reads as a soft glow in the dark and is faint in daylight. The real glow depends on the Reaper top housing
+  (listed as PC, clarity unknown), the plate, the ring's PETG and print settings, and the desk.
+- The ring is drawn as a uniform translucent band; real 100 %-infill PETG will show layer lines and brighter spots near the
+  LEDs. The Rev C desk halo (light leaking from the ring) is a guess.
+- LED colours treat ZMK RGB values as linear light (no gamma in ZMK's `hsb_to_rgb`), so hue 200 renders cyan-blue.
+- The underglow on/off switch and "Reactive" are demo-only; the firmware drives all 27 LEDs as one strip and has no
+  reactive effect. Auto-off after 60 s idle is not simulated.
+- Parts are still the CAD placeholders (switches, PCB, controller, battery), and the caps are procedural DSA shapes.
+- Frame rate: I could only measure SwiftShader (CPU) here, not a MacBook GPU. The design keeps the cost low (no extra
+  lights, about 140 meshes per build, only the shown build is drawn, the per-pixel LED loops are 21 or 6 iterations, bloom at half resolution and below), so
+  60 fps on an Apple-silicon MacBook is expected but not measured. The demo shows its fps in the top-left corner.

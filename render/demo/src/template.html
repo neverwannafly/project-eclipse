@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eclipse 42 Rev B - 3D demo</title>
+<title>Eclipse 42 - 3D demo (Rev C + RGB)</title>
 <style>
   :root { --fg:#e9e6e1; --mut:#a29b93; --pane:rgba(18,17,16,.72); --line:rgba(255,255,255,.09); --acc:#8fd6ff; }
   * { box-sizing:border-box; }
@@ -18,7 +18,10 @@
   .callout.l::after { content:""; position:absolute; right:4px; top:50%; width:36px; border-top:1px solid rgba(241,237,232,.55); }
   .callout.l::before { content:""; position:absolute; right:0; top:50%; width:5px; height:5px; margin-top:-2px; border-radius:50%; background:#8fd6ff; }
   .callout.c { transform:translate(-50%,-50%); padding:3px 8px; border-radius:6px; background:rgba(10,10,12,.55); font-size:11.5px; }
+  .callout.hl::before { background:#ffb25a; }
   body.shot .callout { font-size:calc(12.5px * var(--shotscale, 1)); }
+  body.shot .callout.l { padding-right:calc(46px * var(--shotscale, 1)); }
+  body.shot .callout.l::after { width:calc(36px * var(--shotscale, 1)); }
   .brand { position:fixed; left:28px; top:24px; pointer-events:none; }
   .brand h1 { margin:0; font-weight:650; font-size:20px; letter-spacing:.02em; }
   .brand h1 span { color:var(--acc); font-weight:500; }
@@ -30,15 +33,35 @@
   button { appearance:none; border:0; background:transparent; color:var(--fg); padding:8px 12px; border-radius:9px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap; }
   button:hover { background:rgba(255,255,255,.08); }
   button.on { background:rgba(143,214,255,.16); color:#d6f1ff; box-shadow:inset 0 0 0 1px rgba(143,214,255,.35); }
-  #layers { position:fixed; right:24px; top:24px; display:none; }
+  #layers { position:fixed; left:50%; transform:translateX(-50%); bottom:84px; display:none; background:var(--pane); border:1px solid var(--line); }
   #layers.show { display:flex; }
-  .help { position:fixed; right:26px; top:76px; color:var(--mut); font-size:12px; text-align:right; pointer-events:none; }
+  .side { position:fixed; right:20px; top:20px; width:262px; display:flex; flex-direction:column; gap:8px; padding:10px; border-radius:16px;
+    background:var(--pane); border:1px solid var(--line); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); max-height:calc(100vh - 110px); overflow:auto; }
+  .side h2 { margin:2px 4px 0; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); display:flex; justify-content:space-between; align-items:center; }
+  .side .grp button { flex:1; padding:7px 6px; font-size:12.5px; }
+  .side .grp.wrap { flex-wrap:wrap; }
+  .side .grp.wrap button { flex:1 1 30%; }
+  .row { display:flex; align-items:center; gap:8px; padding:2px 4px; font-size:12.5px; }
+  .row label { width:74px; color:var(--mut); }
+  .row output { width:64px; text-align:right; font-variant-numeric:tabular-nums; font-size:12px; }
+  input[type=range] { flex:1; accent-color:#8fd6ff; min-width:0; }
+  #hue { -webkit-appearance:none; appearance:none; height:8px; border-radius:6px;
+    background:linear-gradient(90deg,#f00,#ff0 16.6%,#0f0 33.3%,#0ff 50%,#00f 66.6%,#f0f 83.3%,#f00); }
+  #hue::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid #222; }
+  #swatch { width:12px; height:12px; border-radius:50%; display:inline-block; box-shadow:0 0 8px currentColor; }
+  .note { color:var(--mut); font-size:11px; line-height:1.35; padding:0 4px 2px; }
+  .help { position:fixed; left:28px; bottom:28px; color:var(--mut); font-size:12px; pointer-events:none; max-width:260px; }
   #loading { position:fixed; inset:0; display:grid; place-items:center; color:var(--mut); font-size:13px; letter-spacing:.06em; }
   #fileNote { position:fixed; left:50%; top:40%; transform:translate(-50%,-50%); max-width:520px; padding:18px 22px; border-radius:14px;
     background:var(--pane); border:1px solid var(--line); display:none; }
   #fileNote code { color:var(--acc); }
+  #fps { position:fixed; left:28px; top:84px; color:var(--mut); font-size:11px; font-variant-numeric:tabular-nums; pointer-events:none; }
+  #sideToggle { display:none; }
   body.shot .ui { display:none !important; }
-  @media (max-width:760px) { .help { display:none; } .brand p { display:none; } button { padding:7px 9px; font-size:12px; } }
+  @media (max-width:1100px) { .help { display:none; } }
+  @media (max-width:760px) { .brand p { display:none; } button { padding:7px 9px; font-size:12px; }
+    #sideToggle { display:block; position:fixed; right:12px; top:12px; background:var(--pane); border:1px solid var(--line); }
+    .side { top:56px; right:12px; display:none; } .side.open { display:flex; } }
 </style>
 </head>
 <body>
@@ -46,16 +69,38 @@
 <div id="vignette"></div>
 <div id="callouts"></div>
 <div id="loading">LOADING MODEL</div>
-<div class="brand ui"><h1>Eclipse 42 <span>Rev B</span></h1><p>Wireless Corne split, 42 keys, gasket mount, one OLED per half. Drag to orbit, scroll or pinch to zoom, click a key to press it.</p></div>
+<div class="brand ui"><h1>Eclipse 42 <span id="brandRev">Rev C</span></h1><p id="brandText">Wireless Corne split, 42 keys, 27 RGB LEDs per half, one OLED per half. Drag to orbit, scroll or pinch to zoom, click a key to press it.</p></div>
+<div id="fps" class="ui"></div>
 <div id="layers" class="grp ui">
   <button data-layer="0">BASE</button><button data-layer="1">LOWER</button><button data-layer="2">RAISE</button><button data-layer="3">ADJ</button>
 </div>
+<button id="sideToggle" class="ui">Options</button>
+<div class="side ui" id="side">
+  <h2>Build</h2>
+  <div class="grp"><button data-build="revc">Rev C case</button><button data-build="sandwich">Naked sandwich</button></div>
+  <h2>Scene</h2>
+  <div class="grp"><button data-scene="day">Daylight</button><button data-scene="dark">Dark desk</button></div>
+  <h2>Keycaps</h2>
+  <div class="grp"><button data-caps="black">All black</button><button data-caps="accent">Grey + orange</button></div>
+  <h2>Lights <span id="swatch"></span></h2>
+  <div class="grp"><button id="bRgb">RGB on</button><button id="bUg">Underglow</button></div>
+  <div class="grp wrap">
+    <button data-effect="solid">Solid</button><button data-effect="breathe">Breathe</button><button data-effect="spectrum">Spectrum</button>
+    <button data-effect="swirl">Swirl</button><button data-effect="reactive" title="Demo only: ZMK v0.3 has no reactive effect">Reactive*</button>
+  </div>
+  <div class="row"><label for="hue">Hue</label><input id="hue" type="range" min="0" max="359" step="1"><output id="hueOut"></output></div>
+  <div class="row"><label for="bri">Brightness</label><input id="bri" type="range" min="0" max="40" step="1"><output id="briOut"></output></div>
+  <div class="row"><label for="spd">Speed</label><input id="spd" type="range" min="1" max="5" step="1"><output id="spdOut"></output></div>
+  <div class="note">Firmware defaults: solid, hue 200, 10 % (25 % of the 40 % cap). One chain per half: 6 underglow LEDs, then 21 per-key LEDs.
+    As in ZMK v0.3, breathe ignores the brightness slider (it swings up to the 40 % cap), and spectrum and swirl ignore the hue.
+    The underglow switch and <i>Reactive*</i> are demo only; the firmware drives all 27 LEDs as one strip.</div>
+</div>
 <div class="bar ui">
   <div class="grp"><button data-view="hero">Hero</button><button data-view="top">Top</button><button data-view="side">Side</button><button data-view="oled">OLED</button></div>
-  <div class="grp"><button id="bExplode">Exploded view</button><button id="bInternals">Show internals</button><button id="bLabels">Key labels</button></div>
-  <div class="grp"><button id="bDark">Dark</button><button id="bSound">Sound</button></div>
+  <div class="grp"><button id="bExplode">Exploded</button><button id="bInternals">Internals</button><button id="bXray">X-ray</button><button id="bLabels">Key labels</button></div>
+  <div class="grp"><button id="bSound">Sound</button></div>
 </div>
-<div class="help ui">Type on your own keyboard to press the matching key.<br>Right-drag / two-finger drag to pan.</div>
+<div class="help ui">Type on your own keyboard to press the matching key. Right-drag / two-finger drag to pan.</div>
 <div id="fileNote" class="ui">
   <b>The 3D demo could not start.</b><br><br>
   Your browser blocked JavaScript modules or WebGL for this file. Open a terminal and run

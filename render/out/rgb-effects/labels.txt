@@ -1,0 +1,68 @@
+Solid (default) · hue 200
+Solid (default) · hue 200
+Solid (default) · hue 200
+Solid (default) · hue 200
+Solid (default) · hue 200
+Solid (default) · hue 200
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Breathe · 4 s cycle, up to the 40 % cap
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Spectrum · whole board cycles hue
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Swirl · rainbow along the LED chain
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3
+Reactive · demo only, not in ZMK v0.3

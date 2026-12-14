@@ -1,0 +1,4328 @@
+{
+ "units": "mm",
+ "build": "option A - sandwich (no printed case)",
+ "header_stack": "standard-headers",
+ "axes_cad": "X right, Y away from user, Z up; z = 0 under the bottom plate (feet below)",
+ "axes_glb": "glTF Y-up: gx = X, gy = Z, gz = -Y. Already applied inside the GLB",
+ "demo_mirror_x": 153.751,
+ "z_stack": {
+  "bp_top": 3.0,
+  "plate_bottom": 18.0,
+  "plate_top": 19.5,
+  "pcb_top": 14.5,
+  "pcb_bottom": 12.9,
+  "socket_bottom": 11.1,
+  "led_bottom": 11.3,
+  "cell_bottom": 3.5,
+  "cell_top_nom": 9.5,
+  "cell_top_max": 10.0,
+  "corral_top": 6.0,
+  "ctrl_bottom_standard-headers": 23.0,
+  "oled_top_standard-headers": 28.3,
+  "cover_bottom_standard-headers": 29.5,
+  "cover_top_standard-headers": 31.5,
+  "ctrl_bottom_lowprofile": 18.5,
+  "oled_top_lowprofile": 24.3,
+  "cover_bottom_lowprofile": 26.5,
+  "cover_top_lowprofile": 28.5,
+  "keycap_top": 33.1
+ },
+ "parts": [
+  {
+   "name": "bottom-plate-L",
+   "file": "bottom-plate-L.stl",
+   "kind": "bottom-plate",
+   "half": "L",
+   "group": "sandwich",
+   "color": "#eaf4ff",
+   "opacity": 0.25,
+   "material": "CLEAR acrylic 3 mm (laser cut) - shows the underglow",
+   "position": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "name": "switch-plate-L",
+   "file": "switch-plate-L.stl",
+   "kind": "switch-plate",
+   "half": "L",
+   "group": "sandwich",
+   "color": "#19191c",
+   "opacity": 1,
+   "material": "1.6 mm FR4 (official JLCPCB plate) or 1.5 mm laser-cut plate",
+   "position": [
+    0,
+    0,
+    18.0
+   ]
+  },
+  {
+   "name": "oled-cover-L",
+   "file": "oled-cover-L.stl",
+   "kind": "oled-cover-sw",
+   "half": "L",
+   "group": "sandwich",
+   "color": "#0c0c11",
+   "opacity": 0.55,
+   "material": "smoked (or clear) acrylic 2 mm (laser cut)",
+   "position": [
+    0,
+    0,
+    29.5
+   ]
+  },
+  {
+   "name": "battery-stop-rear-L",
+   "file": "battery-stop-rear-L.stl",
+   "kind": "battery-stop-rear",
+   "half": "L",
+   "group": "sandwich",
+   "color": "#d8e0ea",
+   "opacity": 0.6,
+   "material": "printed PETG, clear/translucent (battery end stop)",
+   "position": [
+    0,
+    0,
+    3.0
+   ]
+  },
+  {
+   "name": "battery-stop-front-L",
+   "file": "battery-stop-front-L.stl",
+   "kind": "battery-stop-front",
+   "half": "L",
+   "group": "sandwich",
+   "color": "#d8e0ea",
+   "opacity": 0.6,
+   "material": "printed PETG, clear/translucent (battery end stop)",
+   "position": [
+    0,
+    0,
+    3.0
+   ]
+  },
+  {
+   "name": "switch-holder-L",
+   "file": "switch-holder-L.stl",
+   "kind": "switch-holder",
+   "half": "L",
+   "group": "sandwich",
+   "color": "#d8e0ea",
+   "opacity": 0.6,
+   "material": "printed PETG, clear/translucent",
+   "position": [
+    0,
+    0,
+    3.0
+   ]
+  },
+  {
+   "name": "bottom-plate-R",
+   "file": "bottom-plate-R.stl",
+   "kind": "bottom-plate",
+   "half": "R",
+   "group": "sandwich",
+   "color": "#eaf4ff",
+   "opacity": 0.25,
+   "material": "CLEAR acrylic 3 mm (laser cut) - shows the underglow",
+   "position": [
+    33.143,
+    0,
+    0.0
+   ]
+  },
+  {
+   "name": "switch-plate-R",
+   "file": "switch-plate-R.stl",
+   "kind": "switch-plate",
+   "half": "R",
+   "group": "sandwich",
+   "color": "#19191c",
+   "opacity": 1,
+   "material": "1.6 mm FR4 (official JLCPCB plate) or 1.5 mm laser-cut plate",
+   "position": [
+    33.143,
+    0,
+    18.0
+   ]
+  },
+  {
+   "name": "oled-cover-R",
+   "file": "oled-cover-R.stl",
+   "kind": "oled-cover-sw",
+   "half": "R",
+   "group": "sandwich",
+   "color": "#0c0c11",
+   "opacity": 0.55,
+   "material": "smoked (or clear) acrylic 2 mm (laser cut)",
+   "position": [
+    33.143,
+    0,
+    29.5
+   ]
+  },
+  {
+   "name": "battery-stop-rear-R",
+   "file": "battery-stop-rear-R.stl",
+   "kind": "battery-stop-rear",
+   "half": "R",
+   "group": "sandwich",
+   "color": "#d8e0ea",
+   "opacity": 0.6,
+   "material": "printed PETG, clear/translucent (battery end stop)",
+   "position": [
+    33.143,
+    0,
+    3.0
+   ]
+  },
+  {
+   "name": "battery-stop-front-R",
+   "file": "battery-stop-front-R.stl",
+   "kind": "battery-stop-front",
+   "half": "R",
+   "group": "sandwich",
+   "color": "#d8e0ea",
+   "opacity": 0.6,
+   "material": "printed PETG, clear/translucent (battery end stop)",
+   "position": [
+    33.143,
+    0,
+    3.0
+   ]
+  },
+  {
+   "name": "switch-holder-R",
+   "file": "switch-holder-R.stl",
+   "kind": "switch-holder",
+   "half": "R",
+   "group": "sandwich",
+   "color": "#d8e0ea",
+   "opacity": 0.6,
+   "material": "printed PETG, clear/translucent",
+   "position": [
+    33.143,
+    0,
+    3.0
+   ]
+  },
+  {
+   "name": "pcb-L",
+   "file": "assembly/pcb-L.stl",
+   "kind": "pcb",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0f0f11",
+   "opacity": 1,
+   "material": "FR4 PCB, black solder mask",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "pcb-R",
+   "file": "assembly/pcb-R.stl",
+   "kind": "pcb",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0f0f11",
+   "opacity": 1,
+   "material": "FR4 PCB, black solder mask",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "socket-L",
+   "file": "assembly/socket-L.stl",
+   "kind": "socket",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#262626",
+   "opacity": 1,
+   "material": "Kailh hot-swap socket",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "socket-R",
+   "file": "assembly/socket-R.stl",
+   "kind": "socket",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#262626",
+   "opacity": 1,
+   "material": "Kailh hot-swap socket",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "switch-housing-L",
+   "file": "assembly/switch-housing-L.stl",
+   "kind": "switch-housing",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#333338",
+   "opacity": 1,
+   "material": "LEOBOG Reaper housing (approx)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "switch-housing-R",
+   "file": "assembly/switch-housing-R.stl",
+   "kind": "switch-housing",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#333338",
+   "opacity": 1,
+   "material": "LEOBOG Reaper housing (approx)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "stem-L_R0C0",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     6.169,
+     -18.762,
+     26.1
+    ],
+    [
+     11.669,
+     -13.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R0C1",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     25.169,
+     -18.762,
+     26.1
+    ],
+    [
+     30.669,
+     -13.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R0C2",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     44.169,
+     -14.012,
+     26.1
+    ],
+    [
+     49.669,
+     -8.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R0C3",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     63.169,
+     -11.637,
+     26.1
+    ],
+    [
+     68.669,
+     -6.137,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R0C4",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     82.169,
+     -14.012,
+     26.1
+    ],
+    [
+     87.669,
+     -8.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R0C5",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     101.169,
+     -16.387,
+     26.1
+    ],
+    [
+     106.669,
+     -10.887,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R1C0",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     6.169,
+     -37.762,
+     26.1
+    ],
+    [
+     11.669,
+     -32.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R1C1",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     25.169,
+     -37.762,
+     26.1
+    ],
+    [
+     30.669,
+     -32.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R1C2",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     44.169,
+     -33.012,
+     26.1
+    ],
+    [
+     49.669,
+     -27.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R1C3",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     63.169,
+     -30.637,
+     26.1
+    ],
+    [
+     68.669,
+     -25.137,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R1C4",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     82.169,
+     -33.012,
+     26.1
+    ],
+    [
+     87.669,
+     -27.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R1C5",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     101.169,
+     -35.387,
+     26.1
+    ],
+    [
+     106.669,
+     -29.887,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R2C0",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     6.169,
+     -56.762,
+     26.1
+    ],
+    [
+     11.669,
+     -51.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R2C1",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     25.169,
+     -56.762,
+     26.1
+    ],
+    [
+     30.669,
+     -51.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R2C2",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     44.169,
+     -52.012,
+     26.1
+    ],
+    [
+     49.669,
+     -46.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R2C3",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     63.169,
+     -49.637,
+     26.1
+    ],
+    [
+     68.669,
+     -44.137,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R2C4",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     82.169,
+     -52.012,
+     26.1
+    ],
+    [
+     87.669,
+     -46.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R2C5",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     101.169,
+     -54.387,
+     26.1
+    ],
+    [
+     106.669,
+     -48.887,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R3C3",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     72.669,
+     -71.637,
+     26.1
+    ],
+    [
+     78.169,
+     -66.137,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R3C4",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     93.051,
+     -75.005,
+     26.1
+    ],
+    [
+     99.787,
+     -68.269,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-L_R3C5",
+   "file": "assembly/switch-stem-L.stl",
+   "kind": "switch-stem",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     114.912,
+     -79.143,
+     26.1
+    ],
+    [
+     122.425,
+     -71.63,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R0C11",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     295.834,
+     -18.762,
+     26.1
+    ],
+    [
+     301.334,
+     -13.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R0C10",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     276.834,
+     -18.762,
+     26.1
+    ],
+    [
+     282.334,
+     -13.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R0C9",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     257.834,
+     -14.012,
+     26.1
+    ],
+    [
+     263.334,
+     -8.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R0C8",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     238.834,
+     -11.637,
+     26.1
+    ],
+    [
+     244.334,
+     -6.137,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R0C7",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     219.834,
+     -14.012,
+     26.1
+    ],
+    [
+     225.334,
+     -8.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R0C6",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     200.834,
+     -16.387,
+     26.1
+    ],
+    [
+     206.334,
+     -10.887,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R1C11",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     295.834,
+     -37.762,
+     26.1
+    ],
+    [
+     301.334,
+     -32.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R1C10",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     276.834,
+     -37.762,
+     26.1
+    ],
+    [
+     282.334,
+     -32.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R1C9",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     257.834,
+     -33.012,
+     26.1
+    ],
+    [
+     263.334,
+     -27.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R1C8",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     238.834,
+     -30.637,
+     26.1
+    ],
+    [
+     244.334,
+     -25.137,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R1C7",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     219.834,
+     -33.012,
+     26.1
+    ],
+    [
+     225.334,
+     -27.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R1C6",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     200.834,
+     -35.387,
+     26.1
+    ],
+    [
+     206.334,
+     -29.887,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R2C11",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     295.834,
+     -56.762,
+     26.1
+    ],
+    [
+     301.334,
+     -51.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R2C10",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     276.834,
+     -56.762,
+     26.1
+    ],
+    [
+     282.334,
+     -51.262,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R2C9",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     257.834,
+     -52.012,
+     26.1
+    ],
+    [
+     263.334,
+     -46.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R2C8",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     238.834,
+     -49.637,
+     26.1
+    ],
+    [
+     244.334,
+     -44.137,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R2C7",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     219.834,
+     -52.012,
+     26.1
+    ],
+    [
+     225.334,
+     -46.512,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R2C6",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     200.834,
+     -54.387,
+     26.1
+    ],
+    [
+     206.334,
+     -48.887,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R3C8",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     229.334,
+     -71.637,
+     26.1
+    ],
+    [
+     234.834,
+     -66.137,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R3C7",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     207.715,
+     -75.005,
+     26.1
+    ],
+    [
+     214.452,
+     -68.269,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "stem-R_R3C6",
+   "file": "assembly/switch-stem-R.stl",
+   "kind": "switch-stem",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#d82626",
+   "opacity": 1,
+   "material": "switch stem",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     185.077,
+     -79.143,
+     26.1
+    ],
+    [
+     192.59,
+     -71.63,
+     29.7
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R0C0",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     -0.081,
+     -25.012,
+     25.5
+    ],
+    [
+     17.919,
+     -7.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R0C1",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     18.919,
+     -25.012,
+     25.5
+    ],
+    [
+     36.919,
+     -7.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R0C2",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     37.919,
+     -20.262,
+     25.5
+    ],
+    [
+     55.919,
+     -2.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R0C3",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     56.919,
+     -17.887,
+     25.5
+    ],
+    [
+     74.919,
+     0.113,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R0C4",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     75.919,
+     -20.262,
+     25.5
+    ],
+    [
+     93.919,
+     -2.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R0C5",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     94.919,
+     -22.637,
+     25.5
+    ],
+    [
+     112.919,
+     -4.637,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R1C0",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     -0.081,
+     -44.012,
+     25.5
+    ],
+    [
+     17.919,
+     -26.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R1C1",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     18.919,
+     -44.012,
+     25.5
+    ],
+    [
+     36.919,
+     -26.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R1C2",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     37.919,
+     -39.262,
+     25.5
+    ],
+    [
+     55.919,
+     -21.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R1C3",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     56.919,
+     -36.887,
+     25.5
+    ],
+    [
+     74.919,
+     -18.887,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R1C4",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     75.919,
+     -39.262,
+     25.5
+    ],
+    [
+     93.919,
+     -21.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R1C5",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     94.919,
+     -41.637,
+     25.5
+    ],
+    [
+     112.919,
+     -23.637,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R2C0",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     -0.081,
+     -63.012,
+     25.5
+    ],
+    [
+     17.919,
+     -45.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R2C1",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     18.919,
+     -63.012,
+     25.5
+    ],
+    [
+     36.919,
+     -45.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R2C2",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     37.919,
+     -58.262,
+     25.5
+    ],
+    [
+     55.919,
+     -40.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R2C3",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     56.919,
+     -55.887,
+     25.5
+    ],
+    [
+     74.919,
+     -37.887,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R2C4",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     75.919,
+     -58.262,
+     25.5
+    ],
+    [
+     93.919,
+     -40.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R2C5",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     94.919,
+     -60.637,
+     25.5
+    ],
+    [
+     112.919,
+     -42.637,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R3C3",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     66.419,
+     -77.887,
+     25.5
+    ],
+    [
+     84.419,
+     -59.887,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R3C4",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     85.531,
+     -82.524,
+     25.5
+    ],
+    [
+     107.306,
+     -60.749,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-L_R3C5",
+   "file": "assembly/keycap-L.stl",
+   "kind": "keycap",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     104.213,
+     -91.585,
+     25.5
+    ],
+    [
+     133.124,
+     -59.188,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R0C11",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     289.584,
+     -25.012,
+     25.5
+    ],
+    [
+     307.584,
+     -7.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R0C10",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     270.584,
+     -25.012,
+     25.5
+    ],
+    [
+     288.584,
+     -7.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R0C9",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     251.584,
+     -20.262,
+     25.5
+    ],
+    [
+     269.584,
+     -2.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R0C8",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     232.584,
+     -17.887,
+     25.5
+    ],
+    [
+     250.584,
+     0.113,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R0C7",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     213.584,
+     -20.262,
+     25.5
+    ],
+    [
+     231.584,
+     -2.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R0C6",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     194.584,
+     -22.637,
+     25.5
+    ],
+    [
+     212.584,
+     -4.637,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R1C11",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     289.584,
+     -44.012,
+     25.5
+    ],
+    [
+     307.584,
+     -26.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R1C10",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     270.584,
+     -44.012,
+     25.5
+    ],
+    [
+     288.584,
+     -26.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R1C9",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     251.584,
+     -39.262,
+     25.5
+    ],
+    [
+     269.584,
+     -21.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R1C8",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     232.584,
+     -36.887,
+     25.5
+    ],
+    [
+     250.584,
+     -18.887,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R1C7",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     213.584,
+     -39.262,
+     25.5
+    ],
+    [
+     231.584,
+     -21.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R1C6",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     194.584,
+     -41.637,
+     25.5
+    ],
+    [
+     212.584,
+     -23.637,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R2C11",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     289.584,
+     -63.012,
+     25.5
+    ],
+    [
+     307.584,
+     -45.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R2C10",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     270.584,
+     -63.012,
+     25.5
+    ],
+    [
+     288.584,
+     -45.012,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R2C9",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     251.584,
+     -58.262,
+     25.5
+    ],
+    [
+     269.584,
+     -40.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R2C8",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     232.584,
+     -55.887,
+     25.5
+    ],
+    [
+     250.584,
+     -37.887,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R2C7",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     213.584,
+     -58.262,
+     25.5
+    ],
+    [
+     231.584,
+     -40.262,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R2C6",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     194.584,
+     -60.637,
+     25.5
+    ],
+    [
+     212.584,
+     -42.637,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R3C8",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     223.084,
+     -77.887,
+     25.5
+    ],
+    [
+     241.084,
+     -59.887,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R3C7",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     200.196,
+     -82.524,
+     25.5
+    ],
+    [
+     221.971,
+     -60.749,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "keycap-R_R3C6",
+   "file": "assembly/keycap-R.stl",
+   "kind": "keycap",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0a0a0b",
+   "opacity": 1,
+   "material": "black PBT DSA blank",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     174.378,
+     -91.585,
+     25.5
+    ],
+    [
+     203.289,
+     -59.188,
+     33.1
+    ]
+   ]
+  },
+  {
+   "name": "controller-L",
+   "file": "assembly/controller-L.stl",
+   "kind": "controller",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0c1433",
+   "opacity": 1,
+   "material": "nRF52840 Pro Micro board",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "controller-R",
+   "file": "assembly/controller-R.stl",
+   "kind": "controller",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0c1433",
+   "opacity": 1,
+   "material": "nRF52840 Pro Micro board",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "usb-c-L",
+   "file": "assembly/usb-c-L.stl",
+   "kind": "usb-c",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#bfbfc6",
+   "opacity": 1,
+   "material": "USB-C receptacle",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "usb-c-R",
+   "file": "assembly/usb-c-R.stl",
+   "kind": "usb-c",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#bfbfc6",
+   "opacity": 1,
+   "material": "USB-C receptacle",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "header-L",
+   "file": "assembly/header-L.stl",
+   "kind": "header",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#050505",
+   "opacity": 1,
+   "material": "machine-pin sockets",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "header-R",
+   "file": "assembly/header-R.stl",
+   "kind": "header",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#050505",
+   "opacity": 1,
+   "material": "machine-pin sockets",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-pcb-L",
+   "file": "assembly/oled-pcb-L.stl",
+   "kind": "oled-pcb",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#0c2672",
+   "opacity": 1,
+   "material": "OLED module PCB",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-pcb-R",
+   "file": "assembly/oled-pcb-R.stl",
+   "kind": "oled-pcb",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#0c2672",
+   "opacity": 1,
+   "material": "OLED module PCB",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-glass-L",
+   "file": "assembly/oled-glass-L.stl",
+   "kind": "oled-glass",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#020202",
+   "opacity": 1,
+   "material": "OLED glass",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-glass-R",
+   "file": "assembly/oled-glass-R.stl",
+   "kind": "oled-glass",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#020202",
+   "opacity": 1,
+   "material": "OLED glass",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-screen-L",
+   "file": "assembly/oled-screen-L.stl",
+   "kind": "oled-screen",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#59d8ff",
+   "opacity": 1,
+   "material": "OLED active area (emissive in demo)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "oled-screen-R",
+   "file": "assembly/oled-screen-R.stl",
+   "kind": "oled-screen",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#59d8ff",
+   "opacity": 1,
+   "material": "OLED active area (emissive in demo)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "led-ug-L1",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     25.419,
+     -28.012,
+     11.3
+    ],
+    [
+     30.419,
+     -23.012,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L2",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     63.419,
+     -20.887,
+     11.3
+    ],
+    [
+     68.419,
+     -15.887,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L3",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     101.419,
+     -25.637,
+     11.3
+    ],
+    [
+     106.419,
+     -20.637,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L4",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     25.419,
+     -47.012,
+     11.3
+    ],
+    [
+     30.419,
+     -42.012,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L5",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     63.419,
+     -58.887,
+     11.3
+    ],
+    [
+     68.419,
+     -53.887,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-L6",
+   "file": "assembly/led-underglow-L.stl",
+   "kind": "led-underglow",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     101.419,
+     -63.637,
+     11.3
+    ],
+    [
+     106.419,
+     -58.637,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R1",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     277.084,
+     -28.012,
+     11.3
+    ],
+    [
+     282.084,
+     -23.012,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R2",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     239.084,
+     -20.887,
+     11.3
+    ],
+    [
+     244.084,
+     -15.887,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R3",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     201.084,
+     -25.637,
+     11.3
+    ],
+    [
+     206.084,
+     -20.637,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R4",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     277.084,
+     -47.012,
+     11.3
+    ],
+    [
+     282.084,
+     -42.012,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R5",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     239.084,
+     -58.887,
+     11.3
+    ],
+    [
+     244.084,
+     -53.887,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-ug-R6",
+   "file": "assembly/led-underglow-R.stl",
+   "kind": "led-underglow",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "WS2812B 5050 underglow LED, emits DOWN (-Z CAD, -Y glTF), lit colour set by the demo",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     201.084,
+     -63.637,
+     11.3
+    ],
+    [
+     206.084,
+     -58.637,
+     12.9
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C0",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     7.319,
+     -22.162,
+     12.3
+    ],
+    [
+     10.519,
+     -19.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C1",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     26.319,
+     -22.162,
+     12.3
+    ],
+    [
+     29.519,
+     -19.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C2",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     45.319,
+     -17.412,
+     12.3
+    ],
+    [
+     48.519,
+     -14.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C3",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     64.319,
+     -15.037,
+     12.3
+    ],
+    [
+     67.519,
+     -12.237,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C4",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     83.319,
+     -17.412,
+     12.3
+    ],
+    [
+     86.519,
+     -14.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R0C5",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     102.319,
+     -19.787,
+     12.3
+    ],
+    [
+     105.519,
+     -16.987,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C0",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     7.319,
+     -41.162,
+     12.3
+    ],
+    [
+     10.519,
+     -38.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C1",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     26.319,
+     -41.162,
+     12.3
+    ],
+    [
+     29.519,
+     -38.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C2",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     45.319,
+     -36.412,
+     12.3
+    ],
+    [
+     48.519,
+     -33.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C3",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     64.319,
+     -34.037,
+     12.3
+    ],
+    [
+     67.519,
+     -31.237,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C4",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     83.319,
+     -36.412,
+     12.3
+    ],
+    [
+     86.519,
+     -33.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R1C5",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     102.319,
+     -38.787,
+     12.3
+    ],
+    [
+     105.519,
+     -35.987,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C0",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     7.319,
+     -60.162,
+     12.3
+    ],
+    [
+     10.519,
+     -57.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C1",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     26.319,
+     -60.162,
+     12.3
+    ],
+    [
+     29.519,
+     -57.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C2",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     45.319,
+     -55.412,
+     12.3
+    ],
+    [
+     48.519,
+     -52.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C3",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     64.319,
+     -53.037,
+     12.3
+    ],
+    [
+     67.519,
+     -50.237,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C4",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     83.319,
+     -55.412,
+     12.3
+    ],
+    [
+     86.519,
+     -52.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R2C5",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     102.319,
+     -57.787,
+     12.3
+    ],
+    [
+     105.519,
+     -54.987,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R3C3",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     73.819,
+     -75.037,
+     12.3
+    ],
+    [
+     77.019,
+     -72.237,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R3C4",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     93.327,
+     -77.946,
+     12.3
+    ],
+    [
+     97.052,
+     -74.503,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-L_R3C5",
+   "file": "assembly/led-perkey-L.stl",
+   "kind": "led-perkey",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     120.843,
+     -79.774,
+     12.3
+    ],
+    [
+     124.722,
+     -75.749,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C11",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     296.984,
+     -22.162,
+     12.3
+    ],
+    [
+     300.184,
+     -19.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C10",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     277.984,
+     -22.162,
+     12.3
+    ],
+    [
+     281.184,
+     -19.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C9",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     258.984,
+     -17.412,
+     12.3
+    ],
+    [
+     262.184,
+     -14.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C8",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     239.984,
+     -15.037,
+     12.3
+    ],
+    [
+     243.184,
+     -12.237,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C7",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     220.984,
+     -17.412,
+     12.3
+    ],
+    [
+     224.184,
+     -14.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R0C6",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     201.984,
+     -19.787,
+     12.3
+    ],
+    [
+     205.184,
+     -16.987,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C11",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     296.984,
+     -41.162,
+     12.3
+    ],
+    [
+     300.184,
+     -38.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C10",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     277.984,
+     -41.162,
+     12.3
+    ],
+    [
+     281.184,
+     -38.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C9",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     258.984,
+     -36.412,
+     12.3
+    ],
+    [
+     262.184,
+     -33.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C8",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     239.984,
+     -34.037,
+     12.3
+    ],
+    [
+     243.184,
+     -31.237,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C7",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     220.984,
+     -36.412,
+     12.3
+    ],
+    [
+     224.184,
+     -33.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R1C6",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     201.984,
+     -38.787,
+     12.3
+    ],
+    [
+     205.184,
+     -35.987,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C11",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     296.984,
+     -60.162,
+     12.3
+    ],
+    [
+     300.184,
+     -57.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C10",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     277.984,
+     -60.162,
+     12.3
+    ],
+    [
+     281.184,
+     -57.362,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C9",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     258.984,
+     -55.412,
+     12.3
+    ],
+    [
+     262.184,
+     -52.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C8",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     239.984,
+     -53.037,
+     12.3
+    ],
+    [
+     243.184,
+     -50.237,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C7",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     220.984,
+     -55.412,
+     12.3
+    ],
+    [
+     224.184,
+     -52.612,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R2C6",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     201.984,
+     -57.787,
+     12.3
+    ],
+    [
+     205.184,
+     -54.987,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R3C8",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     230.484,
+     -75.037,
+     12.3
+    ],
+    [
+     233.684,
+     -72.237,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R3C7",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     210.45,
+     -77.946,
+     12.3
+    ],
+    [
+     214.176,
+     -74.503,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "led-key-R_R3C6",
+   "file": "assembly/led-perkey-R.stl",
+   "kind": "led-perkey",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#f7f7ef",
+   "opacity": 1,
+   "material": "SK6812MINI-E per-key LED, reverse-mounted, emits UP (+Z CAD, +Y glTF) into the switch",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "bbox_cad": [
+    [
+     182.781,
+     -79.774,
+     12.3
+    ],
+    [
+     186.659,
+     -75.749,
+     14.4
+    ]
+   ]
+  },
+  {
+   "name": "battery-L",
+   "file": "assembly/battery-L.stl",
+   "kind": "battery",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#ccccd1",
+   "opacity": 1,
+   "material": "LiPo pouch 603050 placeholder (6 x 30 x 50 mm)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "battery-R",
+   "file": "assembly/battery-R.stl",
+   "kind": "battery",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#ccccd1",
+   "opacity": 1,
+   "material": "LiPo pouch 603050 placeholder (6 x 30 x 50 mm)",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "power-switch-L",
+   "file": "assembly/power-switch-L.stl",
+   "kind": "power-switch",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#3f3f47",
+   "opacity": 1,
+   "material": "slide switch",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "power-switch-R",
+   "file": "assembly/power-switch-R.stl",
+   "kind": "power-switch",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#3f3f47",
+   "opacity": 1,
+   "material": "slide switch",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "standoff-L",
+   "file": "assembly/standoff-L.stl",
+   "kind": "standoff",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#c69e4c",
+   "opacity": 1,
+   "material": "M2 brass hex standoff",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "standoff-R",
+   "file": "assembly/standoff-R.stl",
+   "kind": "standoff",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#c69e4c",
+   "opacity": 1,
+   "material": "M2 brass hex standoff",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "foot-L",
+   "file": "assembly/foot-L.stl",
+   "kind": "foot",
+   "half": "L",
+   "group": "placeholder",
+   "color": "#262626",
+   "opacity": 1,
+   "material": "rubber foot",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "foot-R",
+   "file": "assembly/foot-R.stl",
+   "kind": "foot",
+   "half": "R",
+   "group": "placeholder",
+   "color": "#262626",
+   "opacity": 1,
+   "material": "rubber foot",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

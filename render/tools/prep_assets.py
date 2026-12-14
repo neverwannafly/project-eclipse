@@ -3,7 +3,8 @@
 Run from anywhere:  render/.venv/bin/python -I render/tools/prep_assets.py
 
 Writes render/demo/assets/:
-  assembly.glb, assembly.json        copied from cad/out/
+  assembly.glb, assembly.json        copied from cad/out/ (Rev C, standard headers)
+  sandwich.glb, sandwich.json        copied from cad/out/sandwich/ (option A, clear acrylic sandwich)
   keys.json                          key id -> {label, rot, w} + 4 keymap layers
   oled/rocket_<LAYER>.png            24-frame sprite sheets (768x128, 1-bit, white = lit)
   oled/planet_LINK.png               with the real HUD (hud.py from firmware/animations)
@@ -26,6 +27,8 @@ FRAMES = ROOT / "firmware" / "animations" / "frames"
 
 shutil.copy(CAD / "assembly.glb", OUT / "assembly.glb")
 shutil.copy(CAD / "assembly.json", OUT / "assembly.json")
+shutil.copy(CAD / "sandwich" / "assembly.glb", OUT / "sandwich.glb")
+shutil.copy(CAD / "sandwich" / "assembly.json", OUT / "sandwich.json")
 
 # ---------------------------------------------------------------- OLED sheets
 N = 24
@@ -124,6 +127,9 @@ for m in re.finditer(r"display-name\s*=\s*\"(\w+)\";\s*bindings\s*=\s*<(.*?)>;",
     ids += ["L_R3C3", "L_R3C4", "L_R3C5", "R_R3C6", "R_R3C7", "R_R3C8"]
     layers.append({"name": name, "legends": {i: legend(b) for i, b in zip(ids, binds)}})
 
+sgeo = json.loads((CAD / "sandwich" / "geometry-sandwich.json").read_text())
+sasm = json.loads((CAD / "sandwich" / "assembly.json").read_text())
 json.dump({"keys": keys, "layers": layers, "case_outline_left": geo["case_outline_left"],
-           "mirror_x": geo["demo_layout"]["mirror_x"]}, open(OUT / "keys.json", "w"), indent=1, ensure_ascii=False)
+           "mirror_x": geo["demo_layout"]["mirror_x"],
+           "sandwich_outline_left": sgeo["bottom_plate_outline_left"], "sandwich_mirror_x": sasm["demo_mirror_x"]}, open(OUT / "keys.json", "w"), indent=1, ensure_ascii=False)
 print("ok:", [l["name"] for l in layers], len(keys), "keys")
